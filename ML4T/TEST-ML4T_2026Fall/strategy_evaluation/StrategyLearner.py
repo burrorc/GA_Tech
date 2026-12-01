@@ -101,7 +101,7 @@ class StrategyLearner(object):
         symbol="IBM",  		  	   		 		  		  		  		    	 		 		   		 		  
         sd=dt.datetime(2008, 1, 1),  		  	   		 		  		  		  		    	 		 		   		 		  
         ed=dt.datetime(2009, 1, 1),  		  	   		 		  		  		  		    	 		 		   		 		  
-        sv=10000,  		  	   		 		  		  		  		    	 		 		   		 		  
+        sv=100000,  		  	   		 		  		  		  		    	 		 		   		 		  
     ):  		  	   		 		  		  		  		    	 		 		   		 		  
         """  		  	   		 		  		  		  		    	 		 		   		 		  
         Trains your strategy learner over a given time frame.  		  	   		 		  		  		  		    	 		 		   		 		  
@@ -143,7 +143,7 @@ class StrategyLearner(object):
         symbol="IBM",  		  	   		 		  		  		  		    	 		 		   		 		  
         sd=dt.datetime(2009, 1, 1),  		  	   		 		  		  		  		    	 		 		   		 		  
         ed=dt.datetime(2010, 1, 1),  		  	   		 		  		  		  		    	 		 		   		 		  
-        sv=10000,  		  	   		 		  		  		  		    	 		 		   		 		  
+        sv=100000,		  	   		 		  		  		  		    	 		 		   		 		  
     ):  		  	   		 		  		  		  		    	 		 		   		 		  
         """  		  	   		 		  		  		  		    	 		 		   		 		  
         Tests your learner using data outside of the training data  		  	   		 		  		  		  		    	 		 		   		 		  

@@ -247,6 +247,7 @@ class ArcAgent:
                 print(
                     "COLOR KEY MAPPINGS:",
                     self.find_color_key_mappings(
+                        analysis.input_grid,
                         analysis.input_shapes
                     ),
                     file=debug_file
@@ -567,10 +568,18 @@ class ArcAgent:
                 if (len(shapes) != 1):
                     continue
 
-                empty = [(r, c) for r in range(2) for c in range(2) if np.all(grids[r][c] == 0)]
+                empty = []
+                
+                for r in range(2):
+                    for c in range(2):
+                        unique_colors = np.unique(grids[r][c])
+
+                        if (len(unique_colors) == 1):
+                            empty.append((r, c))
 
                 if (len(empty) != 1):
                     continue
+
 
                 missing_row, missing_column = empty[0]
 
@@ -693,82 +702,105 @@ class ArcAgent:
 
         return mappings
 
-    def find_color_key_mappings(self,input_shapes: list[Shape]) -> list[dict[int, int]]:
 
-        largest_shape = self.get_shape_by_reference(input_shapes,"largest")
+    def find_color_key_mappings(self,input_grid: np.ndarray,input_shapes: list[Shape],main_shape: Shape | None = None) -> list[dict[int, int]]:
 
-        if largest_shape is None:
+        if main_shape is None:
+            main_shape = self.get_shape_by_reference(input_shapes,"largest")
+
+        if main_shape is None:
             return []
 
-        key_shapes = {}
-
-        for shape in input_shapes:
-            if len(shape.cells) != 1:
-                continue
-
-            row, column = shape.cells[0]
-
-            if (largest_shape.top <= row <= largest_shape.bottom
-                and largest_shape.left <= column <= largest_shape.right):
-                continue
-
-            key_shapes[(row, column)] = shape.color
-
-        pairs = []
-
-        for position in sorted(key_shapes):
-            row, column = position
-
-            neighbors = [(row + dir_r, column + dir_c)
-                for dir_r, dir_c in DIRECTIONS.values()
-                if (row + dir_r, column + dir_c) in key_shapes]
-
-            if (len(neighbors) > 1):
-                return []
-
-            if (neighbors and position < neighbors[0]):
-                pairs.append((
-                        key_shapes[position],
-                        key_shapes[neighbors[0]]))
-
-        if not pairs:
-            return []
+        main_grid = input_grid[main_shape.top:main_shape.bottom + 1, main_shape.left:main_shape.right + 1 ]
 
         main_colors = set()
 
-        for shape in input_shapes:
-            for row, column in shape.cells:
-                if (largest_shape.top <= row <= largest_shape.bottom
-                    and largest_shape.left <= column <= largest_shape.right):
-                    main_colors.add(shape.color)
+        for color in np.unique(main_grid):
+            if (color != 0):
+                main_colors.add(int(color))
+
+        key_cells = {}
+
+        for row in range(input_grid.shape[0]):
+            for column in range(input_grid.shape[1]):
+
+                if (main_shape.top <= row <= main_shape.bottom and main_shape.left <= column <= main_shape.right):
+                    continue
+
+                color = int(input_grid[row, column])
+
+                if (color == 0):
+                    continue
+
+                key_cells[(row, column)] = color
+
+        if not key_cells:
+            return []
+
+        possible_mappings = []
+
+        for dir_r, dir_c in DIRECTIONS.values():
+
+            mappings = {}
+            valid_pairs = 0
+            valid_direction = True
+
+            for position in sorted(key_cells):
+                row, column = position
+
+                neighbor = (row + dir_r, column + dir_c)
+
+                if neighbor not in key_cells:
+                    continue
+
+                first_color = key_cells[position]
+                second_color = key_cells[neighbor]
+
+                first_in_main = first_color in main_colors
+                second_in_main = second_color in main_colors
+
+
+
+                if (first_in_main == second_in_main):
+                    continue
+
+                if first_in_main:
+                    source_color = first_color
+                    target_color = second_color
+                else:
+                    source_color = second_color
+                    target_color = first_color
+
+                if (source_color in mappings and mappings[source_color] != target_color):
+                    valid_direction = False
                     break
 
+                mappings[source_color] = target_color
+                valid_pairs += 1
+
+            if valid_direction and mappings:
+                possible_mappings.append((valid_pairs, mappings))
+
+        if not possible_mappings:
+            return []
+
+        max_pairs = max(pair_count for pair_count, mapping in possible_mappings)
+
+        best_mappings = []
+
+        for pair_count, mapping in possible_mappings:
+
+            if (pair_count != max_pairs):
+                continue
+
+            if mapping not in best_mappings:
+                best_mappings.append(mapping)
 
 
-        mappings = {}
+        if (len(best_mappings) != 1):
+            return []
 
-        for first_color, second_color in pairs:
-
-            first_in_main = first_color in main_colors
-            second_in_main = second_color in main_colors
-
-            if first_in_main == second_in_main:
-                return []
-
-            if first_in_main:
-                source_color = first_color
-                target_color = second_color
-            else:
-                source_color = second_color
-                target_color = first_color
-
-            if (source_color in mappings
-                and mappings[source_color] != target_color):
-                return []
-
-            mappings[source_color] = target_color
-
-        return [mappings]
+        return best_mappings
 
 
 
@@ -1883,12 +1915,22 @@ class ArcAgent:
 
             return output_grid
 
-    def apply_color_changes(self,input_grid: np.ndarray,test_shapes: list[Shape],validated_changes: list[dict]) -> np.ndarray:
+    def apply_color_changes(self,input_grid: np.ndarray,test_shapes: list[Shape],validated_changes: list[dict],source_grid: np.ndarray | None = None) -> np.ndarray:
+
+        if source_grid is None:
+            source_grid = input_grid
 
         output_grid = input_grid.copy()
         original_grid = output_grid.copy()
         mapped_color = None
         mapped_source_color = None
+
+        main_shape = None
+
+        for change in validated_changes:
+            if (change["change_type"] == "crop_to_object"):
+                main_shape = self.select_object_reference(test_shapes,change)
+                break
 
         for change in validated_changes:
             if (change["change_type"] == "color_change" and "source_color" in change and change.get("target_reference") == "mapped_color"):
@@ -1910,7 +1952,7 @@ class ArcAgent:
             if (change["change_type"] == "color_mapping"):
                 if (change.get("mapping_source") == "color_key"):
 
-                    color_key_mappings = self.find_color_key_mappings(test_shapes)
+                    color_key_mappings = self.find_color_key_mappings(source_grid,test_shapes, main_shape)
 
                     if not color_key_mappings:
                         continue
@@ -2041,7 +2083,7 @@ class ArcAgent:
                 elif (change["change_type"] == "recolor_hollow_region"):
                     output_grid = self.apply_recolor_hollow_region(output_grid,test_shapes,change)
                 
-        output_grid = self.apply_color_changes(output_grid,test_shapes,validated_changes)
+        output_grid = self.apply_color_changes(output_grid,test_shapes,validated_changes,test_grid)
 
         return output_grid
 
@@ -2378,15 +2420,98 @@ class ArcAgent:
         return {}
 
 
+    def get_common_tile_transformations(self, tile_candidates: list[dict]) -> list[list[str]] | None:
+
+        if not tile_candidates:
+            return None
+
+        first_variants = tile_candidates[0].get("tile_transformation_variants")
+
+        if not first_variants:
+            return None
+
+        common_transforms = []
+
+        for row in range(len(first_variants)):
+            common_row = []
+
+            for column in range(len(first_variants[row])):
+                common = set(first_variants[row][column])
+
+                for candidate in tile_candidates[1:]:
+
+                    variants = candidate.get( "tile_transformation_variants")
+
+                    if variants is None:
+                        return None
+                    if (row >= len(variants)):
+                        return None
+                    if (column >= len(variants[row])):
+                        return None
+
+                    common = common.intersection(variants[row][column])
+
+                    if not common:
+                        return None
+
+                transform_order = ["same","flipped_h", "flipped_v","rotation_90",
+                    "rotation_180", "rotation_270"]
+
+                selected_transform = None
+
+                for transform_name in transform_order:
+                    if transform_name in common:
+                        selected_transform = transform_name
+                        break
+
+
+
+                if selected_transform is None:
+                    return None
+
+                common_row.append(selected_transform)
+
+            common_transforms.append(common_row)
+
+        return common_transforms
+
+
     def validate_change_candidates(self, change_candidates: list[list[dict]]) -> list[dict]:
         validated_changes = []
         color_change_keys = ["source_reference", "target_reference","source_color","target_color"]
         if not change_candidates:
             return validated_changes
 
+        tile_candidates = []
+
+        for candidates in change_candidates:
+            tile_candidate = None
+
+            for candidate in candidates:
+                if (candidate.get("change_type") == "tile_transformation"):
+                    tile_candidate = candidate
+                    break
+
+            if tile_candidate is None:
+                tile_candidates = []
+                break
+
+            tile_candidates.append(tile_candidate)
+
+        if (tile_candidates):
+            common_tile_transformations = self.get_common_tile_transformations(tile_candidates)
+
+            if common_tile_transformations is not None:
+                validated_changes.append({
+                    "change_type": "tile_transformation",
+                    "tile_transformations": common_tile_transformations})
+
         first_training_changes = change_candidates[0]
 
         for change in first_training_changes:
+            if change["change_type"] == "tile_transformation":
+                continue
+
             found_in_all = True
 
             for candidates in change_candidates[1:]:
@@ -2719,6 +2844,27 @@ class ArcAgent:
 
         grid_candidates = self.get_grid_change_candidates(analysis.grid_transformations,training_set)
 
+        filtered_grid_candidates = []
+
+        for candidate in grid_candidates:
+
+            if (candidate.get("change_type") == "crop_to_object"):
+
+                source_shape = None
+
+                for shape in analysis.input_shapes:
+                    if (shape.object_id == candidate.get("source_id")):
+                        source_shape = shape
+                        break
+
+                if (source_shape is not None and source_shape.top == 0 and source_shape.left == 0
+                    and source_shape.bottom == analysis.input_grid.shape[0] - 1 and source_shape.right == analysis.input_grid.shape[1] - 1):
+                    continue
+
+            filtered_grid_candidates.append(candidate)
+
+        grid_candidates = filtered_grid_candidates
+
         if any(candidate.get("exact_solution") for candidate in grid_candidates):
             return grid_candidates
         
@@ -2757,38 +2903,41 @@ class ArcAgent:
                 change_candidates.append(candidate)
 
         color_candidates = self.get_color_change_candidates(analysis.color_mappings, training_set )
-        color_key_mappings = self.find_color_key_mappings(analysis.input_shapes)
+        # color_key_mappings = self.find_color_key_mappings(analysis.input_shapes)
 
-        if color_key_mappings:
+        # if color_key_mappings:
+            # for mapping in color_key_mappings:
+
+        for candidate in grid_candidates:
+
+            if candidate.get("change_type") != "crop_to_object":
+                continue
+
+            source_shape = self.get_shape_by_reference(analysis.input_shapes,candidate["object_reference"])
+
+            if source_shape is None:
+                continue
+
+            color_key_mappings = self.find_color_key_mappings(analysis.input_grid,analysis.input_shapes,source_shape)
+
             for mapping in color_key_mappings:
+                cropped_grid = analysis.input_grid[
+                    source_shape.top:source_shape.bottom + 1,
+                    source_shape.left:source_shape.right + 1].copy()
 
-                for candidate in grid_candidates:
+                original_crop = cropped_grid.copy()
 
-                    if candidate.get("change_type") != "crop_to_object":
-                        continue
+                for source_color, target_color in mapping.items():
+                    cropped_grid[original_crop == source_color] = target_color
 
-                    source_shape = self.get_shape_by_reference(analysis.input_shapes,candidate["object_reference"])
+                if np.array_equal(cropped_grid,analysis.output_grid):
+                    change_candidates.append({
+                        "change_type": "color_mapping",
+                        "mapping_source": "color_key",
+                        "training_set": training_set
+                    })
 
-                    if source_shape is None:
-                        continue
-
-                    cropped_grid = analysis.input_grid[
-                        source_shape.top:source_shape.bottom + 1,
-                        source_shape.left:source_shape.right + 1].copy()
-
-                    original_crop = cropped_grid.copy()
-
-                    for source_color, target_color in mapping.items():
-                        cropped_grid[original_crop == source_color] = target_color
-
-                    if np.array_equal(cropped_grid,analysis.output_grid):
-                        change_candidates.append({
-                            "change_type": "color_mapping",
-                            "mapping_source": "color_key",
-                            "training_set": training_set
-                        })
-
-                        break
+                    break
             
         change_candidates.extend(color_candidates)
 
@@ -4097,9 +4246,11 @@ class ArcAgent:
         transform_names = ["same","flipped_h", "flipped_v","rotation_90", "rotation_180","rotation_270"]
 
         tile_transformations = []
+        tile_transformation_variants = []
 
         for tile_row in range(tile_rows):
             layout_row = []
+            variants_row = []
 
             for tile_column in range(tile_columns):
                 row_start = tile_row * input_height
@@ -4110,7 +4261,7 @@ class ArcAgent:
 
                 output_tile = output_grid[row_start:row_end,column_start:column_end]
 
-                matching_transform = None
+                matching_transforms = []
 
                 for transform_name in transform_names:
                     transformed_input = self.apply_grid_transform(input_grid,transform_name)
@@ -4120,15 +4271,16 @@ class ArcAgent:
 
                     if np.array_equal(transformed_input,output_tile):
 
-                        matching_transform = transform_name
-                        break
+                        matching_transforms.append(transform_name)
 
-                if matching_transform is None:
+                if not matching_transforms:
                     return None
 
-                layout_row.append(matching_transform)
+                layout_row.append(matching_transforms[0])
+                variants_row.append(matching_transforms)
 
             tile_transformations.append(layout_row)
+            tile_transformation_variants.append(variants_row)
 
         predicted_output = self.apply_tile_transformations(input_grid,tile_transformations)
 
@@ -4138,7 +4290,7 @@ class ArcAgent:
         if not np.array_equal(predicted_output, output_grid):
             return None
 
-        return {"change_type": "tile_transformation","tile_transformations": tile_transformations}
+        return {"change_type": "tile_transformation","tile_transformations": tile_transformations,"tile_transformation_variants": tile_transformation_variants}
 
 
     def apply_tile_transformations(self,input_grid: np.ndarray,tile_transformations: list[list[str]]) -> np.ndarray | None:

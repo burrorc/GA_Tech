@@ -68,7 +68,8 @@ def load_arc_problems(path: str, problem_data: list[str]) -> list[ArcProblem]:
 
 if __name__ == "__main__":
 
-    milestone_groups = ["B","C","D"]
+    # milestone_groups = ["E"]
+    milestone_groups = ["B","C","D","E"]
 
     arc_milestone_problems = []
     problem_groups = {}
@@ -117,7 +118,7 @@ if __name__ == "__main__":
 # DEBUG TO_REMOVE
     # arc_agent: ArcAgent = ArcAgent()
 
-    # target_problem = "60a26a3e"
+    # target_problem = "22d5ba1b"
 
     # arc_milestone_problems = [
     #     problem

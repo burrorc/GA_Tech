@@ -47,10 +47,15 @@ class ManualStrategy:
 
         return signs
 
+    def add_evidence(self, symbol="IBM",
+                    sd=dt.datetime(2008, 1, 1),
+                    ed=dt.datetime(2009, 1, 1),
+                    sv=100000):
+        pass
 
     def testPolicy(self, symbol="IBM",
-                   sd=dt.datetime(2008, 1, 1),
-                   ed=dt.datetime(2009, 1, 1),
+                   sd=dt.datetime(2009, 1, 1),
+                   ed=dt.datetime(2010, 1, 1),
                    sv=100000):
 
         prices, features = ind.get_features(symbol, sd, ed)

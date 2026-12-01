@@ -1683,7 +1683,7 @@ id=output_grid_3_object_1, color=2, cells=1, height=1, width=1, bounds=(1,0)-(1,
 id=output_grid_3_object_2, color=2, cells=1, height=1, width=1, bounds=(2,2)-(2,2)
 
 COLOR MAPPINGS:
-COLOR KEY MAPPINGS: []
+COLOR KEY MAPPINGS: [{1: 5}]
 
 REGION QUAD COMPLETIONS: []
 INPUT REGIONS: 2
@@ -3249,7 +3249,7 @@ id=output_grid_4_object_4, color=6, cells=1, height=1, width=1, bounds=(1,2)-(1,
 id=output_grid_4_object_5, color=2, cells=1, height=1, width=1, bounds=(2,2)-(2,2)
 
 COLOR MAPPINGS:
-COLOR KEY MAPPINGS: [{2: 6}]
+COLOR KEY MAPPINGS: []
 
 REGION QUAD COMPLETIONS: []
 INPUT REGIONS: 1
@@ -5348,7 +5348,6 @@ FIT SLOT CANDIDATES:
 ==============================
 VALIDATED CHANGES
 ==============================
-{'change_type': 'crop_to_object', 'object_reference': 'largest'}
 {'change_type': 'recolor_hollow_object', 'source_color': 1, 'target_color': 8}
 
 ==============================
@@ -5624,7 +5623,7 @@ id=output_grid_1_object_1, color=3, cells=16, height=6, width=5, bounds=(0,0)-(5
 id=output_grid_1_object_2, color=3, cells=2, height=1, width=2, bounds=(5,0)-(5,1)
 
 COLOR MAPPINGS:
-COLOR KEY MAPPINGS: []
+COLOR KEY MAPPINGS: [{2: 4}]
 
 REGION QUAD COMPLETIONS: []
 INPUT REGIONS: 2
@@ -7522,7 +7521,7 @@ id=output_grid_3_object_22, color=4, cells=1, height=1, width=1, bounds=(8,0)-(8
 id=output_grid_3_object_23, color=4, cells=2, height=1, width=2, bounds=(8,5)-(8,6)
 
 COLOR MAPPINGS:
-COLOR KEY MAPPINGS: []
+COLOR KEY MAPPINGS: [{6: 4}]
 
 REGION QUAD COMPLETIONS: []
 INPUT REGIONS: 0
@@ -7577,7 +7576,7 @@ OUTPUT SHAPES:
 id=output_grid_1_object_1, color=1, cells=21, height=5, width=6, bounds=(0,0)-(4,5)
 
 COLOR MAPPINGS:
-COLOR KEY MAPPINGS: []
+COLOR KEY MAPPINGS: [{7: 2}]
 
 REGION QUAD COMPLETIONS: []
 INPUT REGIONS: 2
@@ -7684,7 +7683,7 @@ id=output_grid_3_object_1, color=1, cells=20, height=5, width=6, bounds=(0,0)-(4
 id=output_grid_3_object_2, color=1, cells=1, height=1, width=1, bounds=(0,5)-(0,5)
 
 COLOR MAPPINGS:
-COLOR KEY MAPPINGS: []
+COLOR KEY MAPPINGS: [{7: 2}]
 
 REGION QUAD COMPLETIONS: []
 INPUT REGIONS: 2
@@ -7735,7 +7734,7 @@ OUTPUT SHAPES:
 id=output_grid_4_object_1, color=1, cells=23, height=5, width=6, bounds=(0,0)-(4,5)
 
 COLOR MAPPINGS:
-COLOR KEY MAPPINGS: []
+COLOR KEY MAPPINGS: [{7: 2}]
 
 REGION QUAD COMPLETIONS: []
 INPUT REGIONS: 2
@@ -8197,7 +8196,6 @@ FIT SLOT CANDIDATES:
 ==============================
 VALIDATED CHANGES
 ==============================
-{'change_type': 'crop_to_object', 'object_reference': 'largest'}
 {'change_type': 'complete_sig_region_combos'}
 
 ==============================
@@ -9287,7 +9285,7 @@ id=output_grid_1_object_14, color=2, cells=2, height=2, width=2, bounds=(14,14)-
 id=output_grid_1_object_15, color=1, cells=1, height=1, width=1, bounds=(15,1)-(15,1)
 
 COLOR MAPPINGS:
-COLOR KEY MAPPINGS: []
+COLOR KEY MAPPINGS: [{1: 2}]
 
 REGION QUAD COMPLETIONS: []
 INPUT REGIONS: 0
@@ -9373,7 +9371,7 @@ id=output_grid_2_object_13, color=1, cells=9, height=3, width=5, bounds=(9,7)-(1
 id=output_grid_2_object_14, color=1, cells=1, height=1, width=1, bounds=(11,2)-(11,2)
 
 COLOR MAPPINGS:
-COLOR KEY MAPPINGS: []
+COLOR KEY MAPPINGS: [{1: 2}]
 
 REGION QUAD COMPLETIONS: []
 INPUT REGIONS: 0
@@ -9831,7 +9829,7 @@ id=output_grid_1_object_4, color=1, cells=26, height=8, width=7, bounds=(10,4)-(
 id=output_grid_1_object_5, color=5, cells=24, height=6, width=5, bounds=(11,5)-(16,9)
 
 COLOR MAPPINGS:
-COLOR KEY MAPPINGS: []
+COLOR KEY MAPPINGS: [{8: 1, 5: 1}]
 
 REGION QUAD COMPLETIONS: []
 INPUT REGIONS: 0
@@ -10752,3 +10750,1288 @@ FIT SLOT CANDIDATES:
 VALIDATED CHANGES
 ==============================
 None
+
+==============================
+TRAINING SET 1
+==============================
+
+INPUT GRID:
+[[0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 5 2 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 7 9 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 4 4 4 4 4 4 4 0 0 0 0]
+ [0 0 4 2 2 9 2 2 4 0 0 0 0]
+ [0 0 4 2 9 9 9 2 4 0 0 0 0]
+ [0 0 4 2 2 9 2 2 4 0 0 0 0]
+ [0 0 4 4 4 4 4 4 4 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 1 8 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0]]
+
+OUTPUT GRID:
+[[4 4 4 4 4 4 4]
+ [4 5 5 7 5 5 4]
+ [4 5 7 7 7 5 4]
+ [4 5 5 7 5 5 4]
+ [4 4 4 4 4 4 4]]
+
+INPUT SHAPES:
+id=input_grid_1_object_1, color=5, cells=1, height=1, width=1, bounds=(1,1)-(1,1), target_axis=None
+id=input_grid_1_object_2, color=2, cells=1, height=1, width=1, bounds=(1,2)-(1,2), target_axis=None
+id=input_grid_1_object_3, color=7, cells=1, height=1, width=1, bounds=(3,8)-(3,8), target_axis=None
+id=input_grid_1_object_4, color=9, cells=1, height=1, width=1, bounds=(3,9)-(3,9), target_axis=None
+id=input_grid_1_object_5, color=4, cells=20, height=5, width=7, bounds=(5,2)-(9,8), target_axis=vertical
+id=input_grid_1_object_6, color=2, cells=5, height=3, width=2, bounds=(6,3)-(8,4), target_axis=horizontal
+id=input_grid_1_object_7, color=9, cells=5, height=3, width=3, bounds=(6,4)-(8,6), target_axis=None
+id=input_grid_1_object_8, color=2, cells=5, height=3, width=2, bounds=(6,6)-(8,7), target_axis=horizontal
+id=input_grid_1_object_9, color=1, cells=1, height=1, width=1, bounds=(11,1)-(11,1), target_axis=None
+id=input_grid_1_object_10, color=8, cells=1, height=1, width=1, bounds=(11,2)-(11,2), target_axis=None
+
+OUTPUT SHAPES:
+id=output_grid_1_object_1, color=4, cells=20, height=5, width=7, bounds=(0,0)-(4,6)
+id=output_grid_1_object_2, color=5, cells=5, height=3, width=2, bounds=(1,1)-(3,2)
+id=output_grid_1_object_3, color=7, cells=5, height=3, width=3, bounds=(1,2)-(3,4)
+id=output_grid_1_object_4, color=5, cells=5, height=3, width=2, bounds=(1,4)-(3,5)
+
+COLOR MAPPINGS:
+COLOR KEY MAPPINGS: [{2: 5, 9: 7}]
+
+REGION QUAD COMPLETIONS: []
+INPUT REGIONS: 0
+
+ENCLOSED SHAPE TRANSFORMATIONS:
+
+ENCLOSED SHAPE CHANGE CANDIDATES:
+
+ENCLOSED SHAPES:
+SHAPE TRANSFORMATION MATCH: False
+
+OBJECT SLOTS:
+
+SLOT MATCHES:
+SLOT MOVE MATCH: False
+
+SLOT MOVE TRANSFORMATIONS: []
+
+FIT SLOT CANDIDATES:
+
+==============================
+TRAINING SET 2
+==============================
+
+INPUT GRID:
+[[0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 3 6 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 9 9 9 9 9 0 0 0 0]
+ [0 0 9 1 1 6 9 0 0 0 0]
+ [0 0 9 1 6 6 9 0 0 0 0]
+ [0 0 9 9 9 9 9 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0]
+ [0 4 2 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0]]
+
+OUTPUT GRID:
+[[9 9 9 9 9]
+ [9 1 1 3 9]
+ [9 1 3 3 9]
+ [9 9 9 9 9]]
+
+INPUT SHAPES:
+id=input_grid_2_object_1, color=3, cells=1, height=1, width=1, bounds=(1,6)-(1,6), target_axis=None
+id=input_grid_2_object_2, color=6, cells=1, height=1, width=1, bounds=(1,7)-(1,7), target_axis=None
+id=input_grid_2_object_3, color=9, cells=14, height=4, width=5, bounds=(3,2)-(6,6), target_axis=vertical
+id=input_grid_2_object_4, color=1, cells=3, height=2, width=2, bounds=(4,3)-(5,4), target_axis=None
+id=input_grid_2_object_5, color=6, cells=3, height=2, width=2, bounds=(4,4)-(5,5), target_axis=None
+id=input_grid_2_object_6, color=4, cells=1, height=1, width=1, bounds=(9,1)-(9,1), target_axis=None
+id=input_grid_2_object_7, color=2, cells=1, height=1, width=1, bounds=(9,2)-(9,2), target_axis=None
+
+OUTPUT SHAPES:
+id=output_grid_2_object_1, color=9, cells=14, height=4, width=5, bounds=(0,0)-(3,4)
+id=output_grid_2_object_2, color=1, cells=3, height=2, width=2, bounds=(1,1)-(2,2)
+id=output_grid_2_object_3, color=3, cells=3, height=2, width=2, bounds=(1,2)-(2,3)
+
+COLOR MAPPINGS:
+COLOR KEY MAPPINGS: [{6: 3}]
+
+REGION QUAD COMPLETIONS: []
+INPUT REGIONS: 0
+
+ENCLOSED SHAPE TRANSFORMATIONS:
+
+ENCLOSED SHAPE CHANGE CANDIDATES:
+
+ENCLOSED SHAPES:
+SHAPE TRANSFORMATION MATCH: False
+
+OBJECT SLOTS:
+
+SLOT MATCHES:
+SLOT MOVE MATCH: False
+
+SLOT MOVE TRANSFORMATIONS: []
+
+FIT SLOT CANDIDATES:
+
+==============================
+TRAINING SET 3
+==============================
+
+INPUT GRID:
+[[0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 2 5 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 8 8 8 8 8 8 8 8 0 0 0 0]
+ [0 0 0 8 3 3 5 5 3 3 8 0 0 0 0]
+ [0 0 0 8 3 5 5 5 5 3 8 0 0 0 0]
+ [0 0 0 8 3 5 7 7 5 3 8 0 0 0 0]
+ [0 0 0 8 3 5 5 5 5 3 8 0 0 0 0]
+ [0 0 0 8 3 3 5 5 3 3 8 0 0 0 0]
+ [0 0 0 8 8 8 8 8 8 8 8 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 1 4 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 6 7 0 0 0 0]]
+
+OUTPUT GRID:
+[[8 8 8 8 8 8 8 8]
+ [8 3 3 2 2 3 3 8]
+ [8 3 2 2 2 2 3 8]
+ [8 3 2 6 6 2 3 8]
+ [8 3 2 2 2 2 3 8]
+ [8 3 3 2 2 3 3 8]
+ [8 8 8 8 8 8 8 8]]
+
+INPUT SHAPES:
+id=input_grid_3_object_1, color=2, cells=1, height=1, width=1, bounds=(1,11)-(1,11), target_axis=None
+id=input_grid_3_object_2, color=5, cells=1, height=1, width=1, bounds=(1,12)-(1,12), target_axis=None
+id=input_grid_3_object_3, color=8, cells=26, height=7, width=8, bounds=(4,3)-(10,10), target_axis=vertical
+id=input_grid_3_object_4, color=3, cells=7, height=5, width=2, bounds=(5,4)-(9,5), target_axis=horizontal
+id=input_grid_3_object_5, color=5, cells=14, height=5, width=4, bounds=(5,5)-(9,8), target_axis=horizontal
+id=input_grid_3_object_6, color=3, cells=7, height=5, width=2, bounds=(5,8)-(9,9), target_axis=horizontal
+id=input_grid_3_object_7, color=7, cells=2, height=1, width=2, bounds=(7,6)-(7,7), target_axis=vertical
+id=input_grid_3_object_8, color=1, cells=1, height=1, width=1, bounds=(12,7)-(12,7), target_axis=None
+id=input_grid_3_object_9, color=4, cells=1, height=1, width=1, bounds=(12,8)-(12,8), target_axis=None
+id=input_grid_3_object_10, color=6, cells=1, height=1, width=1, bounds=(14,9)-(14,9), target_axis=None
+id=input_grid_3_object_11, color=7, cells=1, height=1, width=1, bounds=(14,10)-(14,10), target_axis=None
+
+OUTPUT SHAPES:
+id=output_grid_3_object_1, color=8, cells=26, height=7, width=8, bounds=(0,0)-(6,7)
+id=output_grid_3_object_2, color=3, cells=7, height=5, width=2, bounds=(1,1)-(5,2)
+id=output_grid_3_object_3, color=2, cells=14, height=5, width=4, bounds=(1,2)-(5,5)
+id=output_grid_3_object_4, color=3, cells=7, height=5, width=2, bounds=(1,5)-(5,6)
+id=output_grid_3_object_5, color=6, cells=2, height=1, width=2, bounds=(3,3)-(3,4)
+
+COLOR MAPPINGS:
+COLOR KEY MAPPINGS: [{5: 2, 7: 6}]
+
+REGION QUAD COMPLETIONS: []
+INPUT REGIONS: 0
+
+ENCLOSED SHAPE TRANSFORMATIONS:
+
+ENCLOSED SHAPE CHANGE CANDIDATES:
+
+ENCLOSED SHAPES:
+SHAPE TRANSFORMATION MATCH: False
+
+OBJECT SLOTS:
+
+SLOT MATCHES:
+SLOT MOVE MATCH: False
+
+SLOT MOVE TRANSFORMATIONS: []
+
+FIT SLOT CANDIDATES:
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'crop_to_object', 'object_reference': 'largest'}
+{'change_type': 'color_mapping', 'mapping_source': 'color_key'}
+
+==============================
+TRAINING SET 1
+==============================
+
+INPUT GRID:
+[[0 0 0 0 0 0 0 0 0]
+ [3 2 1 1 3 1 1 0 0]
+ [8 4 1 3 3 3 1 0 0]
+ [7 6 1 8 8 8 1 0 0]
+ [0 0 1 7 7 7 1 0 0]
+ [0 0 1 1 7 1 1 0 0]
+ [0 0 1 1 1 1 1 0 0]
+ [0 0 0 0 0 0 0 0 0]]
+
+OUTPUT GRID:
+[[1 1 2 1 1]
+ [1 2 2 2 1]
+ [1 4 4 4 1]
+ [1 6 6 6 1]
+ [1 1 6 1 1]
+ [1 1 1 1 1]]
+
+INPUT SHAPES:
+id=input_grid_1_object_1, color=3, cells=1, height=1, width=1, bounds=(1,0)-(1,0), target_axis=None
+id=input_grid_1_object_2, color=2, cells=1, height=1, width=1, bounds=(1,1)-(1,1), target_axis=None
+id=input_grid_1_object_3, color=1, cells=19, height=6, width=5, bounds=(1,2)-(6,6), target_axis=horizontal
+id=input_grid_1_object_4, color=3, cells=4, height=2, width=3, bounds=(1,3)-(2,5), target_axis=vertical
+id=input_grid_1_object_5, color=8, cells=1, height=1, width=1, bounds=(2,0)-(2,0), target_axis=None
+id=input_grid_1_object_6, color=4, cells=1, height=1, width=1, bounds=(2,1)-(2,1), target_axis=None
+id=input_grid_1_object_7, color=7, cells=1, height=1, width=1, bounds=(3,0)-(3,0), target_axis=None
+id=input_grid_1_object_8, color=6, cells=1, height=1, width=1, bounds=(3,1)-(3,1), target_axis=None
+id=input_grid_1_object_9, color=8, cells=3, height=1, width=3, bounds=(3,3)-(3,5), target_axis=vertical
+id=input_grid_1_object_10, color=7, cells=4, height=2, width=3, bounds=(4,3)-(5,5), target_axis=vertical
+
+OUTPUT SHAPES:
+id=output_grid_1_object_1, color=1, cells=19, height=6, width=5, bounds=(0,0)-(5,4)
+id=output_grid_1_object_2, color=2, cells=4, height=2, width=3, bounds=(0,1)-(1,3)
+id=output_grid_1_object_3, color=4, cells=3, height=1, width=3, bounds=(2,1)-(2,3)
+id=output_grid_1_object_4, color=6, cells=4, height=2, width=3, bounds=(3,1)-(4,3)
+
+COLOR MAPPINGS:
+COLOR KEY MAPPINGS: [{3: 2, 8: 4, 7: 6}]
+
+REGION QUAD COMPLETIONS: []
+INPUT REGIONS: 0
+
+ENCLOSED SHAPE TRANSFORMATIONS:
+
+ENCLOSED SHAPE CHANGE CANDIDATES:
+
+ENCLOSED SHAPES:
+SHAPE TRANSFORMATION MATCH: False
+
+OBJECT SLOTS:
+
+SLOT MATCHES:
+SLOT MOVE MATCH: False
+
+SLOT MOVE TRANSFORMATIONS: []
+
+FIT SLOT CANDIDATES:
+
+==============================
+TRAINING SET 2
+==============================
+
+INPUT GRID:
+[[0 0 3 8 7 0 0]
+ [0 0 5 2 9 0 0]
+ [0 0 1 3 1 1 1]
+ [0 0 1 3 3 1 1]
+ [0 0 1 8 3 8 1]
+ [0 0 1 7 8 7 1]
+ [0 0 1 7 7 7 1]
+ [0 0 1 1 1 1 1]]
+
+OUTPUT GRID:
+[[1 5 1 1 1]
+ [1 5 5 1 1]
+ [1 2 5 2 1]
+ [1 9 2 9 1]
+ [1 9 9 9 1]
+ [1 1 1 1 1]]
+
+INPUT SHAPES:
+id=input_grid_2_object_1, color=3, cells=1, height=1, width=1, bounds=(0,2)-(0,2), target_axis=None
+id=input_grid_2_object_2, color=8, cells=1, height=1, width=1, bounds=(0,3)-(0,3), target_axis=None
+id=input_grid_2_object_3, color=7, cells=1, height=1, width=1, bounds=(0,4)-(0,4), target_axis=None
+id=input_grid_2_object_4, color=5, cells=1, height=1, width=1, bounds=(1,2)-(1,2), target_axis=None
+id=input_grid_2_object_5, color=2, cells=1, height=1, width=1, bounds=(1,3)-(1,3), target_axis=None
+id=input_grid_2_object_6, color=9, cells=1, height=1, width=1, bounds=(1,4)-(1,4), target_axis=None
+id=input_grid_2_object_7, color=1, cells=18, height=6, width=5, bounds=(2,2)-(7,6), target_axis=horizontal
+id=input_grid_2_object_8, color=3, cells=4, height=3, width=2, bounds=(2,3)-(4,4), target_axis=horizontal
+id=input_grid_2_object_9, color=8, cells=3, height=2, width=3, bounds=(4,3)-(5,5), target_axis=vertical
+id=input_grid_2_object_10, color=7, cells=5, height=2, width=3, bounds=(5,3)-(6,5), target_axis=vertical
+
+OUTPUT SHAPES:
+id=output_grid_2_object_1, color=1, cells=18, height=6, width=5, bounds=(0,0)-(5,4)
+id=output_grid_2_object_2, color=5, cells=4, height=3, width=2, bounds=(0,1)-(2,2)
+id=output_grid_2_object_3, color=2, cells=3, height=2, width=3, bounds=(2,1)-(3,3)
+id=output_grid_2_object_4, color=9, cells=5, height=2, width=3, bounds=(3,1)-(4,3)
+
+COLOR MAPPINGS:
+COLOR KEY MAPPINGS: [{3: 5, 8: 2, 7: 9}]
+
+REGION QUAD COMPLETIONS: []
+INPUT REGIONS: 0
+
+ENCLOSED SHAPE TRANSFORMATIONS:
+
+ENCLOSED SHAPE CHANGE CANDIDATES:
+
+ENCLOSED SHAPES:
+SHAPE TRANSFORMATION MATCH: False
+
+OBJECT SLOTS:
+
+SLOT MATCHES:
+SLOT MOVE MATCH: False
+
+SLOT MOVE TRANSFORMATIONS: []
+
+FIT SLOT CANDIDATES:
+
+==============================
+TRAINING SET 3
+==============================
+
+INPUT GRID:
+[[0 0 0 0 0 0 0 0 0 0 0]
+ [0 1 1 3 1 1 4 3 0 5 5]
+ [0 1 3 3 3 1 6 8 0 0 5]
+ [0 1 8 8 8 1 2 7 0 0 0]
+ [0 1 7 7 7 1 0 0 0 0 0]
+ [0 1 1 7 1 1 0 0 0 0 0]
+ [0 1 1 1 1 1 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0]]
+
+OUTPUT GRID:
+[[1 1 4 1 1]
+ [1 4 4 4 1]
+ [1 6 6 6 1]
+ [1 2 2 2 1]
+ [1 1 2 1 1]
+ [1 1 1 1 1]]
+
+INPUT SHAPES:
+id=input_grid_3_object_1, color=1, cells=19, height=6, width=5, bounds=(1,1)-(6,5), target_axis=horizontal
+id=input_grid_3_object_2, color=3, cells=4, height=2, width=3, bounds=(1,2)-(2,4), target_axis=vertical
+id=input_grid_3_object_3, color=6, cells=1, height=1, width=1, bounds=(2,6)-(2,6), target_axis=None
+id=input_grid_3_object_4, color=8, cells=1, height=1, width=1, bounds=(2,7)-(2,7), target_axis=None
+id=input_grid_3_object_5, color=5, cells=3, height=2, width=2, bounds=(1,9)-(2,10), target_axis=None
+id=input_grid_3_object_6, color=8, cells=3, height=1, width=3, bounds=(3,2)-(3,4), target_axis=vertical
+id=input_grid_3_object_7, color=2, cells=1, height=1, width=1, bounds=(3,6)-(3,6), target_axis=None
+id=input_grid_3_object_8, color=7, cells=1, height=1, width=1, bounds=(3,7)-(3,7), target_axis=None
+id=input_grid_3_object_9, color=7, cells=4, height=2, width=3, bounds=(4,2)-(5,4), target_axis=vertical
+
+OUTPUT SHAPES:
+id=output_grid_3_object_1, color=1, cells=19, height=6, width=5, bounds=(0,0)-(5,4)
+id=output_grid_3_object_2, color=4, cells=4, height=2, width=3, bounds=(0,1)-(1,3)
+id=output_grid_3_object_3, color=6, cells=3, height=1, width=3, bounds=(2,1)-(2,3)
+id=output_grid_3_object_4, color=2, cells=4, height=2, width=3, bounds=(3,1)-(4,3)
+
+COLOR MAPPINGS:
+COLOR KEY MAPPINGS: [{3: 4, 8: 6, 7: 2}]
+
+REGION QUAD COMPLETIONS: []
+INPUT REGIONS: 0
+
+ENCLOSED SHAPE TRANSFORMATIONS:
+
+ENCLOSED SHAPE CHANGE CANDIDATES:
+
+ENCLOSED SHAPES:
+SHAPE TRANSFORMATION MATCH: False
+
+OBJECT SLOTS:
+
+SLOT MATCHES:
+SLOT MOVE MATCH: False
+
+SLOT MOVE TRANSFORMATIONS: []
+
+FIT SLOT CANDIDATES:
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'crop_to_object', 'object_reference': 'largest'}
+{'change_type': 'color_mapping', 'mapping_source': 'color_key'}
+
+==============================
+TRAINING SET 1
+==============================
+
+INPUT GRID:
+[[0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 5 1 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 7 7 7 7 7 7 0 0 0 0]
+ [0 0 0 7 3 3 2 3 7 0 0 0 0]
+ [0 0 0 7 3 2 2 3 7 0 0 0 0]
+ [0 0 0 7 3 3 2 3 7 0 0 0 0]
+ [0 0 0 7 7 7 7 7 7 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 4 2 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0]]
+
+OUTPUT GRID:
+[[7 7 7 7 7 7]
+ [7 3 3 4 3 7]
+ [7 3 4 4 3 7]
+ [7 3 3 4 3 7]
+ [7 7 7 7 7 7]]
+
+INPUT SHAPES:
+id=input_grid_1_object_1, color=5, cells=1, height=1, width=1, bounds=(2,9)-(2,9), target_axis=None
+id=input_grid_1_object_2, color=1, cells=1, height=1, width=1, bounds=(2,10)-(2,10), target_axis=None
+id=input_grid_1_object_3, color=7, cells=18, height=5, width=6, bounds=(4,3)-(8,8), target_axis=vertical
+id=input_grid_1_object_4, color=3, cells=5, height=3, width=2, bounds=(5,4)-(7,5), target_axis=horizontal
+id=input_grid_1_object_5, color=2, cells=4, height=3, width=2, bounds=(5,5)-(7,6), target_axis=horizontal
+id=input_grid_1_object_6, color=3, cells=3, height=3, width=1, bounds=(5,7)-(7,7), target_axis=horizontal
+id=input_grid_1_object_7, color=4, cells=1, height=1, width=1, bounds=(11,1)-(11,1), target_axis=None
+id=input_grid_1_object_8, color=2, cells=1, height=1, width=1, bounds=(11,2)-(11,2), target_axis=None
+
+OUTPUT SHAPES:
+id=output_grid_1_object_1, color=7, cells=18, height=5, width=6, bounds=(0,0)-(4,5)
+id=output_grid_1_object_2, color=3, cells=5, height=3, width=2, bounds=(1,1)-(3,2)
+id=output_grid_1_object_3, color=4, cells=4, height=3, width=2, bounds=(1,2)-(3,3)
+id=output_grid_1_object_4, color=3, cells=3, height=3, width=1, bounds=(1,4)-(3,4)
+
+COLOR MAPPINGS:
+COLOR KEY MAPPINGS: [{2: 4}]
+
+REGION QUAD COMPLETIONS: []
+INPUT REGIONS: 0
+
+ENCLOSED SHAPE TRANSFORMATIONS:
+
+ENCLOSED SHAPE CHANGE CANDIDATES:
+
+ENCLOSED SHAPES:
+SHAPE TRANSFORMATION MATCH: False
+
+OBJECT SLOTS:
+
+SLOT MATCHES:
+SLOT MOVE MATCH: False
+
+SLOT MOVE TRANSFORMATIONS: []
+
+FIT SLOT CANDIDATES:
+
+==============================
+TRAINING SET 2
+==============================
+
+INPUT GRID:
+[[0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 1 1 1 1 1 1 0 0 0]
+ [0 0 0 1 8 8 6 8 1 0 0 0]
+ [0 0 0 1 8 6 6 8 1 0 0 0]
+ [0 0 0 1 8 8 6 8 1 0 0 0]
+ [0 0 0 1 1 1 1 1 1 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0]]
+
+OUTPUT GRID:
+[[1 1 1 1 1 1]
+ [1 8 8 6 8 1]
+ [1 8 6 6 8 1]
+ [1 8 8 6 8 1]
+ [1 1 1 1 1 1]]
+
+INPUT SHAPES:
+id=input_grid_2_object_1, color=1, cells=18, height=5, width=6, bounds=(4,3)-(8,8), target_axis=vertical
+id=input_grid_2_object_2, color=8, cells=5, height=3, width=2, bounds=(5,4)-(7,5), target_axis=horizontal
+id=input_grid_2_object_3, color=6, cells=4, height=3, width=2, bounds=(5,5)-(7,6), target_axis=horizontal
+id=input_grid_2_object_4, color=8, cells=3, height=3, width=1, bounds=(5,7)-(7,7), target_axis=horizontal
+
+OUTPUT SHAPES:
+id=output_grid_2_object_1, color=1, cells=18, height=5, width=6, bounds=(0,0)-(4,5)
+id=output_grid_2_object_2, color=8, cells=5, height=3, width=2, bounds=(1,1)-(3,2)
+id=output_grid_2_object_3, color=6, cells=4, height=3, width=2, bounds=(1,2)-(3,3)
+id=output_grid_2_object_4, color=8, cells=3, height=3, width=1, bounds=(1,4)-(3,4)
+
+COLOR MAPPINGS:
+COLOR KEY MAPPINGS: []
+
+REGION QUAD COMPLETIONS: []
+INPUT REGIONS: 0
+
+ENCLOSED SHAPE TRANSFORMATIONS:
+
+ENCLOSED SHAPE CHANGE CANDIDATES:
+
+ENCLOSED SHAPES:
+SHAPE TRANSFORMATION MATCH: False
+
+OBJECT SLOTS:
+
+SLOT MATCHES:
+SLOT MOVE MATCH: False
+
+SLOT MOVE TRANSFORMATIONS: []
+
+FIT SLOT CANDIDATES:
+
+==============================
+TRAINING SET 3
+==============================
+
+INPUT GRID:
+[[0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 9 4 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 5 5 5 5 5 5 5 0 0 0]
+ [0 0 0 0 5 2 2 8 2 2 5 0 0 0]
+ [0 0 0 0 5 2 8 8 8 2 5 0 0 0]
+ [0 0 0 0 5 2 2 8 2 2 5 0 0 0]
+ [0 0 0 0 5 5 5 5 5 5 5 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 1 8 0 0 0 0 0 0 0 0 0 0 0]]
+
+OUTPUT GRID:
+[[5 5 5 5 5 5 5]
+ [5 2 2 1 2 2 5]
+ [5 2 1 1 1 2 5]
+ [5 2 2 1 2 2 5]
+ [5 5 5 5 5 5 5]]
+
+INPUT SHAPES:
+id=input_grid_3_object_1, color=9, cells=1, height=1, width=1, bounds=(2,10)-(2,10), target_axis=None
+id=input_grid_3_object_2, color=4, cells=1, height=1, width=1, bounds=(2,11)-(2,11), target_axis=None
+id=input_grid_3_object_3, color=5, cells=20, height=5, width=7, bounds=(4,4)-(8,10), target_axis=vertical
+id=input_grid_3_object_4, color=2, cells=5, height=3, width=2, bounds=(5,5)-(7,6), target_axis=horizontal
+id=input_grid_3_object_5, color=8, cells=5, height=3, width=3, bounds=(5,6)-(7,8), target_axis=None
+id=input_grid_3_object_6, color=2, cells=5, height=3, width=2, bounds=(5,8)-(7,9), target_axis=horizontal
+id=input_grid_3_object_7, color=1, cells=1, height=1, width=1, bounds=(13,1)-(13,1), target_axis=None
+id=input_grid_3_object_8, color=8, cells=1, height=1, width=1, bounds=(13,2)-(13,2), target_axis=None
+
+OUTPUT SHAPES:
+id=output_grid_3_object_1, color=5, cells=20, height=5, width=7, bounds=(0,0)-(4,6)
+id=output_grid_3_object_2, color=2, cells=5, height=3, width=2, bounds=(1,1)-(3,2)
+id=output_grid_3_object_3, color=1, cells=5, height=3, width=3, bounds=(1,2)-(3,4)
+id=output_grid_3_object_4, color=2, cells=5, height=3, width=2, bounds=(1,4)-(3,5)
+
+COLOR MAPPINGS:
+COLOR KEY MAPPINGS: [{8: 1}]
+
+REGION QUAD COMPLETIONS: []
+INPUT REGIONS: 0
+
+ENCLOSED SHAPE TRANSFORMATIONS:
+
+ENCLOSED SHAPE CHANGE CANDIDATES:
+
+ENCLOSED SHAPES:
+SHAPE TRANSFORMATION MATCH: False
+
+OBJECT SLOTS:
+
+SLOT MATCHES:
+SLOT MOVE MATCH: False
+
+SLOT MOVE TRANSFORMATIONS: []
+
+FIT SLOT CANDIDATES:
+
+==============================
+TRAINING SET 4
+==============================
+
+INPUT GRID:
+[[0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 3 3 3 3 3 0 0 0 0]
+ [0 0 0 0 3 6 6 9 3 0 0 0 0]
+ [0 0 0 0 3 6 9 9 3 0 0 0 0]
+ [0 0 0 0 3 6 6 9 3 0 0 0 0]
+ [0 0 0 0 3 3 3 3 3 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0 0]]
+
+OUTPUT GRID:
+[[3 3 3 3 3]
+ [3 6 6 9 3]
+ [3 6 9 9 3]
+ [3 6 6 9 3]
+ [3 3 3 3 3]]
+
+INPUT SHAPES:
+id=input_grid_4_object_1, color=3, cells=16, height=5, width=5, bounds=(4,4)-(8,8), target_axis=None
+id=input_grid_4_object_2, color=6, cells=5, height=3, width=2, bounds=(5,5)-(7,6), target_axis=horizontal
+id=input_grid_4_object_3, color=9, cells=4, height=3, width=2, bounds=(5,6)-(7,7), target_axis=horizontal
+
+OUTPUT SHAPES:
+id=output_grid_4_object_1, color=3, cells=16, height=5, width=5, bounds=(0,0)-(4,4)
+id=output_grid_4_object_2, color=6, cells=5, height=3, width=2, bounds=(1,1)-(3,2)
+id=output_grid_4_object_3, color=9, cells=4, height=3, width=2, bounds=(1,2)-(3,3)
+
+COLOR MAPPINGS:
+COLOR KEY MAPPINGS: []
+
+REGION QUAD COMPLETIONS: []
+INPUT REGIONS: 0
+
+ENCLOSED SHAPE TRANSFORMATIONS:
+
+ENCLOSED SHAPE CHANGE CANDIDATES:
+
+ENCLOSED SHAPES:
+SHAPE TRANSFORMATION MATCH: False
+
+OBJECT SLOTS:
+
+SLOT MATCHES:
+SLOT MOVE MATCH: False
+
+SLOT MOVE TRANSFORMATIONS: []
+
+FIT SLOT CANDIDATES:
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'crop_to_object', 'object_reference': 'largest'}
+
+==============================
+TRAINING SET 1
+==============================
+
+INPUT GRID:
+[[0 4 4 4 0 6 0 4 4 4 0]
+ [4 4 4 4 4 6 4 4 4 4 4]
+ [4 4 4 4 4 6 4 4 4 4 4]
+ [4 4 4 4 0 6 0 4 4 4 4]
+ [0 4 4 4 4 6 4 4 4 4 0]
+ [6 6 6 6 6 6 6 6 6 6 6]
+ [0 4 4 4 4 6 0 0 0 0 0]
+ [4 4 4 4 0 6 0 0 0 0 0]
+ [4 4 4 4 4 6 0 0 0 0 0]
+ [4 4 4 4 4 6 0 0 0 0 0]
+ [0 4 4 4 0 6 0 0 0 0 0]]
+
+OUTPUT GRID:
+[[0 4 4 4 0 6 0 4 4 4 0]
+ [4 4 4 4 4 6 4 4 4 4 4]
+ [4 4 4 4 4 6 4 4 4 4 4]
+ [4 4 4 4 0 6 0 4 4 4 4]
+ [0 4 4 4 4 6 4 4 4 4 0]
+ [6 6 6 6 6 6 6 6 6 6 6]
+ [0 4 4 4 4 6 4 4 4 4 0]
+ [4 4 4 4 0 6 0 4 4 4 4]
+ [4 4 4 4 4 6 4 4 4 4 4]
+ [4 4 4 4 4 6 4 4 4 4 4]
+ [0 4 4 4 0 6 0 4 4 4 0]]
+
+INPUT SHAPES:
+id=input_grid_1_object_1, color=4, cells=21, height=5, width=5, bounds=(0,0)-(4,4), target_axis=vertical
+id=input_grid_1_object_2, color=6, cells=21, height=11, width=11, bounds=(0,0)-(10,10), target_axis=None
+id=input_grid_1_object_3, color=4, cells=21, height=5, width=5, bounds=(0,6)-(4,10), target_axis=vertical
+id=input_grid_1_object_4, color=4, cells=21, height=5, width=5, bounds=(6,0)-(10,4), target_axis=vertical
+
+OUTPUT SHAPES:
+id=output_grid_1_object_1, color=4, cells=21, height=5, width=5, bounds=(0,0)-(4,4)
+id=output_grid_1_object_2, color=6, cells=21, height=11, width=11, bounds=(0,0)-(10,10)
+id=output_grid_1_object_3, color=4, cells=21, height=5, width=5, bounds=(0,6)-(4,10)
+id=output_grid_1_object_4, color=4, cells=21, height=5, width=5, bounds=(6,0)-(10,4)
+id=output_grid_1_object_5, color=4, cells=21, height=5, width=5, bounds=(6,6)-(10,10)
+
+COLOR MAPPINGS:
+COLOR KEY MAPPINGS: []
+
+REGION QUAD COMPLETIONS: [{'region': {'grid_id': 'input_grid_1_region_4', 'grid_type': 'region', 'parent_id': 'input_grid_1', 'parent_top': 6, 'parent_bottom': 10, 'parent_left': 6, 'parent_right': 10, 'height': 5, 'width': 5, 'colors': {0}, 'color_counts': {0: 25}, 'is_solid': True, 'full_rows': [{'index': 0, 'color': 0}, {'index': 1, 'color': 0}, {'index': 2, 'color': 0}, {'index': 3, 'color': 0}, {'index': 4, 'color': 0}], 'full_columns': [{'index': 0, 'color': 0}, {'index': 1, 'color': 0}, {'index': 2, 'color': 0}, {'index': 3, 'color': 0}, {'index': 4, 'color': 0}], 'corners': {'top_left': 0, 'top_right': 0, 'bottom_left': 0, 'bottom_right': 0}, 'edges': {'top': [0, 0, 0, 0, 0], 'bottom': [0, 0, 0, 0, 0], 'left': [0, 0, 0, 0, 0], 'right': [0, 0, 0, 0, 0]}}, 'grid': array([[4, 4, 4, 4, 0],
+       [0, 4, 4, 4, 4],
+       [4, 4, 4, 4, 4],
+       [4, 4, 4, 4, 4],
+       [0, 4, 4, 4, 0]])}]
+INPUT REGIONS: 4
+
+ENCLOSED SHAPE TRANSFORMATIONS:
+
+ENCLOSED SHAPE CHANGE CANDIDATES:
+
+ENCLOSED SHAPES:
+SHAPE TRANSFORMATION MATCH: False
+
+OBJECT SLOTS:
+target=input_grid_1_object_1, color=4, slots=[{'left': 0, 'right': 0, 'width': 1}, {'left': 4, 'right': 4, 'width': 1}]
+target=input_grid_1_object_3, color=4, slots=[{'left': 6, 'right': 6, 'width': 1}, {'left': 10, 'right': 10, 'width': 1}]
+target=input_grid_1_object_4, color=4, slots=[{'left': 0, 'right': 0, 'width': 1}]
+
+SLOT MATCHES:
+SLOT MOVE MATCH: False
+
+SLOT MOVE TRANSFORMATIONS: []
+
+FIT SLOT CANDIDATES:
+
+==============================
+TRAINING SET 2
+==============================
+
+INPUT GRID:
+[[0 0 0 0 0 3 7 7 7 0 7]
+ [0 0 0 0 0 3 0 7 7 7 7]
+ [0 0 0 0 0 3 7 7 7 7 7]
+ [0 0 0 0 0 3 7 7 7 7 0]
+ [0 0 0 0 0 3 7 0 7 7 7]
+ [3 3 3 3 3 3 3 3 3 3 3]
+ [7 7 7 0 7 3 7 0 7 7 7]
+ [0 7 7 7 7 3 7 7 7 7 0]
+ [7 7 7 7 7 3 7 7 7 7 7]
+ [7 7 7 7 0 3 0 7 7 7 7]
+ [7 0 7 7 7 3 7 7 7 0 7]]
+
+OUTPUT GRID:
+[[7 0 7 7 7 3 7 7 7 0 7]
+ [7 7 7 7 0 3 0 7 7 7 7]
+ [7 7 7 7 7 3 7 7 7 7 7]
+ [0 7 7 7 7 3 7 7 7 7 0]
+ [7 7 7 0 7 3 7 0 7 7 7]
+ [3 3 3 3 3 3 3 3 3 3 3]
+ [7 7 7 0 7 3 7 0 7 7 7]
+ [0 7 7 7 7 3 7 7 7 7 0]
+ [7 7 7 7 7 3 7 7 7 7 7]
+ [7 7 7 7 0 3 0 7 7 7 7]
+ [7 0 7 7 7 3 7 7 7 0 7]]
+
+INPUT SHAPES:
+id=input_grid_2_object_1, color=3, cells=21, height=11, width=11, bounds=(0,0)-(10,10), target_axis=None
+id=input_grid_2_object_2, color=7, cells=21, height=5, width=5, bounds=(0,6)-(4,10), target_axis=None
+id=input_grid_2_object_3, color=7, cells=21, height=5, width=5, bounds=(6,0)-(10,4), target_axis=None
+id=input_grid_2_object_4, color=7, cells=21, height=5, width=5, bounds=(6,6)-(10,10), target_axis=None
+
+OUTPUT SHAPES:
+id=output_grid_2_object_1, color=7, cells=21, height=5, width=5, bounds=(0,0)-(4,4)
+id=output_grid_2_object_2, color=3, cells=21, height=11, width=11, bounds=(0,0)-(10,10)
+id=output_grid_2_object_3, color=7, cells=21, height=5, width=5, bounds=(0,6)-(4,10)
+id=output_grid_2_object_4, color=7, cells=21, height=5, width=5, bounds=(6,0)-(10,4)
+id=output_grid_2_object_5, color=7, cells=21, height=5, width=5, bounds=(6,6)-(10,10)
+
+COLOR MAPPINGS:
+COLOR KEY MAPPINGS: []
+
+REGION QUAD COMPLETIONS: [{'region': {'grid_id': 'input_grid_2_region_1', 'grid_type': 'region', 'parent_id': 'input_grid_2', 'parent_top': 0, 'parent_bottom': 4, 'parent_left': 0, 'parent_right': 4, 'height': 5, 'width': 5, 'colors': {0}, 'color_counts': {0: 25}, 'is_solid': True, 'full_rows': [{'index': 0, 'color': 0}, {'index': 1, 'color': 0}, {'index': 2, 'color': 0}, {'index': 3, 'color': 0}, {'index': 4, 'color': 0}], 'full_columns': [{'index': 0, 'color': 0}, {'index': 1, 'color': 0}, {'index': 2, 'color': 0}, {'index': 3, 'color': 0}, {'index': 4, 'color': 0}], 'corners': {'top_left': 0, 'top_right': 0, 'bottom_left': 0, 'bottom_right': 0}, 'edges': {'top': [0, 0, 0, 0, 0], 'bottom': [0, 0, 0, 0, 0], 'left': [0, 0, 0, 0, 0], 'right': [0, 0, 0, 0, 0]}}, 'grid': array([[7, 0, 7, 7, 7],
+       [7, 7, 7, 7, 0],
+       [7, 7, 7, 7, 7],
+       [0, 7, 7, 7, 7],
+       [7, 7, 7, 0, 7]])}]
+INPUT REGIONS: 4
+
+ENCLOSED SHAPE TRANSFORMATIONS:
+
+ENCLOSED SHAPE CHANGE CANDIDATES:
+
+ENCLOSED SHAPES:
+SHAPE TRANSFORMATION MATCH: False
+
+OBJECT SLOTS:
+target=input_grid_2_object_2, color=7, slots=[{'left': 9, 'right': 9, 'width': 1}]
+target=input_grid_2_object_3, color=7, slots=[{'left': 3, 'right': 3, 'width': 1}]
+target=input_grid_2_object_4, color=7, slots=[{'left': 7, 'right': 7, 'width': 1}]
+
+SLOT MATCHES:
+SLOT MOVE MATCH: False
+
+SLOT MOVE TRANSFORMATIONS: []
+
+FIT SLOT CANDIDATES:
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'complete_sig_region_combos'}
+
+==============================
+TRAINING SET 1
+==============================
+
+INPUT GRID:
+[[3 2 0 0 0 0 0 0 0 0 0]
+ [8 4 0 0 0 0 0 0 0 0 0]
+ [7 6 0 0 1 1 3 1 1 0 0]
+ [0 0 0 0 1 3 3 3 1 0 0]
+ [0 0 0 0 1 8 8 8 1 0 0]
+ [0 0 0 0 1 7 7 7 1 0 0]
+ [0 0 0 0 1 1 7 1 1 0 0]
+ [0 0 0 0 1 1 1 1 1 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0]]
+
+OUTPUT GRID:
+[[1 1 2 1 1]
+ [1 2 2 2 1]
+ [1 4 4 4 1]
+ [1 6 6 6 1]
+ [1 1 6 1 1]
+ [1 1 1 1 1]]
+
+INPUT SHAPES:
+id=input_grid_1_object_1, color=3, cells=1, height=1, width=1, bounds=(0,0)-(0,0), target_axis=None
+id=input_grid_1_object_2, color=2, cells=1, height=1, width=1, bounds=(0,1)-(0,1), target_axis=None
+id=input_grid_1_object_3, color=8, cells=1, height=1, width=1, bounds=(1,0)-(1,0), target_axis=None
+id=input_grid_1_object_4, color=4, cells=1, height=1, width=1, bounds=(1,1)-(1,1), target_axis=None
+id=input_grid_1_object_5, color=7, cells=1, height=1, width=1, bounds=(2,0)-(2,0), target_axis=None
+id=input_grid_1_object_6, color=6, cells=1, height=1, width=1, bounds=(2,1)-(2,1), target_axis=None
+id=input_grid_1_object_7, color=1, cells=19, height=6, width=5, bounds=(2,4)-(7,8), target_axis=horizontal
+id=input_grid_1_object_8, color=3, cells=4, height=2, width=3, bounds=(2,5)-(3,7), target_axis=vertical
+id=input_grid_1_object_9, color=8, cells=3, height=1, width=3, bounds=(4,5)-(4,7), target_axis=vertical
+id=input_grid_1_object_10, color=7, cells=4, height=2, width=3, bounds=(5,5)-(6,7), target_axis=vertical
+
+OUTPUT SHAPES:
+id=output_grid_1_object_1, color=1, cells=19, height=6, width=5, bounds=(0,0)-(5,4)
+id=output_grid_1_object_2, color=2, cells=4, height=2, width=3, bounds=(0,1)-(1,3)
+id=output_grid_1_object_3, color=4, cells=3, height=1, width=3, bounds=(2,1)-(2,3)
+id=output_grid_1_object_4, color=6, cells=4, height=2, width=3, bounds=(3,1)-(4,3)
+
+COLOR MAPPINGS:
+COLOR KEY MAPPINGS: [{3: 2, 8: 4, 7: 6}]
+
+REGION QUAD COMPLETIONS: []
+INPUT REGIONS: 0
+
+ENCLOSED SHAPE TRANSFORMATIONS:
+
+ENCLOSED SHAPE CHANGE CANDIDATES:
+
+ENCLOSED SHAPES:
+SHAPE TRANSFORMATION MATCH: False
+
+OBJECT SLOTS:
+
+SLOT MATCHES:
+SLOT MOVE MATCH: False
+
+SLOT MOVE TRANSFORMATIONS: []
+
+FIT SLOT CANDIDATES:
+
+==============================
+TRAINING SET 2
+==============================
+
+INPUT GRID:
+[[0 0 3 8 7 0 0 0 0]
+ [0 0 2 4 6 0 0 0 0]
+ [0 0 0 0 0 0 0 0 0]
+ [0 1 3 1 1 1 0 0 0]
+ [0 1 3 3 1 1 0 0 0]
+ [0 1 8 3 8 1 0 0 0]
+ [0 1 7 8 7 1 0 0 0]
+ [0 1 7 7 7 1 0 0 0]
+ [0 1 1 1 1 1 0 0 0]]
+
+OUTPUT GRID:
+[[1 2 1 1 1]
+ [1 2 2 1 1]
+ [1 4 2 4 1]
+ [1 6 4 6 1]
+ [1 6 6 6 1]
+ [1 1 1 1 1]]
+
+INPUT SHAPES:
+id=input_grid_2_object_1, color=3, cells=1, height=1, width=1, bounds=(0,2)-(0,2), target_axis=None
+id=input_grid_2_object_2, color=8, cells=1, height=1, width=1, bounds=(0,3)-(0,3), target_axis=None
+id=input_grid_2_object_3, color=7, cells=1, height=1, width=1, bounds=(0,4)-(0,4), target_axis=None
+id=input_grid_2_object_4, color=2, cells=1, height=1, width=1, bounds=(1,2)-(1,2), target_axis=None
+id=input_grid_2_object_5, color=4, cells=1, height=1, width=1, bounds=(1,3)-(1,3), target_axis=None
+id=input_grid_2_object_6, color=6, cells=1, height=1, width=1, bounds=(1,4)-(1,4), target_axis=None
+id=input_grid_2_object_7, color=1, cells=18, height=6, width=5, bounds=(3,1)-(8,5), target_axis=horizontal
+id=input_grid_2_object_8, color=3, cells=4, height=3, width=2, bounds=(3,2)-(5,3), target_axis=horizontal
+id=input_grid_2_object_9, color=8, cells=3, height=2, width=3, bounds=(5,2)-(6,4), target_axis=vertical
+id=input_grid_2_object_10, color=7, cells=5, height=2, width=3, bounds=(6,2)-(7,4), target_axis=vertical
+
+OUTPUT SHAPES:
+id=output_grid_2_object_1, color=1, cells=18, height=6, width=5, bounds=(0,0)-(5,4)
+id=output_grid_2_object_2, color=2, cells=4, height=3, width=2, bounds=(0,1)-(2,2)
+id=output_grid_2_object_3, color=4, cells=3, height=2, width=3, bounds=(2,1)-(3,3)
+id=output_grid_2_object_4, color=6, cells=5, height=2, width=3, bounds=(3,1)-(4,3)
+
+COLOR MAPPINGS:
+COLOR KEY MAPPINGS: [{3: 2, 8: 4, 7: 6}]
+
+REGION QUAD COMPLETIONS: []
+INPUT REGIONS: 0
+
+ENCLOSED SHAPE TRANSFORMATIONS:
+
+ENCLOSED SHAPE CHANGE CANDIDATES:
+
+ENCLOSED SHAPES:
+SHAPE TRANSFORMATION MATCH: False
+
+OBJECT SLOTS:
+
+SLOT MATCHES:
+SLOT MOVE MATCH: False
+
+SLOT MOVE TRANSFORMATIONS: []
+
+FIT SLOT CANDIDATES:
+
+==============================
+TRAINING SET 3
+==============================
+
+INPUT GRID:
+[[0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 3 2 0 0 0 0 0 0 5 5 0]
+ [0 8 4 0 1 1 3 1 1 0 5 0]
+ [0 7 6 0 1 3 3 3 1 0 0 0]
+ [0 0 0 0 1 8 8 8 1 0 0 0]
+ [0 0 0 0 1 7 7 7 1 0 0 0]
+ [0 0 0 0 1 1 7 1 1 0 0 0]
+ [0 0 0 0 1 1 1 1 1 0 0 0]
+ [0 0 0 0 0 0 0 0 0 0 0 0]]
+
+OUTPUT GRID:
+[[1 1 2 1 1]
+ [1 2 2 2 1]
+ [1 4 4 4 1]
+ [1 6 6 6 1]
+ [1 1 6 1 1]
+ [1 1 1 1 1]]
+
+INPUT SHAPES:
+id=input_grid_3_object_1, color=3, cells=1, height=1, width=1, bounds=(1,1)-(1,1), target_axis=None
+id=input_grid_3_object_2, color=2, cells=1, height=1, width=1, bounds=(1,2)-(1,2), target_axis=None
+id=input_grid_3_object_3, color=5, cells=3, height=2, width=2, bounds=(1,9)-(2,10), target_axis=None
+id=input_grid_3_object_4, color=8, cells=1, height=1, width=1, bounds=(2,1)-(2,1), target_axis=None
+id=input_grid_3_object_5, color=4, cells=1, height=1, width=1, bounds=(2,2)-(2,2), target_axis=None
+id=input_grid_3_object_6, color=1, cells=19, height=6, width=5, bounds=(2,4)-(7,8), target_axis=horizontal
+id=input_grid_3_object_7, color=3, cells=4, height=2, width=3, bounds=(2,5)-(3,7), target_axis=vertical
+id=input_grid_3_object_8, color=7, cells=1, height=1, width=1, bounds=(3,1)-(3,1), target_axis=None
+id=input_grid_3_object_9, color=6, cells=1, height=1, width=1, bounds=(3,2)-(3,2), target_axis=None
+id=input_grid_3_object_10, color=8, cells=3, height=1, width=3, bounds=(4,5)-(4,7), target_axis=vertical
+id=input_grid_3_object_11, color=7, cells=4, height=2, width=3, bounds=(5,5)-(6,7), target_axis=vertical
+
+OUTPUT SHAPES:
+id=output_grid_3_object_1, color=1, cells=19, height=6, width=5, bounds=(0,0)-(5,4)
+id=output_grid_3_object_2, color=2, cells=4, height=2, width=3, bounds=(0,1)-(1,3)
+id=output_grid_3_object_3, color=4, cells=3, height=1, width=3, bounds=(2,1)-(2,3)
+id=output_grid_3_object_4, color=6, cells=4, height=2, width=3, bounds=(3,1)-(4,3)
+
+COLOR MAPPINGS:
+COLOR KEY MAPPINGS: [{3: 2, 8: 4, 7: 6}]
+
+REGION QUAD COMPLETIONS: []
+INPUT REGIONS: 0
+
+ENCLOSED SHAPE TRANSFORMATIONS:
+
+ENCLOSED SHAPE CHANGE CANDIDATES:
+
+ENCLOSED SHAPES:
+SHAPE TRANSFORMATION MATCH: False
+
+OBJECT SLOTS:
+
+SLOT MATCHES:
+SLOT MOVE MATCH: False
+
+SLOT MOVE TRANSFORMATIONS: []
+
+FIT SLOT CANDIDATES:
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'crop_to_object', 'object_reference': 'largest'}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 2}
+{'change_type': 'color_mapping', 'from_color': 8, 'to_color': 4}
+{'change_type': 'color_mapping', 'from_color': 7, 'to_color': 6}
+{'change_type': 'color_mapping', 'mapping_source': 'color_key'}
+
+==============================
+TRAINING SET 1
+==============================
+
+INPUT GRID:
+[[0 1 2]
+ [3 0 4]
+ [5 6 0]]
+
+OUTPUT GRID:
+[[0 6 5 5 6 0 0 6 5]
+ [4 0 3 3 0 4 4 0 3]
+ [2 1 0 0 1 2 2 1 0]
+ [2 1 0 0 1 2 2 1 0]
+ [4 0 3 3 0 4 4 0 3]
+ [0 6 5 5 6 0 0 6 5]
+ [0 6 5 5 6 0 0 6 5]
+ [4 0 3 3 0 4 4 0 3]
+ [2 1 0 0 1 2 2 1 0]]
+
+INPUT SHAPES:
+id=input_grid_1_object_1, color=1, cells=1, height=1, width=1, bounds=(0,1)-(0,1), target_axis=None
+id=input_grid_1_object_2, color=2, cells=1, height=1, width=1, bounds=(0,2)-(0,2), target_axis=None
+id=input_grid_1_object_3, color=3, cells=1, height=1, width=1, bounds=(1,0)-(1,0), target_axis=None
+id=input_grid_1_object_4, color=4, cells=1, height=1, width=1, bounds=(1,2)-(1,2), target_axis=None
+id=input_grid_1_object_5, color=5, cells=1, height=1, width=1, bounds=(2,0)-(2,0), target_axis=None
+id=input_grid_1_object_6, color=6, cells=1, height=1, width=1, bounds=(2,1)-(2,1), target_axis=None
+
+OUTPUT SHAPES:
+id=output_grid_1_object_1, color=6, cells=1, height=1, width=1, bounds=(0,1)-(0,1)
+id=output_grid_1_object_2, color=5, cells=2, height=1, width=2, bounds=(0,2)-(0,3)
+id=output_grid_1_object_3, color=6, cells=1, height=1, width=1, bounds=(0,4)-(0,4)
+id=output_grid_1_object_4, color=6, cells=1, height=1, width=1, bounds=(0,7)-(0,7)
+id=output_grid_1_object_5, color=5, cells=1, height=1, width=1, bounds=(0,8)-(0,8)
+id=output_grid_1_object_6, color=4, cells=1, height=1, width=1, bounds=(1,0)-(1,0)
+id=output_grid_1_object_7, color=3, cells=2, height=1, width=2, bounds=(1,2)-(1,3)
+id=output_grid_1_object_8, color=4, cells=2, height=1, width=2, bounds=(1,5)-(1,6)
+id=output_grid_1_object_9, color=3, cells=1, height=1, width=1, bounds=(1,8)-(1,8)
+id=output_grid_1_object_10, color=2, cells=2, height=2, width=1, bounds=(2,0)-(3,0)
+id=output_grid_1_object_11, color=1, cells=2, height=2, width=1, bounds=(2,1)-(3,1)
+id=output_grid_1_object_12, color=1, cells=2, height=2, width=1, bounds=(2,4)-(3,4)
+id=output_grid_1_object_13, color=2, cells=4, height=2, width=2, bounds=(2,5)-(3,6)
+id=output_grid_1_object_14, color=1, cells=2, height=2, width=1, bounds=(2,7)-(3,7)
+id=output_grid_1_object_15, color=4, cells=1, height=1, width=1, bounds=(4,0)-(4,0)
+id=output_grid_1_object_16, color=3, cells=2, height=1, width=2, bounds=(4,2)-(4,3)
+id=output_grid_1_object_17, color=4, cells=2, height=1, width=2, bounds=(4,5)-(4,6)
+id=output_grid_1_object_18, color=3, cells=1, height=1, width=1, bounds=(4,8)-(4,8)
+id=output_grid_1_object_19, color=6, cells=2, height=2, width=1, bounds=(5,1)-(6,1)
+id=output_grid_1_object_20, color=5, cells=4, height=2, width=2, bounds=(5,2)-(6,3)
+id=output_grid_1_object_21, color=6, cells=2, height=2, width=1, bounds=(5,4)-(6,4)
+id=output_grid_1_object_22, color=6, cells=2, height=2, width=1, bounds=(5,7)-(6,7)
+id=output_grid_1_object_23, color=5, cells=2, height=2, width=1, bounds=(5,8)-(6,8)
+id=output_grid_1_object_24, color=4, cells=1, height=1, width=1, bounds=(7,0)-(7,0)
+id=output_grid_1_object_25, color=3, cells=2, height=1, width=2, bounds=(7,2)-(7,3)
+id=output_grid_1_object_26, color=4, cells=2, height=1, width=2, bounds=(7,5)-(7,6)
+id=output_grid_1_object_27, color=3, cells=1, height=1, width=1, bounds=(7,8)-(7,8)
+id=output_grid_1_object_28, color=2, cells=1, height=1, width=1, bounds=(8,0)-(8,0)
+id=output_grid_1_object_29, color=1, cells=1, height=1, width=1, bounds=(8,1)-(8,1)
+id=output_grid_1_object_30, color=1, cells=1, height=1, width=1, bounds=(8,4)-(8,4)
+id=output_grid_1_object_31, color=2, cells=2, height=1, width=2, bounds=(8,5)-(8,6)
+id=output_grid_1_object_32, color=1, cells=1, height=1, width=1, bounds=(8,7)-(8,7)
+
+COLOR MAPPINGS:
+COLOR KEY MAPPINGS: []
+
+REGION QUAD COMPLETIONS: []
+INPUT REGIONS: 0
+
+ENCLOSED SHAPE TRANSFORMATIONS:
+
+ENCLOSED SHAPE CHANGE CANDIDATES:
+
+ENCLOSED SHAPES:
+SHAPE TRANSFORMATION MATCH: False
+
+OBJECT SLOTS:
+
+SLOT MATCHES:
+SLOT MOVE MATCH: False
+
+SLOT MOVE TRANSFORMATIONS: []
+
+FIT SLOT CANDIDATES:
+
+==============================
+TRAINING SET 2
+==============================
+
+INPUT GRID:
+[[0 8 0]
+ [8 3 8]
+ [0 8 0]]
+
+OUTPUT GRID:
+[[0 8 0 0 8 0 0 8 0]
+ [8 3 8 8 3 8 8 3 8]
+ [0 8 0 0 8 0 0 8 0]
+ [0 8 0 0 8 0 0 8 0]
+ [8 3 8 8 3 8 8 3 8]
+ [0 8 0 0 8 0 0 8 0]
+ [0 8 0 0 8 0 0 8 0]
+ [8 3 8 8 3 8 8 3 8]
+ [0 8 0 0 8 0 0 8 0]]
+
+INPUT SHAPES:
+id=input_grid_2_object_1, color=8, cells=4, height=3, width=3, bounds=(0,0)-(2,2), target_axis=None
+id=input_grid_2_object_2, color=3, cells=1, height=1, width=1, bounds=(1,1)-(1,1), target_axis=None
+
+OUTPUT SHAPES:
+id=output_grid_2_object_1, color=8, cells=36, height=9, width=9, bounds=(0,0)-(8,8)
+id=output_grid_2_object_2, color=3, cells=1, height=1, width=1, bounds=(1,4)-(1,4)
+id=output_grid_2_object_3, color=3, cells=1, height=1, width=1, bounds=(1,7)-(1,7)
+id=output_grid_2_object_4, color=3, cells=1, height=1, width=1, bounds=(1,1)-(1,1)
+id=output_grid_2_object_5, color=3, cells=1, height=1, width=1, bounds=(4,1)-(4,1)
+id=output_grid_2_object_6, color=3, cells=1, height=1, width=1, bounds=(4,4)-(4,4)
+id=output_grid_2_object_7, color=3, cells=1, height=1, width=1, bounds=(4,7)-(4,7)
+id=output_grid_2_object_8, color=3, cells=1, height=1, width=1, bounds=(7,1)-(7,1)
+id=output_grid_2_object_9, color=3, cells=1, height=1, width=1, bounds=(7,4)-(7,4)
+id=output_grid_2_object_10, color=3, cells=1, height=1, width=1, bounds=(7,7)-(7,7)
+
+COLOR MAPPINGS:
+COLOR KEY MAPPINGS: []
+
+REGION QUAD COMPLETIONS: []
+INPUT REGIONS: 0
+
+ENCLOSED SHAPE TRANSFORMATIONS:
+
+ENCLOSED SHAPE CHANGE CANDIDATES:
+
+ENCLOSED SHAPES:
+SHAPE TRANSFORMATION MATCH: False
+
+OBJECT SLOTS:
+target=input_grid_2_object_1, color=8, slots=[{'left': 0, 'right': 0, 'width': 1}, {'left': 2, 'right': 2, 'width': 1}]
+
+SLOT MATCHES:
+source=input_grid_2_object_2, slot={'left': 0, 'right': 0, 'width': 1}, rotation=same
+SLOT MOVE MATCH: False
+
+SLOT MOVE TRANSFORMATIONS: []
+
+FIT SLOT CANDIDATES:
+
+==============================
+TRAINING SET 3
+==============================
+
+INPUT GRID:
+[[7 0 7]
+ [0 7 0]
+ [7 0 7]]
+
+OUTPUT GRID:
+[[7 0 7 7 0 7 7 0 7]
+ [0 7 0 0 7 0 0 7 0]
+ [7 0 7 7 0 7 7 0 7]
+ [7 0 7 7 0 7 7 0 7]
+ [0 7 0 0 7 0 0 7 0]
+ [7 0 7 7 0 7 7 0 7]
+ [7 0 7 7 0 7 7 0 7]
+ [0 7 0 0 7 0 0 7 0]
+ [7 0 7 7 0 7 7 0 7]]
+
+INPUT SHAPES:
+id=input_grid_3_object_1, color=7, cells=5, height=3, width=3, bounds=(0,0)-(2,2), target_axis=None
+
+OUTPUT SHAPES:
+id=output_grid_3_object_1, color=7, cells=45, height=9, width=9, bounds=(0,0)-(8,8)
+
+COLOR MAPPINGS:
+COLOR KEY MAPPINGS: []
+
+REGION QUAD COMPLETIONS: []
+INPUT REGIONS: 0
+
+ENCLOSED SHAPE TRANSFORMATIONS:
+
+ENCLOSED SHAPE CHANGE CANDIDATES:
+
+ENCLOSED SHAPES:
+SHAPE TRANSFORMATION MATCH: False
+
+OBJECT SLOTS:
+target=input_grid_3_object_1, color=7, slots=[{'left': 1, 'right': 1, 'width': 1}]
+
+SLOT MATCHES:
+SLOT MOVE MATCH: False
+
+SLOT MOVE TRANSFORMATIONS: []
+
+FIT SLOT CANDIDATES:
+
+==============================
+TRAINING SET 4
+==============================
+
+INPUT GRID:
+[[1 2 3]
+ [4 0 5]
+ [6 7 8]]
+
+OUTPUT GRID:
+[[8 7 6 6 7 8 8 7 6]
+ [5 0 4 4 0 5 5 0 4]
+ [3 2 1 1 2 3 3 2 1]
+ [3 2 1 1 2 3 3 2 1]
+ [5 0 4 4 0 5 5 0 4]
+ [8 7 6 6 7 8 8 7 6]
+ [8 7 6 6 7 8 8 7 6]
+ [5 0 4 4 0 5 5 0 4]
+ [3 2 1 1 2 3 3 2 1]]
+
+INPUT SHAPES:
+id=input_grid_4_object_1, color=1, cells=1, height=1, width=1, bounds=(0,0)-(0,0), target_axis=None
+id=input_grid_4_object_2, color=2, cells=1, height=1, width=1, bounds=(0,1)-(0,1), target_axis=None
+id=input_grid_4_object_3, color=3, cells=1, height=1, width=1, bounds=(0,2)-(0,2), target_axis=None
+id=input_grid_4_object_4, color=4, cells=1, height=1, width=1, bounds=(1,0)-(1,0), target_axis=None
+id=input_grid_4_object_5, color=5, cells=1, height=1, width=1, bounds=(1,2)-(1,2), target_axis=None
+id=input_grid_4_object_6, color=6, cells=1, height=1, width=1, bounds=(2,0)-(2,0), target_axis=None
+id=input_grid_4_object_7, color=7, cells=1, height=1, width=1, bounds=(2,1)-(2,1), target_axis=None
+id=input_grid_4_object_8, color=8, cells=1, height=1, width=1, bounds=(2,2)-(2,2), target_axis=None
+
+OUTPUT SHAPES:
+id=output_grid_4_object_1, color=8, cells=1, height=1, width=1, bounds=(0,0)-(0,0)
+id=output_grid_4_object_2, color=7, cells=1, height=1, width=1, bounds=(0,1)-(0,1)
+id=output_grid_4_object_3, color=6, cells=2, height=1, width=2, bounds=(0,2)-(0,3)
+id=output_grid_4_object_4, color=7, cells=1, height=1, width=1, bounds=(0,4)-(0,4)
+id=output_grid_4_object_5, color=8, cells=2, height=1, width=2, bounds=(0,5)-(0,6)
+id=output_grid_4_object_6, color=7, cells=1, height=1, width=1, bounds=(0,7)-(0,7)
+id=output_grid_4_object_7, color=6, cells=1, height=1, width=1, bounds=(0,8)-(0,8)
+id=output_grid_4_object_8, color=5, cells=1, height=1, width=1, bounds=(1,0)-(1,0)
+id=output_grid_4_object_9, color=4, cells=2, height=1, width=2, bounds=(1,2)-(1,3)
+id=output_grid_4_object_10, color=5, cells=2, height=1, width=2, bounds=(1,5)-(1,6)
+id=output_grid_4_object_11, color=4, cells=1, height=1, width=1, bounds=(1,8)-(1,8)
+id=output_grid_4_object_12, color=3, cells=2, height=2, width=1, bounds=(2,0)-(3,0)
+id=output_grid_4_object_13, color=2, cells=2, height=2, width=1, bounds=(2,1)-(3,1)
+id=output_grid_4_object_14, color=1, cells=4, height=2, width=2, bounds=(2,2)-(3,3)
+id=output_grid_4_object_15, color=2, cells=2, height=2, width=1, bounds=(2,4)-(3,4)
+id=output_grid_4_object_16, color=3, cells=4, height=2, width=2, bounds=(2,5)-(3,6)
+id=output_grid_4_object_17, color=2, cells=2, height=2, width=1, bounds=(2,7)-(3,7)
+id=output_grid_4_object_18, color=1, cells=2, height=2, width=1, bounds=(2,8)-(3,8)
+id=output_grid_4_object_19, color=5, cells=1, height=1, width=1, bounds=(4,0)-(4,0)
+id=output_grid_4_object_20, color=4, cells=2, height=1, width=2, bounds=(4,2)-(4,3)
+id=output_grid_4_object_21, color=5, cells=2, height=1, width=2, bounds=(4,5)-(4,6)
+id=output_grid_4_object_22, color=4, cells=1, height=1, width=1, bounds=(4,8)-(4,8)
+id=output_grid_4_object_23, color=8, cells=2, height=2, width=1, bounds=(5,0)-(6,0)
+id=output_grid_4_object_24, color=7, cells=2, height=2, width=1, bounds=(5,1)-(6,1)
+id=output_grid_4_object_25, color=6, cells=4, height=2, width=2, bounds=(5,2)-(6,3)
+id=output_grid_4_object_26, color=7, cells=2, height=2, width=1, bounds=(5,4)-(6,4)
+id=output_grid_4_object_27, color=8, cells=4, height=2, width=2, bounds=(5,5)-(6,6)
+id=output_grid_4_object_28, color=7, cells=2, height=2, width=1, bounds=(5,7)-(6,7)
+id=output_grid_4_object_29, color=6, cells=2, height=2, width=1, bounds=(5,8)-(6,8)
+id=output_grid_4_object_30, color=5, cells=1, height=1, width=1, bounds=(7,0)-(7,0)
+id=output_grid_4_object_31, color=4, cells=2, height=1, width=2, bounds=(7,2)-(7,3)
+id=output_grid_4_object_32, color=5, cells=2, height=1, width=2, bounds=(7,5)-(7,6)
+id=output_grid_4_object_33, color=4, cells=1, height=1, width=1, bounds=(7,8)-(7,8)
+id=output_grid_4_object_34, color=3, cells=1, height=1, width=1, bounds=(8,0)-(8,0)
+id=output_grid_4_object_35, color=2, cells=1, height=1, width=1, bounds=(8,1)-(8,1)
+id=output_grid_4_object_36, color=1, cells=2, height=1, width=2, bounds=(8,2)-(8,3)
+id=output_grid_4_object_37, color=2, cells=1, height=1, width=1, bounds=(8,4)-(8,4)
+id=output_grid_4_object_38, color=3, cells=2, height=1, width=2, bounds=(8,5)-(8,6)
+id=output_grid_4_object_39, color=2, cells=1, height=1, width=1, bounds=(8,7)-(8,7)
+id=output_grid_4_object_40, color=1, cells=1, height=1, width=1, bounds=(8,8)-(8,8)
+
+COLOR MAPPINGS:
+COLOR KEY MAPPINGS: []
+
+REGION QUAD COMPLETIONS: []
+INPUT REGIONS: 0
+
+ENCLOSED SHAPE TRANSFORMATIONS:
+
+ENCLOSED SHAPE CHANGE CANDIDATES:
+
+ENCLOSED SHAPES:
+SHAPE TRANSFORMATION MATCH: False
+
+OBJECT SLOTS:
+
+SLOT MATCHES:
+SLOT MOVE MATCH: False
+
+SLOT MOVE TRANSFORMATIONS: []
+
+FIT SLOT CANDIDATES:
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'tile_transformation', 'tile_transformations': [['rotation_180', 'flipped_v', 'rotation_180'], ['flipped_h', 'same', 'flipped_h'], ['rotation_180', 'flipped_v', 'rotation_180']]}
