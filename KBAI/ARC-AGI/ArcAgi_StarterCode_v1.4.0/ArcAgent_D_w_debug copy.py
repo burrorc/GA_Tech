@@ -199,6 +199,68 @@ class ArcAgent:
                 print("\nOUTPUT GRID:", file=debug_file)
                 print(analysis.output_grid, file=debug_file)
 
+                bar_info = self.get_single_bar_info(analysis.input_grid)
+                print(
+                    "SINGLE BAR INFO:",
+                    bar_info,
+                    file=debug_file
+                )
+                if bar_info is not None:
+
+                    sequence_count = analysis.output_grid.shape[0]
+
+                    predicted_grid = self.build_progressive_bar_grid(
+                        bar_info,
+                        sequence_count,
+                        "top",
+                        1
+                    )
+
+                    print(
+                        "PROGRESSIVE BAR GRID:",
+                        file=debug_file
+                    )
+
+                    print(
+                        predicted_grid,
+                        file=debug_file
+                    )
+
+                    print(
+                        "PROGRESSIVE BAR MATCH:",
+                        np.array_equal(
+                            predicted_grid,
+                            analysis.output_grid
+                        ),
+                        file=debug_file
+                    )
+
+                    print(
+                        "PROGRESSIVE BAR TRANSFORMATIONS:",
+                        self.find_progressive_bar_transformations(
+                            analysis.input_grid,
+                            analysis.output_grid
+                        ),
+                        file=debug_file
+                    )
+
+                print(
+                    "COLOR FREQUENCY ORDER:",
+                    self.get_color_frequency_order(
+                        analysis.input_grid
+                    ),
+                    file=debug_file
+                )
+
+                print(
+                    "COLOR FREQUENCY TRANSFORMATIONS:",
+                    self.find_color_frequency_transformations(
+                        analysis.input_grid,
+                        analysis.output_grid
+                    ),
+                    file=debug_file
+                )
+
                 print("\nINPUT SHAPES:", file=debug_file)
 
                 for shape in analysis.input_shapes:
@@ -225,7 +287,95 @@ class ArcAgent:
                             file=debug_file
                         )
 
+                    open_container_info = self.get_open_container_info(shape)
+                    if open_container_info is not None:
+                        print(
+                            f"OPEN CONTAINER: "
+                            f"{shape.object_id}, "
+                            f"{open_container_info}",
+                            file=debug_file
+                        )
+
+                
+                        
+
                 print("\nOUTPUT SHAPES:", file=debug_file)
+
+                for pair in self.get_container_pairs(analysis.input_shapes):
+                
+                    first = pair["first"]
+                    first_info = pair["first_info"]
+                    second = pair["second"]
+                    second_info = pair["second_info"]
+
+                    print(
+                        f"OPEN CONTAINER PAIR: "
+                        f"{first.object_id} {first_info['solid_side']} + "
+                        f"{second.object_id} {second_info['solid_side']}",
+                        file=debug_file
+                    )
+
+                    contained_shapes = self.get_paired_container_shapes(
+                        first,
+                        second,
+                        analysis.input_shapes
+                    )
+    
+                    print(
+                        f"PAIR CONTAINED: "
+                        f"{[shape.object_id for shape in contained_shapes]}",
+                        file=debug_file
+                    )
+
+                    paired_grid = analysis.input_grid.copy()
+
+                    for shape in contained_shapes:
+
+                        container, info = self.get_container_reference(
+                            shape,
+                            first,
+                            first_info,
+                            second,
+                            second_info
+                        )
+
+                        new_top, new_left, transformation = (
+                            self.get_reference_transformation(
+                                shape,
+                                info
+                            )
+                        )
+
+                        print(
+                            f"REFERENCE: {shape.object_id} -> "
+                            f"{container.object_id} {info['solid_side']} "
+                            f"at {info['axis_position']}",
+                            file=debug_file
+                        )
+
+                        print(
+                            f"TRANSFORM: {shape.object_id} "
+                            f"{transformation} -> ({new_top},{new_left})",
+                            file=debug_file
+                        )
+
+                        paired_grid = self.apply_shape_transformation_at_position(
+                            paired_grid,
+                            shape,
+                            transformation,
+                            new_top,
+                            new_left
+                        )
+
+                    print(
+                        "PAIRED TRANSFORMATION MATCH:",
+                        np.array_equal(
+                            paired_grid,
+                            analysis.output_grid
+                        ),
+                        file=debug_file
+                    )
+                    
 
                 for shape in analysis.output_shapes:
                     print(
@@ -247,6 +397,7 @@ class ArcAgent:
                 print(
                     "COLOR KEY MAPPINGS:",
                     self.find_color_key_mappings(
+                        analysis.input_grid,
                         analysis.input_shapes
                     ),
                     file=debug_file
@@ -348,6 +499,8 @@ class ArcAgent:
                             f"target=({new_top},{new_left})",
                             file=debug_file
                         )
+
+                        
 
                         transformed_grid = (
                             self.apply_shape_transformation(
@@ -702,163 +855,104 @@ class ArcAgent:
         return mappings
 
 
-    def find_color_key_mappings(self,input_shapes: list[Shape], main_shape: Shape| None = None) -> list[dict[int, int]]:
+    def find_color_key_mappings(self,input_grid: np.ndarray,input_shapes: list[Shape],main_shape: Shape | None = None) -> list[dict[int, int]]:
 
         if main_shape is None:
-            main_shape = self.get_shape_by_reference(
-                input_shapes,
-                "largest"
-            )
+            main_shape = self.get_shape_by_reference(input_shapes,"largest")
 
         if main_shape is None:
             return []
 
-        key_shapes = {}
-
-        for shape in input_shapes:
-            if len(shape.cells) != 1:
-                continue
-
-            row, column = shape.cells[0]
-
-            if (main_shape.top <= row <= main_shape.bottom
-                and main_shape.left <= column <= main_shape.right):
-                continue
-
-            key_shapes[(row, column)] = shape.color
-
-        pairs = []
-
-        for position in sorted(key_shapes):
-            row, column = position
-
-            neighbors = [(row + dir_r, column + dir_c)
-                for dir_r, dir_c in DIRECTIONS.values()
-                if (row + dir_r, column + dir_c) in key_shapes]
-
-            if (len(neighbors) > 1):
-                return []
-
-            if (neighbors and position < neighbors[0]):
-                pairs.append((
-                        key_shapes[position],
-                        key_shapes[neighbors[0]]))
-
-        if not pairs:
-            return []
+        main_grid = input_grid[main_shape.top:main_shape.bottom + 1, main_shape.left:main_shape.right + 1 ]
 
         main_colors = set()
 
-        for shape in input_shapes:
-            for row, column in shape.cells:
-                if (main_shape.top <= row <= main_shape.bottom
-                    and main_shape.left <= column <= main_shape.right):
-                    main_colors.add(shape.color)
+        for color in np.unique(main_grid):
+            if (color != 0):
+                main_colors.add(int(color))
+
+        key_cells = {}
+
+        for row in range(input_grid.shape[0]):
+            for column in range(input_grid.shape[1]):
+
+                if (main_shape.top <= row <= main_shape.bottom and main_shape.left <= column <= main_shape.right):
+                    continue
+
+                color = int(input_grid[row, column])
+
+                if (color == 0):
+                    continue
+
+                key_cells[(row, column)] = color
+
+        if not key_cells:
+            return []
+
+        possible_mappings = []
+
+        for dir_r, dir_c in DIRECTIONS.values():
+
+            mappings = {}
+            valid_pairs = 0
+            valid_direction = True
+
+            for position in sorted(key_cells):
+                row, column = position
+
+                neighbor = (row + dir_r, column + dir_c)
+
+                if neighbor not in key_cells:
+                    continue
+
+                first_color = key_cells[position]
+                second_color = key_cells[neighbor]
+
+                first_in_main = first_color in main_colors
+                second_in_main = second_color in main_colors
+
+
+
+                if (first_in_main == second_in_main):
+                    continue
+
+                if first_in_main:
+                    source_color = first_color
+                    target_color = second_color
+                else:
+                    source_color = second_color
+                    target_color = first_color
+
+                if (source_color in mappings and mappings[source_color] != target_color):
+                    valid_direction = False
                     break
 
+                mappings[source_color] = target_color
+                valid_pairs += 1
 
+            if valid_direction and mappings:
+                possible_mappings.append((valid_pairs, mappings))
 
-        mappings = {}
+        if not possible_mappings:
+            return []
 
-        for first_color, second_color in pairs:
+        max_pairs = max(pair_count for pair_count, mapping in possible_mappings)
 
-            first_in_main = first_color in main_colors
-            second_in_main = second_color in main_colors
+        best_mappings = []
 
-            if first_in_main == second_in_main:
+        for pair_count, mapping in possible_mappings:
+
+            if (pair_count != max_pairs):
                 continue
 
-            if first_in_main:
-                source_color = first_color
-                target_color = second_color
-            else:
-                source_color = second_color
-                target_color = first_color
-
-            if (source_color in mappings
-                and mappings[source_color] != target_color):
-                return []
-
-            mappings[source_color] = target_color
-
-        return [mappings]
-
-    # def find_color_key_mappings(self,input_shapes: list[Shape]) -> list[dict[int, int]]:
-
-    #     largest_shape = self.get_shape_by_reference(input_shapes,"largest")
-
-    #     if largest_shape is None:
-    #         return []
-
-    #     key_shapes = {}
-
-    #     for shape in input_shapes:
-    #         if len(shape.cells) != 1:
-    #             continue
-
-    #         row, column = shape.cells[0]
-
-    #         if (largest_shape.top <= row <= largest_shape.bottom
-    #             and largest_shape.left <= column <= largest_shape.right):
-    #             continue
-
-    #         key_shapes[(row, column)] = shape.color
-
-    #     pairs = []
-
-    #     for position in sorted(key_shapes):
-    #         row, column = position
-
-    #         neighbors = [(row + dir_r, column + dir_c)
-    #             for dir_r, dir_c in DIRECTIONS.values()
-    #             if (row + dir_r, column + dir_c) in key_shapes]
-
-    #         if (len(neighbors) > 1):
-    #             return []
-
-    #         if (neighbors and position < neighbors[0]):
-    #             pairs.append((
-    #                     key_shapes[position],
-    #                     key_shapes[neighbors[0]]))
-
-    #     if not pairs:
-    #         return []
-
-    #     main_colors = set()
-
-    #     for shape in input_shapes:
-    #         for row, column in shape.cells:
-    #             if (largest_shape.top <= row <= largest_shape.bottom
-    #                 and largest_shape.left <= column <= largest_shape.right):
-    #                 main_colors.add(shape.color)
-    #                 break
+            if mapping not in best_mappings:
+                best_mappings.append(mapping)
 
 
+        if (len(best_mappings) != 1):
+            return []
 
-    #     mappings = {}
-
-    #     for first_color, second_color in pairs:
-
-    #         first_in_main = first_color in main_colors
-    #         second_in_main = second_color in main_colors
-
-    #         if first_in_main == second_in_main:
-    #             return []
-
-    #         if first_in_main:
-    #             source_color = first_color
-    #             target_color = second_color
-    #         else:
-    #             source_color = second_color
-    #             target_color = first_color
-
-    #         if (source_color in mappings
-    #             and mappings[source_color] != target_color):
-    #             return []
-
-    #         mappings[source_color] = target_color
-
-    #     return [mappings]
+        return best_mappings
 
 
 
@@ -1226,6 +1320,8 @@ class ArcAgent:
         transformations.extend(self.find_recolor_hollow_region_transformations(input_grid,output_grid,input_shapes))
 
         transformations.extend(self.find_recolor_hollow_object_transformations(input_grid,output_grid,input_shapes))
+        transformations.extend(self.find_color_frequency_transformations(input_grid,output_grid))
+        transformations.extend(self.find_progressive_bar_transformations(input_grid,output_grid))
 
         return transformations
     
@@ -1945,35 +2041,22 @@ class ArcAgent:
 
             output_grid = input_grid.copy()
 
-            if (change.get("transformation_source") != "container_axis"):
-                return output_grid
+            transformation_source = change.get("transformation_source")
+            preserve_source = change.get("preserve_source", True)
 
-            preserve_source = change.get( "preserve_source",True)
+            operations = self.get_enclosed_shape_operations(test_shapes, transformation_source)
 
-            for container in test_shapes:
-
-                if not container.is_hollow:
-                    continue
-
-                axis = self.get_target_axis(container)
-
-                if (axis == "vertical"):
-                    transformation = "flipped_h"
-                elif (axis == "horizontal"):
-                    transformation = "flipped_v"
-                else:
-                    continue
-
-                enclosed_shapes = self.get_enclosed_shapes(container,test_shapes)
-
-                for enclosed_shape in enclosed_shapes:
-
-                    output_grid = self.apply_shape_transformation(output_grid,enclosed_shape,container,
-                        transformation,preserve_source=preserve_source)
+            for operation in operations:
+                output_grid = self.apply_shape_transformation_at_position(output_grid,operation["shape"],
+                    operation["transformation"],operation["new_top"],operation["new_left"],
+                    preserve_source=preserve_source)
 
             return output_grid
 
-    def apply_color_changes(self,input_grid: np.ndarray,test_shapes: list[Shape],validated_changes: list[dict]) -> np.ndarray:
+    def apply_color_changes(self,input_grid: np.ndarray,test_shapes: list[Shape],validated_changes: list[dict],source_grid: np.ndarray | None = None) -> np.ndarray:
+
+        if source_grid is None:
+            source_grid = input_grid
 
         output_grid = input_grid.copy()
         original_grid = output_grid.copy()
@@ -2007,7 +2090,7 @@ class ArcAgent:
             if (change["change_type"] == "color_mapping"):
                 if (change.get("mapping_source") == "color_key"):
 
-                    color_key_mappings = self.find_color_key_mappings(test_shapes, main_shape)
+                    color_key_mappings = self.find_color_key_mappings(source_grid,test_shapes, main_shape)
 
                     if not color_key_mappings:
                         continue
@@ -2120,6 +2203,16 @@ class ArcAgent:
                 elif (change["change_type"] == "copy_to_empty_half"):
                     output_grid = self.apply_copy_to_empty_half(output_grid,change)
 
+                elif (change["change_type"] == "color_frequency"):
+                    color_order = self.get_color_frequency_order(output_grid)
+                    output_grid = self.build_color_frequency_grid(color_order,change["start"],change["direction"])
+
+                elif (change["change_type"] == "progressive_bar"):
+                    bar_info = self.get_single_bar_info(output_grid)
+                    if bar_info is not None:
+                        sequence_count = (bar_info["grid_length"]// change["divisor"])
+                        output_grid = self.build_progressive_bar_grid(bar_info,sequence_count,change["sequence_start"],change["length_change"])
+                
                 elif (change["change_type"] == "generate_from_seed"):
                     output_grid = self.apply_generate_from_seed(output_grid,test_shapes,change)
 
@@ -2138,7 +2231,7 @@ class ArcAgent:
                 elif (change["change_type"] == "recolor_hollow_region"):
                     output_grid = self.apply_recolor_hollow_region(output_grid,test_shapes,change)
                 
-        output_grid = self.apply_color_changes(output_grid,test_shapes,validated_changes)
+        output_grid = self.apply_color_changes(output_grid,test_shapes,validated_changes,test_grid)
 
         return output_grid
 
@@ -2161,6 +2254,13 @@ class ArcAgent:
                 and change["target_side"] == other["target_side"]
                 and change["copy_transformation"] == other["copy_transformation"]):
                 return True
+
+        elif (change["change_type"] == "color_frequency"):
+            return (change["start"] == other["start"] and change["direction"] == other["direction"])
+
+        elif (change["change_type"] == "progressive_bar"):
+            return (change["orientation"] == other["orientation"] and change["anchor"] == other["anchor"] and change["sequence_start"] == other["sequence_start"] 
+                    and change["length_change"] == other["length_change"] and change["divisor"] == other["divisor"])
 
         elif (change["change_type"] == "complete_sig_region_combos"):
             return True
@@ -2336,6 +2436,19 @@ class ArcAgent:
                 "source_side": change["source_side"],
                 "target_side": change["target_side"],
                 "copy_transformation": change["copy_transformation"]}
+        elif (change["change_type"] == "color_frequency"):
+            return {
+                "change_type": "color_frequency",
+                "start": change["start"],
+                "direction": change["direction"]}
+        elif (change["change_type"] == "progressive_bar"):
+            return {
+                "change_type": "progressive_bar",
+                "orientation": change["orientation"],
+                "anchor": change["anchor"],
+                "sequence_start": change["sequence_start"],
+                "length_change": change["length_change"],
+                "divisor": change["divisor"],}
         
         elif (change["change_type"] == "recolor_hollow_region"):
 
@@ -2639,6 +2752,23 @@ class ArcAgent:
                     "change_type": "recolor_hollow_object",
                     "source_color": transformation["source_color"],
                     "target_color": transformation["target_color"],
+                    "training_set": training_set
+                })
+            elif (transformation["transformation"] == "color_frequency"):
+                candidates.append({
+                    "change_type": "color_frequency",
+                    "start": transformation["start"],
+                    "direction": transformation["direction"],
+                    "training_set": training_set
+                })
+            elif transformation["transformation"] == "progressive_bar":
+                candidates.append({
+                    "change_type": "progressive_bar",
+                    "orientation": transformation["orientation"],
+                    "anchor": transformation["anchor"],
+                    "sequence_start": transformation["sequence_start"],
+                    "length_change": transformation["length_change"],
+                    "divisor": transformation["divisor"],
                     "training_set": training_set
                 })
 
@@ -2973,7 +3103,7 @@ class ArcAgent:
             if source_shape is None:
                 continue
 
-            color_key_mappings = self.find_color_key_mappings(analysis.input_shapes,source_shape)
+            color_key_mappings = self.find_color_key_mappings(analysis.input_grid,analysis.input_shapes,source_shape)
 
             for mapping in color_key_mappings:
                 cropped_grid = analysis.input_grid[
@@ -4890,20 +5020,193 @@ class ArcAgent:
 
         return None
 
+    def get_reference_transformation(self, shape: Shape, info: dict) -> tuple[int, int, str]:
+
+        axis = info["axis_position"]
+
+        if (info["axis"] == "horizontal"):
+            return 2 * axis - shape.bottom, shape.left, "flipped_v"
+
+        return shape.top, 2 * axis - shape.right, "flipped_h"
+
+
+    
+
+    def get_paired_container_shapes(self,first: Shape,second: Shape, shapes: list[Shape]) -> list[Shape]:
+
+        top = min(first.top, second.top)
+        bottom = max(first.bottom, second.bottom)
+        left = min(first.left, second.left)
+        right = max(first.right, second.right)
+
+        return self.get_shapes_in_bounds(top, bottom, left,right, shapes,{first.object_id, second.object_id})
+
+
+    def get_shapes_in_bounds(self,top: int,bottom: int,left: int,right: int,shapes: list[Shape],
+        excluded_ids: set[str] = set()) -> list[Shape]:
+
+       
+        enclosed = []
+
+        for shape in shapes:
+
+            if shape.object_id in excluded_ids:
+                continue
+
+            if (shape.top > top and shape.bottom < bottom and shape.left > left and shape.right < right ):
+                enclosed.append(shape)
+
+        return enclosed
+
 
     def get_enclosed_shapes(self, container: Shape, shapes: list[Shape]) -> list[Shape]:
 
-        enclosed_shapes = []
+        return self.get_shapes_in_bounds(container.top,container.bottom,container.left,
+        container.right,shapes,{container.object_id})
 
-        for shape in shapes:
-            if (shape.object_id == container.object_id):
+        # enclosed_shapes = []
+
+        # for shape in shapes:
+        #     if (shape.object_id == container.object_id):
+        #         continue
+
+        #     if (shape.top > container.top and shape.bottom < container.bottom
+        #         and shape.left > container.left and shape.right < container.right):
+        #         enclosed_shapes.append(shape)
+
+        # return enclosed_shapes
+
+
+    def get_open_container_info(self, shape: Shape) -> dict | None:
+
+        cells = set(shape.cells)
+
+        top_full = all((shape.top, c) in cells for c in range(shape.left, shape.right + 1))
+        bottom_full = all((shape.bottom, c) in cells for c in range(shape.left, shape.right + 1))
+        left_full = all((r, shape.left) in cells for r in range(shape.top, shape.bottom + 1))
+        right_full = all((r, shape.right) in cells for r in range(shape.top, shape.bottom + 1))
+
+        if (top_full != bottom_full):
+            solid_side = "top" if top_full else "bottom"
+
+            return {"solid_side": solid_side,
+                "axis": "horizontal",
+                "axis_position": shape.top if top_full else shape.bottom}
+
+        if (left_full != right_full):
+            solid_side = "left" if left_full else "right"
+
+            return {"solid_side": solid_side,
+                "axis": "vertical",
+                "axis_position": shape.left if left_full else shape.right}
+
+        return None
+
+
+    def get_container_reference(self, shape: Shape,first: Shape,first_info: dict,
+        second: Shape, second_info: dict) -> tuple[Shape, dict]:
+
+        if (first_info["axis"] == "horizontal"):
+            first_distance = abs(shape.top - first_info["axis_position"])
+            second_distance = abs(shape.bottom - second_info["axis_position"])
+        else:
+            first_distance = abs(shape.left - first_info["axis_position"])
+            second_distance = abs(shape.right - second_info["axis_position"])
+
+        if (first_distance <= second_distance):
+            return first, first_info
+
+        return second, second_info
+
+    
+
+    def get_container_pairs(self, shapes: list[Shape]) -> list[dict]:
+        pairs = []
+
+        for i, first in enumerate(shapes):
+            first_info = self.get_open_container_info(first)
+
+            if first_info is None:
                 continue
 
-            if (shape.top > container.top and shape.bottom < container.bottom
-                and shape.left > container.left and shape.right < container.right):
-                enclosed_shapes.append(shape)
+            for second in shapes[i + 1:]:
 
-        return enclosed_shapes
+                second_info = self.get_open_container_info(second)
+
+                if second_info is None:
+                    continue
+
+                if (first.color != second.color):
+                    continue
+
+                if (first_info["axis"] != second_info["axis"]):
+                    continue
+
+                sides = {first_info["solid_side"], second_info["solid_side"]}
+
+                if sides not in [{"top", "bottom"},{"left", "right"}]:
+                    continue
+
+                pairs.append({"first": first,
+                    "first_info": first_info,
+                    "second": second,
+                    "second_info": second_info})
+
+        return pairs
+
+
+    def apply_shape_transformation_at_position(
+            self,
+            grid: np.ndarray,
+            shape: Shape,
+            transformation: str,
+            new_top: int,
+            new_left: int,
+            preserve_source: bool = False
+        ) -> np.ndarray:
+
+            output_grid = grid.copy()
+
+            if not preserve_source:
+                for row, column in shape.cells:
+                    output_grid[row, column] = 0
+
+            pattern = self.get_transformed_shape_pattern(
+                shape,
+                transformation
+            )
+
+            for row in range(pattern.shape[0]):
+                for column in range(pattern.shape[1]):
+
+                    if pattern[row, column] == 0:
+                        continue
+
+                    output_grid[
+                        new_top + row,
+                        new_left + column
+                    ] = shape.color
+
+            return output_grid
+
+
+    # def apply_shape_transformation_at_position(self, grid: np.ndarray,shape: Shape,info: dict) -> np.ndarray:
+
+    #     output_grid = grid.copy()
+
+    #     new_top, new_left, transformation = self.get_reflected_shape_position(shape,info)
+
+    #     pattern = self.get_transformed_shape_pattern( shape,transformation)
+
+    #     for row, column in shape.cells:
+    #         output_grid[row, column] = 0
+
+    #     for row in range(pattern.shape[0]):
+    #         for column in range(pattern.shape[1]):
+    #             if (pattern[row, column] != 0):
+    #                 output_grid[new_top + row, new_left + column ] = shape.color
+
+    #     return output_grid
 
 
     def get_transformed_shape_pattern(self, shape: Shape, transformation: str ) -> np.ndarray:
@@ -4959,42 +5262,88 @@ class ArcAgent:
 
         return output_grid
 
+    def get_enclosed_shape_operations(self, shapes: list[Shape], transformation_source: str) -> list[dict]:
+
+        operations = []
+
+        if (transformation_source == "container_axis"):
+            for container in shapes:
+                if not container.is_hollow:
+                    continue
+
+                axis = self.get_target_axis(container)
+
+                if (axis == "vertical"):
+                    transformation = "flipped_h"
+                elif(axis == "horizontal"):
+                    transformation = "flipped_v"
+                else:
+                    continue
+
+                for shape in self.get_enclosed_shapes(container, shapes):
+
+                    new_top, new_left = self.get_transformed_shape_position(shape,container,transformation)
+
+                    operations.append({
+                        "shape": shape,
+                        "transformation": transformation,
+                        "new_top": new_top,
+                        "new_left": new_left
+                    })
+
+
+        elif (transformation_source == "paired_container_axis"):
+            for pair in self.get_container_pairs(shapes):
+                first = pair["first"]
+                first_info = pair["first_info"]
+                second = pair["second"]
+                second_info = pair["second_info"]
+
+                contained_shapes = self.get_paired_container_shapes(first, second, shapes)
+
+                for shape in contained_shapes:
+
+
+                    container, info = self.get_container_reference(shape,first,first_info,second,second_info)
+
+                    new_top, new_left, transformation = (self.get_reference_transformation(shape,info))
+
+                    operations.append({
+                        "shape": shape,
+                        "transformation": transformation,
+                        "new_top": new_top,
+                        "new_left": new_left
+                    })
+
+        return operations
 
     def find_enclosed_shape_transformations( self, input_grid: np.ndarray, output_grid: np.ndarray,input_shapes: list[Shape]) -> list[dict]:
 
         transformations = []
+        transformation_sources = [("container_axis", True),("paired_container_axis", False)]
 
-        predicted_grid = input_grid.copy()
-        transformed_count = 0
+        for transformation_source, preserve_source in transformation_sources:
 
-        for container in input_shapes:
-            if not container.is_hollow:
+            operations = self.get_enclosed_shape_operations(input_shapes,transformation_source )
+
+            if not operations:
                 continue
 
-            axis = self.get_target_axis(container)
+            predicted_grid = input_grid.copy()
 
-            if (axis == "vertical"):
-                transformation = "flipped_h"
-            elif (axis == "horizontal"):
-                transformation = "flipped_v"
-            else:
-                continue
+            for operation in operations:
+                predicted_grid = self.apply_shape_transformation_at_position(predicted_grid,operation["shape"],
+                    operation["transformation"],operation["new_top"],operation["new_left"],
+                    preserve_source=preserve_source)
 
-            enclosed_shapes = self.get_enclosed_shapes(container,input_shapes)
+            if np.array_equal(predicted_grid, output_grid):
+                transformations.append({
+                    "transformation_type": "object",
+                    "transformation": "transform_enclosed_shapes",
+                    "transformation_source": transformation_source,
+                    "preserve_source": preserve_source
+                })
 
-            for enclosed_shape in enclosed_shapes:
-
-                predicted_grid = self.apply_shape_transformation(predicted_grid,enclosed_shape,container,transformation,preserve_source=True)
-
-                transformed_count += 1
-
-        if (transformed_count > 0  and np.array_equal(predicted_grid, output_grid)):
-            transformations.append({
-                "transformation_type": "object",
-                "transformation": "transform_enclosed_shapes",
-                "transformation_source": "container_axis",
-                "preserve_source": True
-            })
 
         return transformations
     
@@ -5146,4 +5495,235 @@ class ArcAgent:
             "corners": corners,
             "edges": edges
         }
-    
+
+    def get_color_frequency_order(self,  grid: np.ndarray, ascending: bool = False) -> list[tuple[int, int]]:
+        color_counts = []
+
+        for color in np.unique(grid):
+            if (color == 0):
+                continue
+
+            count = int(np.sum(grid == color))
+            color_counts.append((int(color), count))
+
+            color_counts.sort(key=lambda item: item[1], reverse=True)
+
+        return color_counts
+
+
+    def build_color_frequency_grid(self,color_order: list[tuple[int, int]], start: str = "left", direction: str = "down") -> np.ndarray:
+
+        if not color_order:
+            return np.array([[]], dtype=int)
+
+        max_count = max(count for color, count in color_order)
+        color_count = len(color_order)
+
+        if (start in ("left", "right")):
+            height = max_count
+            width = color_count
+
+
+            output_grid = np.zeros((height, width), dtype=int)
+
+            for index, (color, count) in enumerate(color_order):
+
+                if (start == "left"):
+                    column = index
+                else:
+                    column = width - 1 - index
+
+
+                if (direction == "down"):
+                    for row in range(count):
+                        output_grid[row, column] = color
+                elif (direction == "up"):
+                    for row in range(height - count, height):
+                        output_grid[row, column] = color
+
+        elif (start in ("top", "bottom")):
+
+            height = color_count
+            width = max_count
+
+            output_grid = np.zeros((height, width), dtype=int)
+
+            for index, (color, count) in enumerate(color_order):
+
+                if (start == "top"):
+                    row = index
+                else:
+                    row = height - 1 - index
+
+
+                if (direction == "right"):
+                    for column in range(count):
+                        output_grid[row, column] = color
+                elif (direction == "left"):
+                    for column in range(width - count, width):
+                        output_grid[row, column] = color
+
+        else:
+            return np.array([[]], dtype=int)
+
+        return output_grid
+
+
+    def find_color_frequency_transformations(self,input_grid: np.ndarray,output_grid: np.ndarray) -> list[dict]:
+        transformations = []
+
+        color_order = self.get_color_frequency_order(input_grid)
+
+        for start, directions in (
+            ("left", ("down", "up")),
+            ("right", ("down", "up")),
+            ("top", ("right", "left")),
+            ("bottom", ("right", "left"))):
+
+            for direction in directions:
+
+                predicted_grid = self.build_color_frequency_grid(color_order,start,direction)
+
+                if np.array_equal(predicted_grid, output_grid):
+                    transformations.append({
+                        "transformation_type": "grid",
+                        "transformation": "color_frequency",
+                        "start": start,
+                        "direction": direction
+                    })
+
+        return transformations
+
+    def get_single_bar_info(self, grid: np.ndarray) -> dict | None:
+        
+        if (grid.shape[0] == 1):
+            values = grid[0]
+            orientation = "horizontal"
+            anchor_start = "left"
+            anchor_end = "right"
+        elif (grid.shape[1] == 1):
+            values = grid[:, 0]
+            orientation = "vertical"
+            anchor_start = "top"
+            anchor_end = "bottom"
+        else:
+            return None
+
+
+        nonzero = np.where(values != 0)[0]
+
+        if (len(nonzero) == 0):
+            return None
+
+        start = int(nonzero[0])
+        end = int(nonzero[-1])
+        color = int(values[start])
+
+        if not np.all(values[start:end + 1] == color):
+            return None
+
+        if (start == 0):
+            anchor = anchor_start
+        elif(end == len(values) - 1):
+            anchor = anchor_end
+        else:
+            anchor = "middle"
+
+        return {
+            "color": color,
+            "orientation": orientation,
+            "length": end - start + 1,
+            "start": start,
+            "end": end,
+            "anchor": anchor,
+            "grid_length": len(values)}
+
+    def build_progressive_bar_grid(self,bar_info: dict,sequence_count: int,sequence_start: str,length_change: int) -> np.ndarray:
+
+        color = bar_info["color"]
+        orientation = bar_info["orientation"]
+        anchor = bar_info["anchor"]
+        start_length = bar_info["length"]
+
+        if (orientation == "horizontal"):
+            width = bar_info["grid_length"]
+            output_grid = np.zeros((sequence_count, width), dtype=int)
+
+            for step in range(sequence_count):
+
+                length = start_length + step * length_change
+                length = max(0, min(length, width))
+
+                if (sequence_start == "top"):
+                    row = step
+                else:
+                    row = sequence_count - 1 - step
+
+                if (anchor == "left"):
+                    output_grid[row, :length] = color
+                elif (anchor == "right"):
+                    output_grid[row, width - length:] = color
+        else:
+
+            height = bar_info["grid_length"]
+            output_grid = np.zeros((height, sequence_count), dtype=int)
+
+            for step in range(sequence_count):
+
+                length = start_length + step * length_change
+                length = max(0, min(length, height))
+
+                if (sequence_start == "left"):
+                    column = step
+                else:
+                    column = sequence_count - 1 - step
+
+                if (anchor == "top"):
+                    output_grid[:length, column] = color
+
+                elif (anchor == "bottom"):
+                    output_grid[height - length:, column] = color
+
+        return output_grid
+
+
+    def find_progressive_bar_transformations(self,input_grid: np.ndarray, output_grid: np.ndarray) -> list[dict]:
+        transformations = []
+
+        bar_info = self.get_single_bar_info(input_grid)
+
+        if bar_info is None:
+            return transformations
+
+
+        if (bar_info["orientation"] == "horizontal"):
+            sequence_starts = ("top", "bottom")
+            sequence_count = output_grid.shape[0]
+        else:
+            sequence_starts = ("left", "right")
+            sequence_count = output_grid.shape[1]
+
+        for divisor in range(1, bar_info["grid_length"] + 1):
+
+            if (bar_info["grid_length"] // divisor != sequence_count):
+                continue
+
+            for sequence_start in sequence_starts:
+
+                for length_change in (-2, -1, 1, 2):
+
+                    predicted_grid = self.build_progressive_bar_grid(bar_info,sequence_count,sequence_start,length_change)
+
+                    if np.array_equal(predicted_grid, output_grid):
+
+                        transformations.append({
+                            "transformation_type": "grid",
+                            "transformation": "progressive_bar",
+                            "orientation": bar_info["orientation"],
+                            "anchor": bar_info["anchor"],
+                            "sequence_start": sequence_start,
+                            "length_change": length_change,
+                            "divisor": divisor
+                        })
+
+        return transformations
