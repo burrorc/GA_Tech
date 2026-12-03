@@ -64,11 +64,13 @@ class ArcAgent:
         You may add additional variables to this init method. Be aware that it gets called only once
         and then the make_predictions method will get called several times.
         """
-        with open("debug_output.txt", "w") as debug_file:
-            pass
-        # print("here6")
+        # DEBUG TO_REMOVE
+        
+                                
+        # DEBUG TO_REMOVE
         pass
 
+    
     def make_predictions(self, arc_problem: ArcProblem) -> list[np.ndarray]:
         """
         Write the code in this method to solve the incoming ArcProblem.
@@ -108,7 +110,7 @@ class ArcAgent:
             )
             training_change_candidates.append(change_candidates)
             # DEBUG TO_REMOVE
-            
+
                         
             # DEBUG TO_REMOVE
             
@@ -117,7 +119,8 @@ class ArcAgent:
 
         validated_changes = self.validate_change_candidates(training_change_candidates)
         # DEBUG TO_REMOVE
-        
+
+
         # DEBUG TO_REMOVE
 
 
@@ -173,25 +176,6 @@ class ArcAgent:
         # predictions.append(output)
 
         return predictions
-
-
-    def debug_validated_changes(
-            self,
-            validated_changes: list[dict]
-        ) -> None:
-
-            with open("debug_output.txt", "a") as debug_file:
-
-                print("\n==============================", file=debug_file)
-                print("VALIDATED CHANGES", file=debug_file)
-                print("==============================", file=debug_file)
-
-                if not validated_changes:
-                    print("None", file=debug_file)
-                    return
-
-                for change in validated_changes:
-                    print(change, file=debug_file)
 
     def analyze_problem(self, training_set: ArcSet, count: int) -> ProblemAnalysis:
         input_grid = training_set.get_input_data().data()
@@ -899,8 +883,11 @@ class ArcAgent:
 
         transformations.extend(self.find_recolor_hollow_object_transformations(input_grid,output_grid,input_shapes))
         transformations.extend(self.find_color_frequency_transformations(input_grid,output_grid))
+        transformations.extend(self.find_object_color_frequency_transformations(input_shapes,output_grid))
         transformations.extend(self.find_progressive_bar_transformations(input_grid,output_grid))
-
+        transformations.extend(self.find_container_count_transformations(input_grid,input_shapes,output_grid,output_shapes))
+        transformations.extend(self.find_bent_endpoint_path_transformations(input_grid,output_grid,input_shapes))
+        transformations.extend(self.find_direct_endpoint_path_transformations(input_grid,output_grid,input_shapes))
         return transformations
     
     def get_object_reference(self, source_shape: Shape, shapes: list[Shape]) -> str | None:
@@ -1784,12 +1771,20 @@ class ArcAgent:
                 elif (change["change_type"] == "color_frequency"):
                     color_order = self.get_color_frequency_order(output_grid)
                     output_grid = self.build_color_frequency_grid(color_order,change["start"],change["direction"])
-
+                elif change["change_type"] == "object_color_frequency":
+                    object_color_order = self.get_object_color_frequency_order(test_shapes,change["exclude_source"])
+                    output_grid = self.build_color_frequency_grid(object_color_order, change["start"],change["direction"])
+                elif (change["change_type"] == "container_referenced_count"):
+                    output_grid = self.apply_container_referenced_count(output_grid, test_shapes,change)
                 elif (change["change_type"] == "progressive_bar"):
                     bar_info = self.get_single_bar_info(output_grid)
                     if bar_info is not None:
                         sequence_count = (bar_info["grid_length"]// change["divisor"])
                         output_grid = self.build_progressive_bar_grid(bar_info,sequence_count,change["sequence_start"],change["length_change"])
+                elif (change["change_type"] == "bent_endpoint_path"):
+                    output_grid = self.apply_bent_endpoint_path(output_grid,test_shapes,change)
+                elif(change["change_type"] == "direct_endpoint_path"):
+                    output_grid = self.apply_direct_endpoint_path(output_grid,test_shapes,change)
                 
                 elif (change["change_type"] == "generate_from_seed"):
                     output_grid = self.apply_generate_from_seed(output_grid,test_shapes,change)
@@ -1836,10 +1831,24 @@ class ArcAgent:
         elif (change["change_type"] == "color_frequency"):
             return (change["start"] == other["start"] and change["direction"] == other["direction"])
 
+        elif change["change_type"] == "object_color_frequency":
+            return (change["exclude_source"] == other["exclude_source"] and change["start"] == other["start"] and change["direction"] == other["direction"])
+
+        elif change["change_type"] == "container_referenced_count":
+            return (change["reference"] == other["reference"] and change["output_height"] == other["output_height"] and change["output_width"] == other["output_width"]
+                and change["start"] == other["start"]  and change["direction"] == other["direction"])
+
         elif (change["change_type"] == "progressive_bar"):
             return (change["orientation"] == other["orientation"] and change["anchor"] == other["anchor"] and change["sequence_start"] == other["sequence_start"] 
                     and change["length_change"] == other["length_change"] and change["divisor"] == other["divisor"])
 
+        elif change["change_type"] == "bent_endpoint_path":
+            return (change["anchor_color"] == other["anchor_color"] and change["target_color"] == other["target_color"]
+                and change["path_color"] == other["path_color"] and change["diagonal_steps"] == other["diagonal_steps"])
+
+        elif change["change_type"] == "direct_endpoint_path":
+            return (change["endpoint_color"] == other["endpoint_color"] and change["crossing_color"] == other["crossing_color"])
+        
         elif (change["change_type"] == "complete_sig_region_combos"):
             return True
 
@@ -2019,6 +2028,20 @@ class ArcAgent:
                 "change_type": "color_frequency",
                 "start": change["start"],
                 "direction": change["direction"]}
+        elif change["change_type"] == "object_color_frequency":
+            return {
+                "change_type": "object_color_frequency",
+                "exclude_source": change["exclude_source"],
+                "start": change["start"],
+                "direction": change["direction"]}
+        elif (change["change_type"] == "container_referenced_count"):
+            return {
+                "change_type": "container_referenced_count",
+                "reference": change["reference"],
+                "output_height": change["output_height"],
+                "output_width": change["output_width"],
+                "start": change["start"],
+                "direction": change["direction"]}
         elif (change["change_type"] == "progressive_bar"):
             return {
                 "change_type": "progressive_bar",
@@ -2026,7 +2049,19 @@ class ArcAgent:
                 "anchor": change["anchor"],
                 "sequence_start": change["sequence_start"],
                 "length_change": change["length_change"],
-                "divisor": change["divisor"],}
+                "divisor": change["divisor"]}
+        elif (change["change_type"] == "bent_endpoint_path"):
+            return {
+                "change_type": "bent_endpoint_path",
+                "anchor_color": change["anchor_color"],
+                "target_color": change["target_color"],
+                "path_color": change["path_color"],
+                "diagonal_steps": change["diagonal_steps"] }
+        elif change["change_type"] == "direct_endpoint_path":
+            return {
+                "change_type": "direct_endpoint_path",
+                "endpoint_color": change["endpoint_color"],
+                "crossing_color": change["crossing_color"]}
         
         elif (change["change_type"] == "recolor_hollow_region"):
 
@@ -2339,7 +2374,25 @@ class ArcAgent:
                     "direction": transformation["direction"],
                     "training_set": training_set
                 })
-            elif transformation["transformation"] == "progressive_bar":
+            elif (transformation["transformation"] == "object_color_frequency"):
+                candidates.append({
+                    "change_type": "object_color_frequency",
+                    "exclude_source": transformation["exclude_source"],
+                    "start": transformation["start"],
+                    "direction": transformation["direction"],
+                    "training_set": training_set
+                })
+            elif (transformation["transformation"] == "container_referenced_count"):
+                candidates.append({
+                    "change_type": "container_referenced_count",
+                    "reference": transformation["reference"],
+                    "output_height": transformation["output_height"],
+                    "output_width": transformation["output_width"],
+                    "start": transformation["start"],
+                    "direction": transformation["direction"],
+                    "training_set": training_set
+                })
+            elif (transformation["transformation"] == "progressive_bar"):
                 candidates.append({
                     "change_type": "progressive_bar",
                     "orientation": transformation["orientation"],
@@ -2347,6 +2400,22 @@ class ArcAgent:
                     "sequence_start": transformation["sequence_start"],
                     "length_change": transformation["length_change"],
                     "divisor": transformation["divisor"],
+                    "training_set": training_set
+                })
+            elif transformation["transformation"] == "bent_endpoint_path":
+                candidates.append({
+                    "change_type": "bent_endpoint_path",
+                    "anchor_color": transformation["anchor_color"],
+                    "target_color": transformation["target_color"],
+                    "path_color": transformation["path_color"],
+                    "diagonal_steps": transformation["diagonal_steps"],
+                    "training_set": training_set
+                })
+            elif transformation["transformation"] == "direct_endpoint_path":
+                candidates.append({
+                    "change_type": "direct_endpoint_path",
+                    "endpoint_color": transformation["endpoint_color"],
+                    "crossing_color": transformation["crossing_color"],
                     "training_set": training_set
                 })
 
@@ -2666,6 +2735,10 @@ class ArcAgent:
                 change_candidates.append(candidate)
 
         color_candidates = self.get_color_change_candidates(analysis.color_mappings, training_set )
+        # color_key_mappings = self.find_color_key_mappings(analysis.input_shapes)
+
+        # if color_key_mappings:
+            # for mapping in color_key_mappings:
 
         for candidate in grid_candidates:
 
@@ -3694,8 +3767,8 @@ class ArcAgent:
 
                 boundaries = self.get_shape_boundaries(cells)
                 pattern = np.zeros((boundaries["height"],boundaries["width"]), dtype=int)
-                for row,column in cells:
-                    pattern[row - boundaries["top"], column - boundaries["left"]] = 1
+                for cell_row, cell_column in cells:
+                    pattern[cell_row - boundaries["top"], cell_column - boundaries["left"]] = 1
 
                 shape = Shape(
                     id=shape_id,
@@ -4639,6 +4712,37 @@ class ArcAgent:
         container.right,shapes,{container.object_id})
 
 
+    def get_direct_singleton_pairs(self,shapes: list[Shape]) -> list[tuple[Shape, Shape]]:
+        singleton_shapes = []
+
+        for shape in shapes:
+            if( len(shape.cells) == 1):
+                singleton_shapes.append(shape)
+
+        pairs = []
+
+        for first_index in range(len(singleton_shapes)):
+            for second_index in range(first_index + 1,len(singleton_shapes)):
+
+                first = singleton_shapes[first_index]
+                second = singleton_shapes[second_index]
+
+                if (first.color != second.color):
+                    continue
+
+                first_row, first_column = first.cells[0]
+                second_row, second_column = second.cells[0]
+
+                row_difference = abs(second_row - first_row)
+                column_difference = abs(second_column - first_column)
+
+                aligned = (row_difference == 0 or column_difference == 0 or row_difference == column_difference)
+
+                if aligned:
+                    pairs.append((first, second))
+
+        return pairs
+
     def get_open_container_info(self, shape: Shape) -> dict | None:
 
         cells = set(shape.cells)
@@ -4717,9 +4821,8 @@ class ArcAgent:
         return pairs
 
 
-    def apply_shape_transformation_at_position(self,grid: np.ndarray,shape: Shape,transformation: str,
+    def apply_shape_transformation_at_position( self,grid: np.ndarray,shape: Shape, transformation: str,
             new_top: int,new_left: int,preserve_source: bool = False) -> np.ndarray:
-
 
             output_grid = grid.copy()
 
@@ -4727,19 +4830,123 @@ class ArcAgent:
                 for row, column in shape.cells:
                     output_grid[row, column] = 0
 
-            pattern = self.get_transformed_shape_pattern(shape, transformation )
+            pattern = self.get_transformed_shape_pattern(shape,transformation)
 
             for row in range(pattern.shape[0]):
                 for column in range(pattern.shape[1]):
                     if (pattern[row, column] == 0):
                         continue
 
-                    output_grid[new_top + row, new_left + column] = shape.color
+                    output_grid[new_top + row,new_left + column] = shape.color
 
             return output_grid
 
+    def apply_bent_endpoint_path(self, input_grid: np.ndarray, test_shapes: list[Shape], change: dict) -> np.ndarray:
+
+        anchor_shape = None
+        target_shape = None
+
+        for shape in test_shapes:
+            if(len(shape.cells) != 1):
+                continue
+
+            if (shape.color == change["anchor_color"]):
+                anchor_shape = shape
+            elif (shape.color == change["target_color"]):
+                target_shape = shape
+
+        if anchor_shape is None or target_shape is None:
+            return input_grid.copy()
+
+        return self.build_bent_endpoint_path(input_grid,anchor_shape.cells[0],target_shape.cells[0],change["path_color"],change["diagonal_steps"])
 
 
+    def apply_direct_endpoint_path(self,input_grid: np.ndarray,test_shapes: list[Shape],change: dict) -> np.ndarray:
+        output_grid = input_grid.copy()
+
+        endpoint_shapes = []
+
+        for shape in test_shapes:
+            if (len(shape.cells) == 1 and shape.color == change["endpoint_color"]):
+                endpoint_shapes.append(shape)
+
+        pairs = self.get_direct_singleton_pairs(endpoint_shapes)
+
+        for first, second in pairs:
+            output_grid = self.build_direct_endpoint_path(output_grid,first.cells[0],second.cells[0],change["endpoint_color"],change["crossing_color"])
+
+        return output_grid
+
+    def apply_container_referenced_count(self,input_grid: np.ndarray, test_shapes: list[Shape],change: dict) -> np.ndarray:
+        relationships = self.get_container_cell_relationships(input_grid,test_shapes)
+        color_counts = self.get_container_referenced_color_counts(relationships)
+
+        referenced_counts = color_counts[change["reference"]]
+
+        if not referenced_counts:
+            return input_grid.copy()
+
+        color, count = referenced_counts[0]
+
+        height = change["output_height"]
+        width = change["output_width"]
+
+        output_grid = np.zeros((height, width),dtype=int)
+
+        positions = []
+
+        if(change["start"] == "top"):
+
+            if (change["direction"] == "right"):
+                for row in range(height):
+                    for column in range(width):
+                        positions.append((row, column))
+            elif (change["direction"] == "left"):
+                for row in range(height):
+                    for column in range(width - 1, -1, -1):
+                        positions.append((row, column))
+        elif (change["start"] == "bottom"):
+
+            if (change["direction"] == "right"):
+                for row in range(height - 1, -1, -1):
+                    for column in range(width):
+                        positions.append((row, column))
+            elif (change["direction"] == "left"):
+                for row in range(height - 1, -1, -1):
+                    for column in range(width - 1, -1, -1):
+                        positions.append((row, column))
+        elif (change["start"] == "left"):
+            if (change["direction"] == "down"):
+                for column in range(width):
+                    for row in range(height):
+                        positions.append((row, column))
+
+            elif (change["direction"] == "up"):
+                for column in range(width):
+                    for row in range(height - 1, -1, -1):
+                        positions.append((row, column))
+        elif (change["start"] == "right"):
+
+            if (change["direction"] == "down"):
+                for column in range(width - 1, -1, -1):
+                    for row in range(height):
+                        positions.append((row, column))
+            elif (change["direction"] == "up"):
+                for column in range(width - 1, -1, -1):
+                    for row in range(height - 1, -1, -1):
+                        positions.append((row, column))
+
+        for index in range(count):
+            if (index >= len(positions)):
+                break
+
+            row, column = positions[index]
+            output_grid[row, column] = color
+
+        return output_grid
+
+
+   
     def get_transformed_shape_pattern(self, shape: Shape, transformation: str ) -> np.ndarray:
         return self.apply_grid_transform(shape.pattern, transformation)
 
@@ -4793,6 +5000,247 @@ class ArcAgent:
 
         return output_grid
 
+
+    # def find_container_count_transformations(self,input_grid: np.ndarray,input_shapes: list[Shape],output_grid: np.ndarray,
+    #     output_shapes: list[Shape] ) -> list[dict]:
+
+    #     transformations = []
+
+    #     relationships = self.get_container_cell_relationships(input_grid,input_shapes)
+    #     color_counts = self.get_container_referenced_color_counts(relationships)
+
+    #     if (len(output_shapes) != 1):
+    #         return transformations
+
+    #     output_shape = output_shapes[0]
+    #     output_color = output_shape.color
+    #     output_count = len(output_shape.cells)
+
+    #     for reference in ("inside", "outside"):
+    #         for color, count in color_counts[reference]:
+    #             if (color == output_color and count == output_count):
+
+    #                 transformations.append({
+    #                     "transformation_type": "grid",
+    #                     "transformation": "container_referenced_count",
+    #                     "reference": reference,
+    #                     "output_height": output_grid.shape[0],
+    #                     "output_width": output_grid.shape[1]
+    #                 })
+
+    #     return transformations
+    def find_container_count_transformations(
+        self,
+        input_grid: np.ndarray,
+        input_shapes: list[Shape],
+        output_grid: np.ndarray,
+        output_shapes: list[Shape]
+    ) -> list[dict]:
+
+        transformations = []
+
+        relationships = self.get_container_cell_relationships(
+            input_grid,
+            input_shapes
+        )
+
+        color_counts = self.get_container_referenced_color_counts(
+            relationships
+        )
+
+        if len(output_shapes) != 1:
+            return transformations
+
+        output_shape = output_shapes[0]
+        output_color = output_shape.color
+        output_count = len(output_shape.cells)
+
+        height = output_grid.shape[0]
+        width = output_grid.shape[1]
+
+        for reference in ("inside", "outside"):
+
+            for color, count in color_counts[reference]:
+
+                if color != output_color:
+                    continue
+
+                if count != output_count:
+                    continue
+
+                for start, directions in (
+                    ("top", ("right", "left")),
+                    ("bottom", ("right", "left")),
+                    ("left", ("down", "up")),
+                    ("right", ("down", "up"))
+                ):
+
+                    for direction in directions:
+
+                        positions = []
+
+                        if start == "top":
+
+                            if direction == "right":
+                                for row in range(height):
+                                    for column in range(width):
+                                        positions.append((row, column))
+
+                            elif direction == "left":
+                                for row in range(height):
+                                    for column in range(width - 1, -1, -1):
+                                        positions.append((row, column))
+
+                        elif start == "bottom":
+
+                            if direction == "right":
+                                for row in range(height - 1, -1, -1):
+                                    for column in range(width):
+                                        positions.append((row, column))
+
+                            elif direction == "left":
+                                for row in range(height - 1, -1, -1):
+                                    for column in range(width - 1, -1, -1):
+                                        positions.append((row, column))
+
+                        elif start == "left":
+
+                            if direction == "down":
+                                for column in range(width):
+                                    for row in range(height):
+                                        positions.append((row, column))
+
+                            elif direction == "up":
+                                for column in range(width):
+                                    for row in range(height - 1, -1, -1):
+                                        positions.append((row, column))
+
+                        elif start == "right":
+
+                            if direction == "down":
+                                for column in range(width - 1, -1, -1):
+                                    for row in range(height):
+                                        positions.append((row, column))
+
+                            elif direction == "up":
+                                for column in range(width - 1, -1, -1):
+                                    for row in range(height - 1, -1, -1):
+                                        positions.append((row, column))
+
+                        predicted_grid = np.zeros(
+                            (height, width),
+                            dtype=int
+                        )
+
+                        for index in range(count):
+
+                            if index >= len(positions):
+                                break
+
+                            row, column = positions[index]
+                            predicted_grid[row, column] = color
+
+                        if np.array_equal(
+                            predicted_grid,
+                            output_grid
+                        ):
+
+                            transformations.append({
+                                "transformation_type": "grid",
+                                "transformation":
+                                    "container_referenced_count",
+                                "reference": reference,
+                                "output_height": height,
+                                "output_width": width,
+                                "start": start,
+                                "direction": direction
+                            })
+
+        return transformations
+    
+
+    def get_container_cell_relationships(self,grid: np.ndarray,shapes: list[Shape]) -> list[dict]:
+        relationships = []
+
+        for container in shapes:
+
+            if not container.is_hollow:
+                continue
+
+            enclosed_shapes = self.get_enclosed_shapes( container,shapes)
+
+            enclosed_cell_positions = set()
+
+            for enclosed_shape in enclosed_shapes:
+                for row, column in enclosed_shape.cells:
+                    enclosed_cell_positions.add( (row, column))
+
+            for shape in shapes:
+                if (shape.object_id == container.object_id):
+                    continue
+
+                for row, column in shape.cells:
+
+                    if (row, column) in enclosed_cell_positions:
+                        relationship_degree = "inside"
+                    else:
+                        relationship_degree = "outside"
+
+                    relationships.append({
+                        "source_item": "cell",
+                        "source_position": (row, column),
+                        "source_color": shape.color,
+                        "relationship_type": "containment",
+                        "relationship_degree": relationship_degree,
+                        "target_item": "object",
+                        "target_id": container.object_id
+                    })
+
+        return relationships
+
+
+    def get_container_referenced_color_counts( self,relationships: list[dict]) -> dict[str, list[tuple[int, int]]]:
+        inside_counts = {}
+        outside_counts = {}
+
+        for relationship in relationships:
+
+            if (relationship["relationship_type"] != "containment"):
+                continue
+
+            color = relationship["source_color"]
+            degree = relationship["relationship_degree"]
+
+            if(degree == "inside"):
+
+                if color not in inside_counts:
+                    inside_counts[color] = 0
+
+                inside_counts[color] += 1
+            elif (degree == "outside"):
+
+                if color not in outside_counts:
+                    outside_counts[color] = 0
+
+                outside_counts[color] += 1
+
+        inside = []
+
+        for color, count in inside_counts.items():
+            inside.append((color, count))
+
+        outside = []
+
+        for color, count in outside_counts.items():
+            outside.append((color, count))
+
+        inside.sort(key=lambda item: item[1],reverse=True)
+        outside.sort(key=lambda item: item[1],reverse=True)
+
+        return {"inside": inside,"outside": outside}
+
+    
+    
     def get_enclosed_shape_operations(self, shapes: list[Shape], transformation_source: str) -> list[dict]:
 
         operations = []
@@ -5042,6 +5490,72 @@ class ArcAgent:
         return color_counts
 
 
+    def get_object_color_frequency_order(self, input_shapes: list[Shape],  exclude_source: str) -> list[tuple[int, int]]:
+
+        if not input_shapes:
+            return []
+
+        if (exclude_source == "grid_color"):
+            largest_shape = self.get_shape_by_reference(input_shapes, "largest")
+
+            if largest_shape is None:
+                return []
+
+            excluded_color = largest_shape.color
+        elif(exclude_source == "highest_object_count"):
+            excluded_color = self.get_most_frequent_object_color(input_shapes)
+
+            if excluded_color is None:
+                return []
+        else:
+            return []
+
+        color_counts = {}
+
+        for shape in input_shapes:
+            if (shape.color == excluded_color):
+                continue
+
+            if shape.color not in color_counts:
+                color_counts[shape.color] = 0
+
+            color_counts[shape.color] += 1
+
+        color_order = []
+
+        for color, count in color_counts.items():
+            color_order.append((color, count))
+
+        color_order.sort(key=lambda item: item[1])
+
+        return color_order
+
+
+    def get_most_frequent_object_color(self, input_shapes: list[Shape]) -> int | None:
+
+        if not input_shapes:
+            return None
+
+        largest_shape = self.get_shape_by_reference(input_shapes,"largest")
+
+        color_counts = {}
+
+        for shape in input_shapes:
+
+            if largest_shape is not None and shape.id == largest_shape.id:
+                continue
+
+            if shape.color not in color_counts:
+                color_counts[shape.color] = 0
+
+            color_counts[shape.color] += 1
+
+        if not color_counts:
+            return None
+
+        return max(color_counts, key=color_counts.get)
+
+
     def build_color_frequency_grid(self,color_order: list[tuple[int, int]], start: str = "left", direction: str = "down") -> np.ndarray:
 
         if not color_order:
@@ -5122,6 +5636,109 @@ class ArcAgent:
                         "start": start,
                         "direction": direction
                     })
+
+        return transformations
+
+
+    def find_bent_endpoint_path_transformations(self,input_grid: np.ndarray,  output_grid: np.ndarray, input_shapes: list[Shape] ) -> list[dict]:
+        transformations = []
+
+        if (input_grid.shape != output_grid.shape):
+            return transformations
+
+
+
+        endpoint_shapes = []
+
+        for shape in input_shapes:
+            if (len(shape.cells) == 1):
+                endpoint_shapes.append(shape)
+
+        if (len(endpoint_shapes) != 2):
+            return transformations
+
+        changed_cells = input_grid != output_grid
+
+        if not np.any(changed_cells):
+            return transformations
+
+        if np.any(input_grid[changed_cells] != 0):
+            return transformations
+
+        path_colors = np.unique(output_grid[changed_cells])
+
+
+
+        if (len(path_colors) != 1):
+            return transformations
+
+
+        path_color = int(path_colors[0])
+
+        for anchor in endpoint_shapes:
+
+            if (anchor.object_id == endpoint_shapes[0].object_id):
+                target = endpoint_shapes[1]
+            else:
+                target = endpoint_shapes[0]
+
+            anchor_row, anchor_column = anchor.cells[0]
+            target_row, target_column = target.cells[0]
+
+            row_distance = abs(target_row - anchor_row)
+            column_distance = abs(target_column - anchor_column)
+
+            max_diagonal_steps = min(row_distance,column_distance )
+
+            for diagonal_steps in range(max_diagonal_steps + 1):
+
+                predicted_grid = self.build_bent_endpoint_path(input_grid,anchor.cells[0],target.cells[0], path_color,diagonal_steps)
+
+                if np.array_equal( predicted_grid, output_grid):
+
+                    transformations.append({
+                        "transformation_type": "grid",
+                        "transformation": "bent_endpoint_path",
+                        "anchor_color": anchor.color,
+                        "target_color": target.color,
+                        "path_color": path_color,
+                        "diagonal_steps": diagonal_steps
+                    })
+
+        return transformations
+
+    
+
+    def find_object_color_frequency_transformations( self, input_shapes: list[Shape], output_grid: np.ndarray ) -> list[dict]:
+        transformations = []
+
+        for exclude_source in ("grid_color", "highest_object_count"):
+
+            color_order = self.get_object_color_frequency_order(input_shapes, exclude_source)
+
+            if not color_order:
+                return transformations
+
+            for start, directions in (
+                ("left", ("down", "up")),
+                ("right", ("down", "up")),
+                ("top", ("right", "left")),
+                ("bottom", ("right", "left"))
+            ):
+
+                for direction in directions:
+
+                    predicted_grid = self.build_color_frequency_grid(color_order, start, direction )
+
+                    if np.array_equal(predicted_grid,output_grid):
+
+                        transformations.append({
+                            "transformation_type": "grid",
+                            "transformation": "object_color_frequency",
+                            "start": start,
+                            "exclude_source": exclude_source,
+                            "direction": direction
+                        })
 
         return transformations
 
@@ -5218,6 +5835,120 @@ class ArcAgent:
         return output_grid
 
 
+    def build_bent_endpoint_path(self,input_grid: np.ndarray, anchor_position: tuple[int, int],target_position: tuple[int, int],
+        path_color: int, diagonal_steps: int) -> np.ndarray:
+
+        output_grid = input_grid.copy()
+
+        current_row, current_column = anchor_position
+        target_row, target_column = target_position
+
+        for steps in range(diagonal_steps):
+
+            row_difference = target_row - current_row
+            column_difference = target_column - current_column
+
+            if (abs(row_difference) <= 1 or abs(column_difference) <= 1):
+                break
+
+            if (row_difference > 0):
+                current_row += 1
+            else:
+                current_row -= 1
+
+            if (column_difference > 0):
+                current_column += 1
+            else:
+                current_column -= 1
+
+            output_grid[current_row,current_column] = path_color
+
+        while True:
+
+            row_difference = target_row - current_row
+            column_difference = target_column - current_column
+
+            row_distance = abs(row_difference)
+            column_distance = abs(column_difference)
+
+            if (row_distance == column_distance):
+                break
+
+            if (row_distance > column_distance):
+                if (row_difference > 0):
+                    current_row += 1
+                else:
+                    current_row -= 1
+            else:
+                if (column_difference > 0):
+                    current_column += 1
+                else:
+                    current_column -= 1
+
+            output_grid[current_row,current_column] = path_color
+
+
+        while True:
+
+            row_difference = target_row - current_row
+            column_difference = target_column - current_column
+
+            if (abs(row_difference) <= 1 and abs(column_difference) <= 1 ):
+                break
+
+            if (row_difference > 0):
+                current_row += 1
+            elif (row_difference < 0):
+                current_row -= 1
+
+            if (column_difference > 0):
+                current_column += 1
+            elif (column_difference < 0):
+                current_column -= 1
+
+            output_grid[current_row,current_column] = path_color
+
+        return output_grid
+
+
+    def build_direct_endpoint_path(self,input_grid: np.ndarray,first_position: tuple[int, int],second_position: tuple[int, int],
+        line_color: int,crossing_color: int) -> np.ndarray:
+
+        output_grid = input_grid.copy()
+
+        first_row, first_column = first_position
+        second_row, second_column = second_position
+
+        row_difference = second_row - first_row
+        column_difference = second_column - first_column
+
+        if (row_difference == 0):
+            row_step = 0
+            column_step = 1 if column_difference > 0 else -1
+        elif( column_difference == 0):
+            row_step = 1 if row_difference > 0 else -1
+            column_step = 0
+        elif (abs(row_difference) == abs(column_difference)):
+            row_step = 1 if row_difference > 0 else -1
+            column_step = 1 if column_difference > 0 else -1
+        else:
+            return output_grid
+
+        current_row = first_row + row_step
+        current_column = first_column + column_step
+
+        while ((current_row,current_column) != (second_row,second_column)):
+            if (input_grid[current_row, current_column] == 0):
+                output_grid[current_row, current_column] = line_color
+            else:
+                output_grid[current_row, current_column] = crossing_color
+
+            current_row += row_step
+            current_column += column_step
+
+        return output_grid
+
+
     def find_progressive_bar_transformations(self,input_grid: np.ndarray, output_grid: np.ndarray) -> list[dict]:
         transformations = []
 
@@ -5256,5 +5987,47 @@ class ArcAgent:
                             "length_change": length_change,
                             "divisor": divisor
                         })
+
+        return transformations
+
+
+    def find_direct_endpoint_path_transformations(self,input_grid: np.ndarray,output_grid: np.ndarray,input_shapes: list[Shape]) -> list[dict]:
+        transformations = []
+
+        if (input_grid.shape != output_grid.shape):
+            return transformations
+
+        pairs = self.get_direct_singleton_pairs(input_shapes)
+
+        if not pairs:
+            return transformations
+
+        changed_cells = (input_grid != output_grid)
+        crossing_colors = set()
+
+        for row, column in np.argwhere(changed_cells):
+            input_color = int(input_grid[row, column])
+            output_color = int(output_grid[row, column])
+
+            if (input_color != 0 and output_color != input_color):
+                crossing_colors.add(output_color)
+
+        if (len(crossing_colors) != 1):
+            return transformations
+
+        crossing_color = next(iter(crossing_colors))
+
+        for first, second in pairs:
+            predicted_grid = self.build_direct_endpoint_path(input_grid,first.cells[0],second.cells[0],first.color,crossing_color)
+
+            if not np.array_equal( predicted_grid,output_grid):
+                continue
+
+            transformations.append({
+                "transformation_type": "grid",
+                "transformation": "direct_endpoint_path",
+                "endpoint_color": first.color,
+                "crossing_color": crossing_color
+            })
 
         return transformations
