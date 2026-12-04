@@ -2,12 +2,14 @@ import numpy as np
 
 
 DEBUG_TOPICS = {
-    # "training_header",
+    "training_header",
     # "input_grid",
     # "output_grid",
     # "input_shapes",
     # "output_shapes",
-    # "validated_changes",
+    "change_candidates",
+    "validated_changes",
+    # "grid_rotation_flip_transformations",
 
     # "endpoint_path_transformations",
     # "endpoint_path_candidates",
@@ -94,6 +96,19 @@ class ArcDebugger:
                     analysis,
                     debug_file
                 )
+
+                if self.debug_enabled("change_candidates"):
+
+                    print(
+                        "\nCHANGE CANDIDATES:",
+                        file=debug_file
+                    )
+
+                    for candidate in change_candidates:
+                        print(
+                            candidate,
+                            file=debug_file
+                        )
     
                 self.debug_bar_analysis(
                     analysis,
@@ -320,6 +335,76 @@ class ArcDebugger:
             if self.debug_enabled("output_grid"):
                 print("\nOUTPUT GRID:", file=debug_file)
                 print(analysis.output_grid, file=debug_file)
+
+
+
+            if self.debug_enabled(
+                "grid_rotation_flip_transformations"
+            ):
+
+                print(
+                    "\nGRID ROTATION/FLIP TRANSFORMATIONS:",
+                    self.find_grid_rotation_flip_transformations(
+                        analysis.input_grid,
+                        analysis.output_grid
+                    ),
+                    file=debug_file
+                )
+
+                print(
+                    "SAME:",
+                    np.array_equal(
+                        analysis.input_grid,
+                        analysis.output_grid
+                    ),
+                    file=debug_file
+                )
+
+                checks = {
+                    "same": analysis.input_grid,
+                    "rotation_90": np.rot90(
+                        analysis.input_grid,
+                        1
+                    ),
+                    "rotation_180": np.rot90(
+                        analysis.input_grid,
+                        2
+                    ),
+                    "rotation_270": np.rot90(
+                        analysis.input_grid,
+                        3
+                    ),
+                    "flipped_h": np.fliplr(
+                        analysis.input_grid
+                    ),
+                    "flipped_v": np.flipud(
+                        analysis.input_grid
+                    ),
+                    "flipped_h_rotation_90": np.rot90(
+                        np.fliplr(analysis.input_grid),
+                        1
+                    ),
+                    "flipped_h_rotation_270": np.rot90(
+                        np.fliplr(analysis.input_grid),
+                        3
+                    ),
+                }
+
+                print(
+                    "\nALL MATCHING GRID TRANSFORMS:",
+                    file=debug_file
+                )
+
+                for name, transformed_grid in checks.items():
+
+                    if np.array_equal(
+                        transformed_grid,
+                        analysis.output_grid
+                    ):
+                        print(
+                            name,
+                            file=debug_file
+                        )
     
             if self.debug_enabled("endpoint_path_transformations"):
     
@@ -341,6 +426,7 @@ class ArcDebugger:
                         transformation,
                         file=debug_file
                     )
+
 
     def debug_bar_analysis(
             self,

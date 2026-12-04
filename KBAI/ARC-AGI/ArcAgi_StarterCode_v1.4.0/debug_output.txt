@@ -1,0 +1,1917 @@
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'rotation_90', 'exact_solution': True, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'rotation_90', 'exact_solution': True, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'rotation_90', 'exact_solution': True, 'training_set': 3}
+{'change_type': 'flipped_v', 'exact_solution': True, 'training_set': 3}
+
+==============================
+TRAINING SET 4
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'rotation_90', 'exact_solution': True, 'training_set': 4}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'rotation_90', 'exact_solution': True}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'rotation_180', 'exact_solution': True, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'rotation_180', 'exact_solution': True, 'training_set': 2}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'rotation_180', 'exact_solution': True}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'horizontal', 'panel_count': 2, 'valid_candidates': [{'operation': 'nor', 'output_color': 3}], 'training_set': 1}
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'both_empty', 'output_color': 3, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'horizontal', 'panel_count': 2, 'valid_candidates': [{'operation': 'nor', 'output_color': 3}], 'training_set': 2}
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'both_empty', 'output_color': 3, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'horizontal', 'panel_count': 2, 'valid_candidates': [{'operation': 'nor', 'output_color': 3}], 'training_set': 3}
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'both_empty', 'output_color': 3, 'training_set': 3}
+{'change_type': 'color_mapping', 'from_color': 2, 'to_color': 3, 'count_objects': 1, 'training_set': 3}
+
+==============================
+TRAINING SET 4
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'horizontal', 'panel_count': 2, 'valid_candidates': [{'operation': 'nor', 'output_color': 3}], 'training_set': 4}
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'both_empty', 'output_color': 3, 'training_set': 4}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'panel_combo', 'orientation': 'horizontal', 'panel_count': 2, 'valid_candidates': [{'operation': 'nor', 'output_color': 3}]}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_1_object_1', 'object_reference': 'largest', 'training_set': 1}
+{'change_type': 'color_change', 'source_reference': 'largest', 'target_reference': 'smallest', 'training_set': 1}
+{'change_type': 'color_change', 'source_reference': 'smallest', 'target_reference': 'largest', 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 2, 'to_color': 4, 'count_objects': 1, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 4, 'to_color': 2, 'count_objects': 1, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_2_object_1', 'object_reference': 'largest', 'training_set': 2}
+{'change_type': 'color_change', 'source_reference': 'largest', 'target_reference': 'smallest', 'training_set': 2}
+{'change_type': 'color_change', 'source_reference': 'smallest', 'target_reference': 'largest', 'training_set': 2}
+{'change_type': 'color_mapping', 'from_color': 1, 'to_color': 3, 'count_objects': 1, 'training_set': 2}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 1, 'count_objects': 1, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_3_object_1', 'object_reference': 'largest', 'training_set': 3}
+{'change_type': 'color_change', 'source_reference': 'largest', 'target_reference': 'smallest', 'training_set': 3}
+{'change_type': 'color_change', 'source_reference': 'smallest', 'target_reference': 'largest', 'training_set': 3}
+{'change_type': 'color_mapping', 'from_color': 4, 'to_color': 6, 'count_objects': 1, 'training_set': 3}
+{'change_type': 'color_mapping', 'from_color': 6, 'to_color': 4, 'count_objects': 1, 'training_set': 3}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'crop_to_object', 'object_reference': 'largest'}
+{'change_type': 'color_change', 'source_reference': 'largest', 'target_reference': 'smallest'}
+{'change_type': 'color_change', 'source_reference': 'smallest', 'target_reference': 'largest'}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'generate_from_seed', 'source_reference': 'single', 'source_type': 'simple', 'training_set': 1, 'extensions': [{'direction': 'upper_left', 'stop_type': 'grid_edge'}, {'direction': 'upper_right', 'stop_type': 'grid_edge'}, {'direction': 'lower_left', 'stop_type': 'grid_edge'}, {'direction': 'lower_right', 'stop_type': 'grid_edge'}]}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'generate_from_seed', 'source_reference': 'single', 'source_type': 'simple', 'training_set': 2, 'extensions': [{'direction': 'upper_left', 'stop_type': 'grid_edge'}, {'direction': 'upper_right', 'stop_type': 'grid_edge'}, {'direction': 'lower_left', 'stop_type': 'grid_edge'}, {'direction': 'lower_right', 'stop_type': 'grid_edge'}]}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'generate_from_seed', 'source_reference': 'single', 'source_type': 'simple', 'training_set': 3, 'extensions': [{'direction': 'upper_left', 'stop_type': 'grid_edge'}, {'direction': 'upper_right', 'stop_type': 'grid_edge'}, {'direction': 'lower_left', 'stop_type': 'grid_edge'}, {'direction': 'lower_right', 'stop_type': 'grid_edge'}]}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'generate_from_seed', 'source_reference': 'single', 'source_type': 'simple', 'extensions': [{'direction': 'upper_left', 'stop_type': 'grid_edge'}, {'direction': 'upper_right', 'stop_type': 'grid_edge'}, {'direction': 'lower_left', 'stop_type': 'grid_edge'}, {'direction': 'lower_right', 'stop_type': 'grid_edge'}]}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'copy_to_empty_half', 'axis': 'horizontal', 'source_side': 'bottom', 'target_side': 'top', 'copy_transformation': 'flipped_v', 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'copy_to_empty_half', 'axis': 'horizontal', 'source_side': 'bottom', 'target_side': 'top', 'copy_transformation': 'flipped_v', 'training_set': 2}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'copy_to_empty_half', 'axis': 'horizontal', 'source_side': 'bottom', 'target_side': 'top', 'copy_transformation': 'flipped_v'}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'color_mapping', 'from_color': 5, 'to_color': 4, 'count_objects': 1, 'training_set': 1}
+{'change_type': 'color_change', 'source_color': 5, 'target_reference': 'mapped_color', 'training_set': 1}
+{'change_type': 'color_change', 'source_reference': 'mapped_color', 'target_color': 0, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'color_mapping', 'from_color': 5, 'to_color': 6, 'count_objects': 2, 'training_set': 2}
+{'change_type': 'color_change', 'source_color': 5, 'target_reference': 'mapped_color', 'training_set': 2}
+{'change_type': 'color_change', 'source_reference': 'mapped_color', 'target_color': 0, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'color_change', 'source_reference': 'smallest', 'target_reference': 'largest', 'training_set': 3}
+{'change_type': 'color_mapping', 'from_color': 5, 'to_color': 9, 'count_objects': 1, 'training_set': 3}
+{'change_type': 'color_change', 'source_color': 5, 'target_reference': 'mapped_color', 'training_set': 3}
+{'change_type': 'color_change', 'source_reference': 'mapped_color', 'target_color': 0, 'training_set': 3}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'color_change', 'target_reference': 'mapped_color', 'source_color': 5}
+{'change_type': 'color_change', 'source_reference': 'mapped_color', 'target_color': 0}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'make_hollow', 'source_reference': 'all_objects', 'fill_color': 0, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'make_hollow', 'source_reference': 'all_objects', 'fill_color': 0, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'make_hollow', 'source_reference': 'all_objects', 'fill_color': 0, 'training_set': 3}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'make_hollow', 'source_reference': 'all_objects', 'fill_color': 0}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'horizontal', 'panel_count': 2, 'valid_candidates': [{'operation': 'or', 'output_color': 3}], 'training_set': 1}
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'union', 'output_color': 3, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'horizontal', 'panel_count': 2, 'valid_candidates': [{'operation': 'or', 'output_color': 3}], 'training_set': 2}
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'union', 'output_color': 3, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'horizontal', 'panel_count': 2, 'valid_candidates': [{'operation': 'or', 'output_color': 3}], 'training_set': 3}
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'union', 'output_color': 3, 'training_set': 3}
+
+==============================
+TRAINING SET 4
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'horizontal', 'panel_count': 2, 'valid_candidates': [{'operation': 'or', 'output_color': 3}], 'training_set': 4}
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'union', 'output_color': 3, 'training_set': 4}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'panel_combo', 'orientation': 'horizontal', 'panel_count': 2, 'valid_candidates': [{'operation': 'or', 'output_color': 3}]}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'vertical', 'panel_count': 2, 'valid_candidates': [{'operation': 'and', 'output_color': 2}], 'training_set': 1}
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'intersection', 'output_color': 2, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'intersection', 'output_color': 2, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'vertical', 'panel_count': 2, 'valid_candidates': [{'operation': 'and', 'output_color': 2}], 'training_set': 3}
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'intersection', 'output_color': 2, 'training_set': 3}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'intersection', 'output_color': 2}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'expand_object', 'source_reference': {'scope': 'all_matching', 'height': 1, 'width': 1, 'cell_count': 1, 'color': 5}, 'distance': 1, 'training_set': 1, 'target_color': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'expand_object', 'source_reference': {'scope': 'all_matching', 'height': 1, 'width': 1, 'cell_count': 1, 'color': 5}, 'distance': 1, 'training_set': 2, 'target_color': 1}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'expand_object', 'source_reference': {'scope': 'all_matching', 'height': 1, 'width': 1, 'cell_count': 1, 'color': 5}, 'distance': 1, 'target_color': 1}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+
+==============================
+TRAINING SET 4
+==============================
+
+CHANGE CANDIDATES:
+
+==============================
+TRAINING SET 5
+==============================
+
+CHANGE CANDIDATES:
+
+==============================
+VALIDATED CHANGES
+==============================
+None
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'color_mapping', 'from_color': 6, 'to_color': 2, 'count_objects': 2, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'color_mapping', 'from_color': 6, 'to_color': 2, 'count_objects': 1, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'color_mapping', 'from_color': 6, 'to_color': 2, 'count_objects': 2, 'training_set': 3}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'color_mapping', 'from_color': 6, 'to_color': 2}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_1_object_1', 'object_reference': 'single', 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_2_object_1', 'object_reference': 'single', 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_3_object_1', 'object_reference': 'single', 'training_set': 3}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'crop_to_object', 'object_reference': 'single'}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'move_to_object', 'source_reference': {'cell_count': 1}, 'move_type': 'until', 'distance': 1, 'training_set': 1, 'target_relationship': {'relationship_type': 'color', 'relationship_degree': 'same_color'}, 'stop_type': 'before_target'}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'move_to_object', 'source_reference': {'cell_count': 1}, 'move_type': 'until', 'distance': 1, 'training_set': 2, 'target_relationship': {'relationship_type': 'color', 'relationship_degree': 'same_color'}, 'stop_type': 'before_target'}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'move_to_object', 'source_reference': {'cell_count': 1}, 'move_type': 'until', 'distance': 1, 'training_set': 3, 'target_relationship': {'relationship_type': 'color', 'relationship_degree': 'same_color'}, 'stop_type': 'before_target'}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'move_to_object', 'source_reference': {'cell_count': 1}, 'move_type': 'until', 'distance': 1, 'target_relationship': {'relationship_type': 'color', 'relationship_degree': 'same_color'}, 'stop_type': 'before_target'}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'vertical', 'panel_count': 2, 'valid_candidates': [{'operation': 'nor', 'output_color': 3}], 'training_set': 1}
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'both_empty', 'output_color': 3, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'vertical', 'panel_count': 2, 'valid_candidates': [{'operation': 'nor', 'output_color': 3}], 'training_set': 2}
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'both_empty', 'output_color': 3, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'vertical', 'panel_count': 2, 'valid_candidates': [{'operation': 'nor', 'output_color': 3}], 'training_set': 3}
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'both_empty', 'output_color': 3, 'training_set': 3}
+
+==============================
+TRAINING SET 4
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'vertical', 'panel_count': 2, 'valid_candidates': [{'operation': 'nor', 'output_color': 3}], 'training_set': 4}
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'both_empty', 'output_color': 3, 'training_set': 4}
+
+==============================
+TRAINING SET 5
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'vertical', 'panel_count': 2, 'valid_candidates': [{'operation': 'nor', 'output_color': 3}], 'training_set': 5}
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'both_empty', 'output_color': 3, 'training_set': 5}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'panel_combo', 'orientation': 'vertical', 'panel_count': 2, 'valid_candidates': [{'operation': 'nor', 'output_color': 3}]}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'generate_from_seed', 'source_reference': {'color': 1, 'height': 2, 'width': 2, 'cell_count': 4}, 'source_type': 'object_corner', 'training_set': 1, 'direction': 'upper_left', 'corner': 'top_left', 'stop_type': 'grid_edge'}
+{'change_type': 'generate_from_seed', 'source_reference': {'color': 2, 'height': 2, 'width': 2, 'cell_count': 4}, 'source_type': 'object_corner', 'training_set': 1, 'direction': 'lower_right', 'corner': 'bottom_right', 'stop_type': 'grid_edge'}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'generate_from_seed', 'source_reference': {'color': 1, 'height': 2, 'width': 2, 'cell_count': 4}, 'source_type': 'object_corner', 'training_set': 2, 'direction': 'upper_left', 'corner': 'top_left', 'stop_type': 'grid_edge'}
+{'change_type': 'generate_from_seed', 'source_reference': {'color': 2, 'height': 2, 'width': 2, 'cell_count': 4}, 'source_type': 'object_corner', 'training_set': 2, 'direction': 'lower_right', 'corner': 'bottom_right', 'stop_type': 'grid_edge'}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'generate_from_seed', 'source_reference': {'color': 1, 'height': 2, 'width': 2, 'cell_count': 4}, 'source_type': 'object_corner', 'training_set': 3, 'direction': 'upper_left', 'corner': 'top_left', 'stop_type': 'grid_edge'}
+{'change_type': 'generate_from_seed', 'source_reference': {'color': 2, 'height': 2, 'width': 2, 'cell_count': 4}, 'source_type': 'object_corner', 'training_set': 3, 'direction': 'lower_right', 'corner': 'bottom_right', 'stop_type': 'grid_edge'}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'generate_from_seed', 'source_reference': {'color': 1, 'height': 2, 'width': 2, 'cell_count': 4}, 'source_type': 'object_corner', 'stop_type': 'grid_edge', 'corner': 'top_left', 'direction': 'upper_left'}
+{'change_type': 'generate_from_seed', 'source_reference': {'color': 2, 'height': 2, 'width': 2, 'cell_count': 4}, 'source_type': 'object_corner', 'stop_type': 'grid_edge', 'corner': 'bottom_right', 'direction': 'lower_right'}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'flipped_h_rotation_90', 'exact_solution': True, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'flipped_h_rotation_90', 'exact_solution': True, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'flipped_h_rotation_90', 'exact_solution': True, 'training_set': 3}
+
+==============================
+TRAINING SET 4
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'flipped_h_rotation_90', 'exact_solution': True, 'training_set': 4}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'flipped_h_rotation_90', 'exact_solution': True}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_1_object_1', 'object_reference': 'largest', 'training_set': 1}
+{'change_type': 'panel_combo', 'orientation': 'vertical', 'panel_count': 3, 'valid_candidates': [{'operation': 'ordered_overlay', 'panel_order': [0, 1, 2]}, {'operation': 'ordered_overlay', 'panel_order': [0, 2, 1]}], 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 4, 'to_color': 9, 'count_objects': 1, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 9, 'to_color': 4, 'count_objects': 2, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'vertical', 'panel_count': 3, 'valid_candidates': [{'operation': 'ordered_overlay', 'panel_order': [0, 1, 2]}], 'training_set': 2}
+{'change_type': 'color_mapping', 'from_color': 1, 'to_color': 9, 'count_objects': 1, 'training_set': 2}
+{'change_type': 'color_mapping', 'from_color': 9, 'to_color': 1, 'count_objects': 1, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'vertical', 'panel_count': 3, 'valid_candidates': [{'operation': 'ordered_overlay', 'panel_order': [0, 1, 2]}], 'training_set': 3}
+
+==============================
+TRAINING SET 4
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'vertical', 'panel_count': 3, 'valid_candidates': [{'operation': 'ordered_overlay', 'panel_order': [0, 1, 2]}], 'training_set': 4}
+
+==============================
+TRAINING SET 5
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_5_object_1', 'object_reference': 'largest', 'training_set': 5}
+{'change_type': 'panel_combo', 'orientation': 'vertical', 'panel_count': 3, 'valid_candidates': [{'operation': 'ordered_overlay', 'panel_order': [0, 1, 2]}, {'operation': 'ordered_overlay', 'panel_order': [0, 2, 1]}], 'training_set': 5}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'panel_combo', 'orientation': 'vertical', 'panel_count': 3, 'valid_candidates': [{'operation': 'ordered_overlay', 'panel_order': [0, 1, 2]}]}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'generate_from_seed', 'source_reference': {'cell_count': 1}, 'source_type': 'embedded', 'training_set': 1, 'direction': 'right', 'stop_type': 'grid_edge'}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'generate_from_seed', 'source_reference': {'cell_count': 1}, 'source_type': 'embedded', 'training_set': 2, 'direction': 'up', 'stop_type': 'grid_edge'}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'generate_from_seed', 'source_reference': {'cell_count': 1}, 'source_type': 'embedded', 'training_set': 3, 'direction': 'down', 'stop_type': 'grid_edge'}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'generate_from_seed', 'source_reference': {'cell_count': 1}, 'source_type': 'embedded', 'stop_type': 'grid_edge', 'direction': 'right'}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'move_to_object', 'source_reference': {'color': 3, 'cell_count': 1}, 'move_type': 'step', 'distance': 1, 'training_set': 1, 'target_reference': {'color': 4, 'cell_count': 1}}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'move_to_object', 'source_reference': {'color': 3, 'cell_count': 1}, 'move_type': 'step', 'distance': 1, 'training_set': 2, 'target_reference': {'color': 4, 'cell_count': 1}}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'move_to_object', 'source_reference': {'color': 3, 'cell_count': 1}, 'move_type': 'step', 'distance': 1, 'training_set': 3, 'target_reference': {'color': 4, 'cell_count': 1}}
+
+==============================
+TRAINING SET 4
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'move_to_object', 'source_reference': {'color': 3, 'cell_count': 1}, 'move_type': 'step', 'distance': 1, 'training_set': 4, 'target_reference': {'color': 4, 'cell_count': 1}}
+
+==============================
+TRAINING SET 5
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'move_to_object', 'source_reference': {'color': 3, 'cell_count': 1}, 'move_type': 'step', 'distance': 1, 'training_set': 5, 'target_reference': {'color': 4, 'cell_count': 1}}
+
+==============================
+TRAINING SET 6
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'move_to_object', 'source_reference': {'color': 3, 'cell_count': 1}, 'move_type': 'step', 'distance': 1, 'training_set': 6, 'target_reference': {'color': 4, 'cell_count': 1}}
+
+==============================
+TRAINING SET 7
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'move_to_object', 'source_reference': {'color': 3, 'cell_count': 1}, 'move_type': 'step', 'distance': 1, 'training_set': 7, 'target_reference': {'color': 4, 'cell_count': 1}}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'move_to_object', 'source_reference': {'color': 3, 'cell_count': 1}, 'move_type': 'step', 'distance': 1, 'target_reference': {'color': 4, 'cell_count': 1}}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'tile_transformation', 'tile_transformations': [['same', 'flipped_h'], ['flipped_v', 'rotation_180']], 'tile_transformation_variants': [[['same'], ['flipped_h']], [['flipped_v'], ['rotation_180']]], 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'tile_transformation', 'tile_transformations': [['same', 'flipped_h'], ['flipped_v', 'rotation_180']], 'tile_transformation_variants': [[['same'], ['flipped_h']], [['flipped_v'], ['rotation_180']]], 'training_set': 2}
+{'change_type': 'color_mapping', 'from_color': 2, 'to_color': 1, 'count_objects': 2, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'tile_transformation', 'tile_transformations': [['same', 'flipped_h'], ['flipped_v', 'rotation_180']], 'tile_transformation_variants': [[['same'], ['flipped_h']], [['flipped_v'], ['rotation_180']]], 'training_set': 3}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 2, 'count_objects': 2, 'training_set': 3}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'tile_transformation', 'tile_transformations': [['same', 'flipped_h'], ['flipped_v', 'rotation_180']]}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_1_object_3', 'object_reference': 'largest', 'training_set': 1}
+{'change_type': 'crop_to_region', 'marker_reference': {'count': 4, 'cell_count': 1, 'same_color': True, 'arrangement': 'rectangle_corners'}, 'crop_area': 'inside_markers', 'recolor_to': 'marker_color', 'training_set': 1}
+{'change_type': 'generate_from_seed', 'source_reference': None, 'source_type': 'simple', 'training_set': 1, 'extensions': [{'direction': 'up', 'stop_type': 'grid_edge'}, {'direction': 'down', 'stop_type': 'grid_edge'}, {'direction': 'left', 'stop_type': 'grid_edge'}, {'direction': 'right', 'stop_type': 'grid_edge'}, {'direction': 'lower_right', 'stop_type': 'grid_edge'}]}
+{'change_type': 'color_mapping', 'from_color': 2, 'to_color': 4, 'count_objects': 1, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_2_object_3', 'object_reference': 'largest', 'training_set': 2}
+{'change_type': 'crop_to_region', 'marker_reference': {'count': 4, 'cell_count': 1, 'same_color': True, 'arrangement': 'rectangle_corners'}, 'crop_area': 'inside_markers', 'recolor_to': 'marker_color', 'training_set': 2}
+{'change_type': 'color_mapping', 'from_color': 2, 'to_color': 3, 'count_objects': 1, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_region', 'marker_reference': {'count': 4, 'cell_count': 1, 'same_color': True, 'arrangement': 'rectangle_corners'}, 'crop_area': 'inside_markers', 'recolor_to': 'marker_color', 'training_set': 3}
+{'change_type': 'color_mapping', 'from_color': 8, 'to_color': 6, 'count_objects': 1, 'training_set': 3}
+
+==============================
+TRAINING SET 4
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_region', 'marker_reference': {'count': 4, 'cell_count': 1, 'same_color': True, 'arrangement': 'rectangle_corners'}, 'crop_area': 'inside_markers', 'recolor_to': 'marker_color', 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 4, 'to_color': 8, 'count_objects': 3, 'training_set': 4}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'crop_to_region', 'marker_reference': {'count': 4, 'cell_count': 1, 'same_color': True, 'arrangement': 'rectangle_corners'}, 'crop_area': 'inside_markers', 'recolor_to': 'marker_color'}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'recolor_hollow_region', 'hollow_color': 2, 'exterior_color': 3, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'recolor_hollow_region', 'hollow_color': 2, 'exterior_color': 3, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'recolor_hollow_region', 'hollow_color': 2, 'exterior_color': 3, 'training_set': 3}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'recolor_hollow_region', 'hollow_color': 2, 'exterior_color': 3}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'generate_from_seed', 'source_reference': None, 'source_type': 'simple', 'training_set': 1, 'extensions': [{'direction': 'right', 'stop_type': 'grid_edge'}]}
+{'change_type': 'generate_from_seed', 'source_reference': None, 'source_type': 'simple', 'training_set': 1, 'extensions': [{'direction': 'left', 'stop_type': 'grid_edge'}]}
+{'change_type': 'generate_from_seed', 'source_reference': {'cell_count': 1}, 'source_type': 'embedded', 'training_set': 1, 'direction': 'right', 'stop_type': 'grid_edge'}
+{'change_type': 'generate_from_seed', 'source_reference': {'cell_count': 1}, 'source_type': 'embedded', 'training_set': 1, 'direction': 'left', 'stop_type': 'grid_edge'}
+{'change_type': 'generate_from_seed', 'source_reference': {'same_color': True, 'same_pattern': True}, 'source_type': 'aligned_objects', 'training_set': 1, 'stop_type': 'matching_object', 'generated_color': 4}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'generate_from_seed', 'source_reference': None, 'source_type': 'simple', 'training_set': 2, 'extensions': [{'direction': 'right', 'stop_type': 'grid_edge'}]}
+{'change_type': 'generate_from_seed', 'source_reference': None, 'source_type': 'simple', 'training_set': 2, 'extensions': [{'direction': 'left', 'stop_type': 'grid_edge'}]}
+{'change_type': 'generate_from_seed', 'source_reference': None, 'source_type': 'simple', 'training_set': 2, 'extensions': [{'direction': 'right', 'stop_type': 'grid_edge'}]}
+{'change_type': 'generate_from_seed', 'source_reference': None, 'source_type': 'simple', 'training_set': 2, 'extensions': [{'direction': 'left', 'stop_type': 'grid_edge'}]}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'complete_sig_region_combos', 'training_set': 3}
+{'change_type': 'move_to_object', 'move_type': 'fit_slot', 'training_set': 3}
+
+==============================
+VALIDATED CHANGES
+==============================
+None
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'recolor_hollow_object', 'source_color': 1, 'target_color': 8, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 1, 'to_color': 8, 'count_objects': 1, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'recolor_hollow_object', 'source_color': 1, 'target_color': 8, 'training_set': 2}
+{'change_type': 'color_mapping', 'from_color': 1, 'to_color': 8, 'count_objects': 3, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'recolor_hollow_object', 'source_color': 1, 'target_color': 8, 'training_set': 3}
+{'change_type': 'color_mapping', 'from_color': 1, 'to_color': 8, 'count_objects': 1, 'training_set': 3}
+
+==============================
+TRAINING SET 4
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'recolor_hollow_object', 'source_color': 1, 'target_color': 8, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 1, 'to_color': 8, 'count_objects': 3, 'training_set': 4}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'recolor_hollow_object', 'source_color': 1, 'target_color': 8}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'horizontal', 'panel_count': 2, 'valid_candidates': [{'operation': 'exact_overlap', 'output_color': 1}, {'operation': 'exact_overlap', 'output_color': 8}, {'operation': 'ordered_overlay', 'panel_order': [0, 1]}, {'operation': 'ordered_overlay', 'panel_order': [1, 0]}], 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 8, 'to_color': 1, 'count_objects': 30, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 1, 'to_color': 8, 'count_objects': 30, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'horizontal', 'panel_count': 2, 'valid_candidates': [{'operation': 'exact_overlap', 'output_color': 3}, {'operation': 'exact_overlap', 'output_color': 7}, {'operation': 'ordered_overlay', 'panel_order': [0, 1]}, {'operation': 'ordered_overlay', 'panel_order': [1, 0]}], 'training_set': 2}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 7, 'count_objects': 48, 'training_set': 2}
+{'change_type': 'color_mapping', 'from_color': 7, 'to_color': 3, 'count_objects': 48, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'horizontal', 'panel_count': 2, 'valid_candidates': [{'operation': 'exact_overlap', 'output_color': 1}, {'operation': 'exact_overlap', 'output_color': 2}, {'operation': 'ordered_overlay', 'panel_order': [0, 1]}, {'operation': 'ordered_overlay', 'panel_order': [1, 0]}], 'training_set': 3}
+{'change_type': 'color_mapping', 'from_color': 1, 'to_color': 2, 'count_objects': 30, 'training_set': 3}
+{'change_type': 'color_mapping', 'from_color': 2, 'to_color': 1, 'count_objects': 30, 'training_set': 3}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'panel_combo', 'orientation': 'horizontal', 'panel_count': 2, 'valid_candidates': [{'operation': 'ordered_overlay', 'panel_order': [0, 1]}, {'operation': 'ordered_overlay', 'panel_order': [1, 0]}]}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'horizontal', 'panel_count': 2, 'valid_candidates': [{'operation': 'xor', 'output_color': 3}], 'training_set': 1}
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'xor', 'output_color': 3, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'horizontal', 'panel_count': 2, 'valid_candidates': [{'operation': 'xor', 'output_color': 3}], 'training_set': 2}
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'xor', 'output_color': 3, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'xor', 'output_color': 3, 'training_set': 3}
+{'change_type': 'color_mapping', 'from_color': 2, 'to_color': 3, 'count_objects': 1, 'training_set': 3}
+
+==============================
+TRAINING SET 4
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'xor', 'output_color': 3, 'training_set': 4}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'xor', 'output_color': 3}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'expand_object', 'source_reference': {'scope': 'all', 'cell_count': 1}, 'distance': 1, 'training_set': 1, 'expand_type': 'surround', 'target_color_source': 'other_input_color'}
+{'change_type': 'generate_from_seed', 'source_reference': {'cell_count': 1}, 'source_type': 'aligned_spaced', 'training_set': 1, 'stop_type': 'matching_object', 'generated_color': 5, 'spacing': 2, 'start_offset': 2, 'line_type': 'both_points_to_midpoint'}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'expand_object', 'source_reference': {'scope': 'all', 'cell_count': 1}, 'distance': 1, 'training_set': 2, 'expand_type': 'surround', 'target_color_source': 'other_input_color'}
+{'change_type': 'generate_from_seed', 'source_reference': {'cell_count': 1}, 'source_type': 'aligned_spaced', 'training_set': 2, 'stop_type': 'matching_object', 'generated_color': 5, 'spacing': 2, 'start_offset': 2, 'line_type': 'both_points_to_midpoint'}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'expand_object', 'source_reference': {'scope': 'all', 'cell_count': 1}, 'distance': 1, 'training_set': 3, 'expand_type': 'surround', 'target_color_source': 'other_input_color'}
+{'change_type': 'generate_from_seed', 'source_reference': {'cell_count': 1}, 'source_type': 'aligned_spaced', 'training_set': 3, 'stop_type': 'matching_object', 'generated_color': 5, 'spacing': 2, 'start_offset': 2, 'line_type': 'both_points_to_midpoint'}
+
+==============================
+TRAINING SET 4
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'expand_object', 'source_reference': {'scope': 'all', 'cell_count': 1}, 'distance': 1, 'training_set': 4, 'expand_type': 'surround', 'target_color_source': 'other_input_color'}
+{'change_type': 'generate_from_seed', 'source_reference': {'cell_count': 1}, 'source_type': 'aligned_spaced', 'training_set': 4, 'stop_type': 'matching_object', 'generated_color': 5, 'spacing': 2, 'start_offset': 1, 'line_type': 'midpoint_to_both_points'}
+{'change_type': 'generate_from_seed', 'source_reference': {'cell_count': 1}, 'source_type': 'aligned_spaced', 'training_set': 4, 'stop_type': 'matching_object', 'generated_color': 5, 'spacing': 2, 'start_offset': 2, 'line_type': 'both_points_to_midpoint'}
+{'change_type': 'generate_from_seed', 'source_reference': {'cell_count': 1}, 'source_type': 'aligned_spaced', 'training_set': 4, 'stop_type': 'matching_object', 'generated_color': 5, 'spacing': 2, 'start_offset': 2, 'line_type': 'midpoint_to_both_points'}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'expand_object', 'source_reference': {'scope': 'all', 'cell_count': 1}, 'distance': 1, 'expand_type': 'surround', 'target_color_source': 'other_input_color'}
+{'change_type': 'generate_from_seed', 'source_reference': {'cell_count': 1}, 'source_type': 'aligned_spaced', 'stop_type': 'matching_object', 'generated_color': 5, 'spacing': 2, 'start_offset': 2, 'line_type': 'both_points_to_midpoint'}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'progressive_bar', 'orientation': 'horizontal', 'anchor': 'left', 'sequence_start': 'top', 'length_change': 1, 'divisor': 2, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'progressive_bar', 'orientation': 'horizontal', 'anchor': 'left', 'sequence_start': 'top', 'length_change': 1, 'divisor': 2, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'progressive_bar', 'orientation': 'horizontal', 'anchor': 'left', 'sequence_start': 'top', 'length_change': 1, 'divisor': 2, 'training_set': 3}
+
+==============================
+TRAINING SET 4
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'progressive_bar', 'orientation': 'horizontal', 'anchor': 'left', 'sequence_start': 'top', 'length_change': 1, 'divisor': 2, 'training_set': 4}
+
+==============================
+TRAINING SET 5
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'progressive_bar', 'orientation': 'horizontal', 'anchor': 'left', 'sequence_start': 'top', 'length_change': 1, 'divisor': 2, 'training_set': 5}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'progressive_bar', 'orientation': 'horizontal', 'anchor': 'left', 'sequence_start': 'top', 'length_change': 1, 'divisor': 2}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'transform_enclosed_shapes', 'transformation_source': 'paired_container_axis', 'preserve_source': False, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'transform_enclosed_shapes', 'transformation_source': 'paired_container_axis', 'preserve_source': False, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'transform_enclosed_shapes', 'transformation_source': 'paired_container_axis', 'preserve_source': False, 'training_set': 3}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'transform_enclosed_shapes', 'transformation_source': 'paired_container_axis', 'preserve_source': False}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'color_frequency', 'start': 'left', 'direction': 'down', 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'color_frequency', 'start': 'left', 'direction': 'down', 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'color_frequency', 'start': 'left', 'direction': 'down', 'training_set': 3}
+
+==============================
+TRAINING SET 4
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'color_frequency', 'start': 'left', 'direction': 'down', 'training_set': 4}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'color_frequency', 'start': 'left', 'direction': 'down'}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'generate_from_seed', 'source_reference': {'same_color': True, 'same_pattern': True}, 'source_type': 'aligned_objects', 'training_set': 1, 'stop_type': 'matching_object', 'generated_color': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'generate_from_seed', 'source_reference': {'same_color': True, 'same_pattern': True}, 'source_type': 'aligned_objects', 'training_set': 2, 'stop_type': 'matching_object', 'generated_color': 1}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'generate_from_seed', 'source_reference': {'same_color': True, 'same_pattern': True}, 'source_type': 'aligned_objects', 'training_set': 3, 'stop_type': 'matching_object', 'generated_color': 1}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'generate_from_seed', 'source_reference': {'same_color': True, 'same_pattern': True}, 'source_type': 'aligned_objects', 'stop_type': 'matching_object', 'generated_color': 1}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'transform_enclosed_shapes', 'transformation_source': 'container_axis', 'preserve_source': True, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'transform_enclosed_shapes', 'transformation_source': 'container_axis', 'preserve_source': True, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'transform_enclosed_shapes', 'transformation_source': 'container_axis', 'preserve_source': True, 'training_set': 3}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'transform_enclosed_shapes', 'transformation_source': 'container_axis', 'preserve_source': True}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'tile_transformation', 'tile_transformations': [['rotation_180', 'flipped_v', 'rotation_180'], ['flipped_h', 'same', 'flipped_h'], ['rotation_180', 'flipped_v', 'rotation_180']], 'tile_transformation_variants': [[['rotation_180'], ['flipped_v', 'rotation_270'], ['rotation_180']], [['flipped_h', 'rotation_90'], ['same'], ['flipped_h', 'rotation_90']], [['rotation_180'], ['flipped_v', 'rotation_270'], ['rotation_180']]], 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 6, 'to_color': 2, 'count_objects': 1, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 2, 'to_color': 6, 'count_objects': 1, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'tile_transformation', 'tile_transformations': [['rotation_180', 'flipped_v', 'rotation_180'], ['flipped_h', 'same', 'flipped_h'], ['rotation_180', 'flipped_v', 'rotation_180']], 'tile_transformation_variants': [[['rotation_180'], ['flipped_v'], ['rotation_180']], [['flipped_h'], ['same'], ['flipped_h']], [['rotation_180'], ['flipped_v'], ['rotation_180']]], 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'tile_transformation', 'tile_transformations': [['rotation_180', 'flipped_v', 'rotation_180'], ['flipped_h', 'same', 'flipped_h'], ['rotation_180', 'flipped_v', 'rotation_180']], 'tile_transformation_variants': [[['rotation_180'], ['flipped_v'], ['rotation_180']], [['flipped_h'], ['same'], ['flipped_h']], [['rotation_180'], ['flipped_v'], ['rotation_180']]], 'training_set': 3}
+{'change_type': 'color_mapping', 'from_color': 4, 'to_color': 6, 'count_objects': 8, 'training_set': 3}
+{'change_type': 'color_mapping', 'from_color': 6, 'to_color': 4, 'count_objects': 4, 'training_set': 3}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'tile_transformation', 'tile_transformations': [['rotation_180', 'flipped_v', 'rotation_180'], ['flipped_h', 'same', 'flipped_h'], ['rotation_180', 'flipped_v', 'rotation_180']]}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'vertical', 'panel_count': 2, 'valid_candidates': [{'operation': 'or', 'output_color': 1}], 'training_set': 1}
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'union', 'output_color': 1, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'union', 'output_color': 1, 'training_set': 2}
+{'change_type': 'color_mapping', 'from_color': 7, 'to_color': 1, 'count_objects': 2, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'vertical', 'panel_count': 2, 'valid_candidates': [{'operation': 'or', 'output_color': 1}], 'training_set': 3}
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'union', 'output_color': 1, 'training_set': 3}
+{'change_type': 'color_mapping', 'from_color': 7, 'to_color': 1, 'count_objects': 1, 'training_set': 3}
+
+==============================
+TRAINING SET 4
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'union', 'output_color': 1, 'training_set': 4}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'region_combo', 'region2_transformation': 'same', 'operation': 'union', 'output_color': 1}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'move_to_object', 'move_type': 'fit_slot', 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'move_to_object', 'move_type': 'fit_slot', 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'move_to_object', 'move_type': 'fit_slot', 'training_set': 3}
+
+==============================
+TRAINING SET 4
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'move_to_object', 'move_type': 'fit_slot', 'training_set': 4}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'move_to_object', 'move_type': 'fit_slot'}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'complete_sig_region_combos', 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'complete_sig_region_combos', 'training_set': 2}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'complete_sig_region_combos'}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'horizontal', 'panel_count': 2, 'valid_candidates': [{'operation': 'xor', 'output_color': 6}], 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'horizontal', 'panel_count': 2, 'valid_candidates': [{'operation': 'xor', 'output_color': 6}], 'training_set': 2}
+{'change_type': 'color_mapping', 'from_color': 9, 'to_color': 6, 'count_objects': 3, 'training_set': 2}
+{'change_type': 'color_mapping', 'from_color': 4, 'to_color': 6, 'count_objects': 1, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'horizontal', 'panel_count': 2, 'valid_candidates': [{'operation': 'xor', 'output_color': 6}], 'training_set': 3}
+
+==============================
+TRAINING SET 4
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'horizontal', 'panel_count': 2, 'valid_candidates': [{'operation': 'xor', 'output_color': 6}], 'training_set': 4}
+
+==============================
+TRAINING SET 5
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'horizontal', 'panel_count': 2, 'valid_candidates': [{'operation': 'xor', 'output_color': 6}], 'training_set': 5}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'panel_combo', 'orientation': 'horizontal', 'panel_count': 2, 'valid_candidates': [{'operation': 'xor', 'output_color': 6}]}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_1_object_3', 'object_reference': 'largest', 'training_set': 1}
+{'change_type': 'panel_combo', 'orientation': 'vertical', 'panel_count': 2, 'valid_candidates': [{'operation': 'exact_overlap', 'output_color': 1}, {'operation': 'exact_overlap', 'output_color': 2}, {'operation': 'ordered_overlay', 'panel_order': [0, 1]}, {'operation': 'ordered_overlay', 'panel_order': [1, 0]}], 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'vertical', 'panel_count': 2, 'valid_candidates': [{'operation': 'exact_overlap', 'output_color': 1}], 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'panel_combo', 'orientation': 'vertical', 'panel_count': 2, 'valid_candidates': [{'operation': 'exact_overlap', 'output_color': 1}, {'operation': 'exact_overlap', 'output_color': 3}, {'operation': 'ordered_overlay', 'panel_order': [0, 1]}, {'operation': 'ordered_overlay', 'panel_order': [1, 0]}], 'training_set': 3}
+
+==============================
+TRAINING SET 4
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_4_object_1', 'object_reference': 'largest', 'training_set': 4}
+{'change_type': 'panel_combo', 'orientation': 'vertical', 'panel_count': 2, 'valid_candidates': [{'operation': 'exact_overlap', 'output_color': 1}, {'operation': 'exact_overlap', 'output_color': 6}, {'operation': 'ordered_overlay', 'panel_order': [0, 1]}, {'operation': 'ordered_overlay', 'panel_order': [1, 0]}], 'training_set': 4}
+
+==============================
+TRAINING SET 5
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_5_object_1', 'object_reference': 'largest', 'training_set': 5}
+{'change_type': 'panel_combo', 'orientation': 'vertical', 'panel_count': 2, 'valid_candidates': [{'operation': 'exact_overlap', 'output_color': 1}], 'training_set': 5}
+
+==============================
+TRAINING SET 6
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_6_object_1', 'object_reference': 'largest', 'training_set': 6}
+{'change_type': 'panel_combo', 'orientation': 'vertical', 'panel_count': 2, 'valid_candidates': [{'operation': 'exact_overlap', 'output_color': 1}], 'training_set': 6}
+
+==============================
+TRAINING SET 7
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_7_object_1', 'object_reference': 'largest', 'training_set': 7}
+{'change_type': 'panel_combo', 'orientation': 'vertical', 'panel_count': 2, 'valid_candidates': [{'operation': 'exact_overlap', 'output_color': 1}, {'operation': 'exact_overlap', 'output_color': 7}, {'operation': 'ordered_overlay', 'panel_order': [0, 1]}, {'operation': 'ordered_overlay', 'panel_order': [1, 0]}], 'training_set': 7}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'panel_combo', 'orientation': 'vertical', 'panel_count': 2, 'valid_candidates': [{'operation': 'exact_overlap', 'output_color': 1}]}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_1_object_5', 'object_reference': 'largest', 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 4, 'to_color': 1, 'count_objects': 1, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 2, 'count_objects': 1, 'training_set': 1}
+{'change_type': 'color_mapping', 'mapping_source': 'color_key', 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_2_object_5', 'object_reference': 'largest', 'training_set': 2}
+{'change_type': 'color_mapping', 'from_color': 5, 'to_color': 4, 'count_objects': 1, 'training_set': 2}
+{'change_type': 'color_mapping', 'from_color': 1, 'to_color': 2, 'count_objects': 1, 'training_set': 2}
+{'change_type': 'color_mapping', 'from_color': 8, 'to_color': 6, 'count_objects': 1, 'training_set': 2}
+{'change_type': 'color_mapping', 'mapping_source': 'color_key', 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_3_object_1', 'object_reference': 'largest', 'training_set': 3}
+{'change_type': 'color_mapping', 'from_color': 2, 'to_color': 3, 'count_objects': 1, 'training_set': 3}
+{'change_type': 'color_mapping', 'from_color': 4, 'to_color': 1, 'count_objects': 1, 'training_set': 3}
+{'change_type': 'color_mapping', 'mapping_source': 'color_key', 'training_set': 3}
+
+==============================
+TRAINING SET 4
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_4_object_5', 'object_reference': 'largest', 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 2, 'to_color': 1, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 4, 'to_color': 1, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 4, 'to_color': 2, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 8, 'to_color': 3, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 1, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 8, 'to_color': 1, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'mapping_source': 'color_key', 'training_set': 4}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'crop_to_object', 'object_reference': 'largest'}
+{'change_type': 'color_mapping', 'mapping_source': 'color_key'}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'generate_from_seed', 'source_reference': 'single', 'source_type': 'simple', 'training_set': 1, 'extensions': [{'direction': 'lower_left', 'stop_type': 'grid_edge'}, {'direction': 'lower_right', 'stop_type': 'grid_edge'}]}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'generate_from_seed', 'source_reference': 'single', 'source_type': 'simple', 'training_set': 2, 'extensions': [{'direction': 'lower_left', 'stop_type': 'grid_edge'}, {'direction': 'lower_right', 'stop_type': 'grid_edge'}]}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'generate_from_seed', 'source_reference': 'single', 'source_type': 'simple', 'training_set': 3, 'extensions': [{'direction': 'lower_left', 'stop_type': 'grid_edge'}, {'direction': 'lower_right', 'stop_type': 'grid_edge'}]}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'generate_from_seed', 'source_reference': 'single', 'source_type': 'simple', 'extensions': [{'direction': 'lower_left', 'stop_type': 'grid_edge'}, {'direction': 'lower_right', 'stop_type': 'grid_edge'}]}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'direct_endpoint_path', 'endpoint_color': 2, 'crossing_color': 3, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'direct_endpoint_path', 'endpoint_color': 2, 'crossing_color': 3, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'direct_endpoint_path', 'endpoint_color': 2, 'crossing_color': 3, 'training_set': 3}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'direct_endpoint_path', 'endpoint_color': 2, 'crossing_color': 3}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'bent_endpoint_path', 'anchor_color': 2, 'target_color': 1, 'path_color': 3, 'diagonal_steps': 1, 'training_set': 1}
+{'change_type': 'bent_endpoint_path', 'anchor_color': 1, 'target_color': 2, 'path_color': 3, 'diagonal_steps': 6, 'training_set': 1}
+{'change_type': 'bent_endpoint_path', 'anchor_color': 1, 'target_color': 2, 'path_color': 3, 'diagonal_steps': 7, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'bent_endpoint_path', 'anchor_color': 2, 'target_color': 1, 'path_color': 3, 'diagonal_steps': 1, 'training_set': 2}
+{'change_type': 'bent_endpoint_path', 'anchor_color': 1, 'target_color': 2, 'path_color': 3, 'diagonal_steps': 6, 'training_set': 2}
+{'change_type': 'bent_endpoint_path', 'anchor_color': 1, 'target_color': 2, 'path_color': 3, 'diagonal_steps': 7, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'bent_endpoint_path', 'anchor_color': 2, 'target_color': 1, 'path_color': 3, 'diagonal_steps': 1, 'training_set': 3}
+{'change_type': 'bent_endpoint_path', 'anchor_color': 1, 'target_color': 2, 'path_color': 3, 'diagonal_steps': 2, 'training_set': 3}
+{'change_type': 'bent_endpoint_path', 'anchor_color': 1, 'target_color': 2, 'path_color': 3, 'diagonal_steps': 3, 'training_set': 3}
+
+==============================
+TRAINING SET 4
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'bent_endpoint_path', 'anchor_color': 1, 'target_color': 2, 'path_color': 3, 'diagonal_steps': 7, 'training_set': 4}
+{'change_type': 'bent_endpoint_path', 'anchor_color': 1, 'target_color': 2, 'path_color': 3, 'diagonal_steps': 8, 'training_set': 4}
+{'change_type': 'bent_endpoint_path', 'anchor_color': 2, 'target_color': 1, 'path_color': 3, 'diagonal_steps': 1, 'training_set': 4}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'bent_endpoint_path', 'anchor_color': 2, 'target_color': 1, 'path_color': 3, 'diagonal_steps': 1}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+
+==============================
+VALIDATED CHANGES
+==============================
+None
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'complete_sig_region_combos', 'training_set': 2}
+{'change_type': 'move_to_object', 'move_type': 'fit_slot', 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+
+==============================
+TRAINING SET 4
+==============================
+
+CHANGE CANDIDATES:
+
+==============================
+VALIDATED CHANGES
+==============================
+None
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'object_color_frequency', 'exclude_source': 'grid_color', 'start': 'top', 'direction': 'right', 'training_set': 1}
+{'change_type': 'object_color_frequency', 'exclude_source': 'highest_object_count', 'start': 'top', 'direction': 'right', 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'object_color_frequency', 'exclude_source': 'grid_color', 'start': 'top', 'direction': 'right', 'training_set': 2}
+{'change_type': 'object_color_frequency', 'exclude_source': 'highest_object_count', 'start': 'top', 'direction': 'right', 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'object_color_frequency', 'exclude_source': 'grid_color', 'start': 'top', 'direction': 'right', 'training_set': 3}
+{'change_type': 'object_color_frequency', 'exclude_source': 'highest_object_count', 'start': 'top', 'direction': 'right', 'training_set': 3}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'object_color_frequency', 'exclude_source': 'grid_color', 'start': 'top', 'direction': 'right'}
+{'change_type': 'object_color_frequency', 'exclude_source': 'highest_object_count', 'start': 'top', 'direction': 'right'}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'container_referenced_count', 'reference': 'inside', 'output_height': 3, 'output_width': 3, 'start': 'top', 'direction': 'right', 'training_set': 1}
+{'change_type': 'container_referenced_count', 'reference': 'inside', 'output_height': 3, 'output_width': 3, 'start': 'top', 'direction': 'left', 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'container_referenced_count', 'reference': 'inside', 'output_height': 3, 'output_width': 3, 'start': 'top', 'direction': 'right', 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'container_referenced_count', 'reference': 'inside', 'output_height': 3, 'output_width': 3, 'start': 'top', 'direction': 'right', 'training_set': 3}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'container_referenced_count', 'reference': 'inside', 'output_height': 3, 'output_width': 3, 'start': 'top', 'direction': 'right'}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_1_object_5', 'object_reference': 'largest', 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 2, 'to_color': 5, 'count_objects': 2, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 9, 'to_color': 7, 'count_objects': 1, 'training_set': 1}
+{'change_type': 'color_mapping', 'mapping_source': 'color_key', 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_2_object_3', 'object_reference': 'largest', 'training_set': 2}
+{'change_type': 'color_mapping', 'from_color': 6, 'to_color': 3, 'count_objects': 1, 'training_set': 2}
+{'change_type': 'color_mapping', 'mapping_source': 'color_key', 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_3_object_3', 'object_reference': 'largest', 'training_set': 3}
+{'change_type': 'color_mapping', 'from_color': 5, 'to_color': 2, 'count_objects': 1, 'training_set': 3}
+{'change_type': 'color_mapping', 'from_color': 7, 'to_color': 6, 'count_objects': 1, 'training_set': 3}
+{'change_type': 'color_mapping', 'mapping_source': 'color_key', 'training_set': 3}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'crop_to_object', 'object_reference': 'largest'}
+{'change_type': 'color_mapping', 'mapping_source': 'color_key'}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_1_object_3', 'object_reference': 'largest', 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 2, 'count_objects': 1, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 8, 'to_color': 4, 'count_objects': 1, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 7, 'to_color': 6, 'count_objects': 1, 'training_set': 1}
+{'change_type': 'color_mapping', 'mapping_source': 'color_key', 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_2_object_7', 'object_reference': 'largest', 'training_set': 2}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 5, 'count_objects': 1, 'training_set': 2}
+{'change_type': 'color_mapping', 'from_color': 8, 'to_color': 2, 'count_objects': 1, 'training_set': 2}
+{'change_type': 'color_mapping', 'from_color': 7, 'to_color': 9, 'count_objects': 1, 'training_set': 2}
+{'change_type': 'color_mapping', 'mapping_source': 'color_key', 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_3_object_1', 'object_reference': 'largest', 'training_set': 3}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 4, 'count_objects': 1, 'training_set': 3}
+{'change_type': 'color_mapping', 'from_color': 8, 'to_color': 6, 'count_objects': 1, 'training_set': 3}
+{'change_type': 'color_mapping', 'from_color': 7, 'to_color': 2, 'count_objects': 1, 'training_set': 3}
+{'change_type': 'color_mapping', 'mapping_source': 'color_key', 'training_set': 3}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'crop_to_object', 'object_reference': 'largest'}
+{'change_type': 'color_mapping', 'mapping_source': 'color_key'}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_1_object_3', 'object_reference': 'largest', 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 2, 'to_color': 4, 'count_objects': 1, 'training_set': 1}
+{'change_type': 'color_mapping', 'mapping_source': 'color_key', 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_2_object_1', 'object_reference': 'largest', 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_3_object_3', 'object_reference': 'largest', 'training_set': 3}
+{'change_type': 'color_mapping', 'from_color': 8, 'to_color': 1, 'count_objects': 1, 'training_set': 3}
+{'change_type': 'color_mapping', 'mapping_source': 'color_key', 'training_set': 3}
+
+==============================
+TRAINING SET 4
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_4_object_1', 'object_reference': 'largest', 'training_set': 4}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'crop_to_object', 'object_reference': 'largest'}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'complete_sig_region_combos', 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'complete_sig_region_combos', 'training_set': 2}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'complete_sig_region_combos'}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'recolor_hollow_region', 'hollow_color': 5, 'exterior_color': 6, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'recolor_hollow_region', 'hollow_color': 5, 'exterior_color': 6, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'recolor_hollow_region', 'hollow_color': 5, 'exterior_color': 6, 'training_set': 3}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'recolor_hollow_region', 'hollow_color': 5, 'exterior_color': 6}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_1_object_7', 'object_reference': 'largest', 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 2, 'count_objects': 1, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 8, 'to_color': 4, 'count_objects': 1, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 7, 'to_color': 6, 'count_objects': 1, 'training_set': 1}
+{'change_type': 'color_mapping', 'mapping_source': 'color_key', 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_2_object_7', 'object_reference': 'largest', 'training_set': 2}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 2, 'count_objects': 1, 'training_set': 2}
+{'change_type': 'color_mapping', 'from_color': 8, 'to_color': 4, 'count_objects': 1, 'training_set': 2}
+{'change_type': 'color_mapping', 'from_color': 7, 'to_color': 6, 'count_objects': 1, 'training_set': 2}
+{'change_type': 'color_mapping', 'mapping_source': 'color_key', 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'crop_to_object', 'source_id': 'input_grid_3_object_6', 'object_reference': 'largest', 'training_set': 3}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 2, 'count_objects': 1, 'training_set': 3}
+{'change_type': 'color_mapping', 'from_color': 8, 'to_color': 4, 'count_objects': 1, 'training_set': 3}
+{'change_type': 'color_mapping', 'from_color': 7, 'to_color': 6, 'count_objects': 1, 'training_set': 3}
+{'change_type': 'color_mapping', 'mapping_source': 'color_key', 'training_set': 3}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'crop_to_object', 'object_reference': 'largest'}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 2}
+{'change_type': 'color_mapping', 'from_color': 8, 'to_color': 4}
+{'change_type': 'color_mapping', 'from_color': 7, 'to_color': 6}
+{'change_type': 'color_mapping', 'mapping_source': 'color_key'}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'tile_transformation', 'tile_transformations': [['rotation_180', 'flipped_v', 'rotation_180'], ['flipped_h', 'same', 'flipped_h'], ['rotation_180', 'flipped_v', 'rotation_180']], 'tile_transformation_variants': [[['rotation_180'], ['flipped_v'], ['rotation_180']], [['flipped_h'], ['same'], ['flipped_h']], [['rotation_180'], ['flipped_v'], ['rotation_180']]], 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 1, 'to_color': 6, 'count_objects': 3, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 1, 'to_color': 5, 'count_objects': 1, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 1, 'to_color': 4, 'count_objects': 3, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 1, 'to_color': 3, 'count_objects': 3, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 1, 'to_color': 2, 'count_objects': 1, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 2, 'to_color': 6, 'count_objects': 3, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 2, 'to_color': 5, 'count_objects': 1, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 2, 'to_color': 4, 'count_objects': 3, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 2, 'to_color': 3, 'count_objects': 3, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 2, 'to_color': 1, 'count_objects': 3, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 6, 'count_objects': 3, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 5, 'count_objects': 1, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 4, 'count_objects': 3, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 2, 'count_objects': 1, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 1, 'count_objects': 3, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 4, 'to_color': 6, 'count_objects': 3, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 4, 'to_color': 5, 'count_objects': 1, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 4, 'to_color': 3, 'count_objects': 3, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 4, 'to_color': 2, 'count_objects': 1, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 4, 'to_color': 1, 'count_objects': 3, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 5, 'to_color': 6, 'count_objects': 3, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 5, 'to_color': 4, 'count_objects': 3, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 5, 'to_color': 3, 'count_objects': 3, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 5, 'to_color': 2, 'count_objects': 1, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 5, 'to_color': 1, 'count_objects': 3, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 6, 'to_color': 5, 'count_objects': 1, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 6, 'to_color': 4, 'count_objects': 3, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 6, 'to_color': 3, 'count_objects': 3, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 6, 'to_color': 2, 'count_objects': 1, 'training_set': 1}
+{'change_type': 'color_mapping', 'from_color': 6, 'to_color': 1, 'count_objects': 3, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'tile_transformation', 'tile_transformations': [['same', 'same', 'same'], ['same', 'same', 'same'], ['same', 'same', 'same']], 'tile_transformation_variants': [[['same', 'flipped_h', 'flipped_v', 'rotation_90', 'rotation_180', 'rotation_270'], ['same', 'flipped_h', 'flipped_v', 'rotation_90', 'rotation_180', 'rotation_270'], ['same', 'flipped_h', 'flipped_v', 'rotation_90', 'rotation_180', 'rotation_270']], [['same', 'flipped_h', 'flipped_v', 'rotation_90', 'rotation_180', 'rotation_270'], ['same', 'flipped_h', 'flipped_v', 'rotation_90', 'rotation_180', 'rotation_270'], ['same', 'flipped_h', 'flipped_v', 'rotation_90', 'rotation_180', 'rotation_270']], [['same', 'flipped_h', 'flipped_v', 'rotation_90', 'rotation_180', 'rotation_270'], ['same', 'flipped_h', 'flipped_v', 'rotation_90', 'rotation_180', 'rotation_270'], ['same', 'flipped_h', 'flipped_v', 'rotation_90', 'rotation_180', 'rotation_270']]], 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'tile_transformation', 'tile_transformations': [['same', 'same', 'same'], ['same', 'same', 'same'], ['same', 'same', 'same']], 'tile_transformation_variants': [[['same', 'flipped_h', 'flipped_v', 'rotation_90', 'rotation_180', 'rotation_270'], ['same', 'flipped_h', 'flipped_v', 'rotation_90', 'rotation_180', 'rotation_270'], ['same', 'flipped_h', 'flipped_v', 'rotation_90', 'rotation_180', 'rotation_270']], [['same', 'flipped_h', 'flipped_v', 'rotation_90', 'rotation_180', 'rotation_270'], ['same', 'flipped_h', 'flipped_v', 'rotation_90', 'rotation_180', 'rotation_270'], ['same', 'flipped_h', 'flipped_v', 'rotation_90', 'rotation_180', 'rotation_270']], [['same', 'flipped_h', 'flipped_v', 'rotation_90', 'rotation_180', 'rotation_270'], ['same', 'flipped_h', 'flipped_v', 'rotation_90', 'rotation_180', 'rotation_270'], ['same', 'flipped_h', 'flipped_v', 'rotation_90', 'rotation_180', 'rotation_270']]], 'training_set': 3}
+
+==============================
+TRAINING SET 4
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'tile_transformation', 'tile_transformations': [['rotation_180', 'flipped_v', 'rotation_180'], ['flipped_h', 'same', 'flipped_h'], ['rotation_180', 'flipped_v', 'rotation_180']], 'tile_transformation_variants': [[['rotation_180'], ['flipped_v'], ['rotation_180']], [['flipped_h'], ['same'], ['flipped_h']], [['rotation_180'], ['flipped_v'], ['rotation_180']]], 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 1, 'to_color': 8, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 1, 'to_color': 7, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 1, 'to_color': 6, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 1, 'to_color': 5, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 1, 'to_color': 4, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 1, 'to_color': 3, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 1, 'to_color': 2, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 2, 'to_color': 8, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 2, 'to_color': 7, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 2, 'to_color': 6, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 2, 'to_color': 5, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 2, 'to_color': 4, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 2, 'to_color': 3, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 2, 'to_color': 1, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 8, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 7, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 6, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 5, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 4, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 2, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 3, 'to_color': 1, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 4, 'to_color': 8, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 4, 'to_color': 7, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 4, 'to_color': 6, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 4, 'to_color': 5, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 4, 'to_color': 3, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 4, 'to_color': 2, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 4, 'to_color': 1, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 5, 'to_color': 8, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 5, 'to_color': 7, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 5, 'to_color': 6, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 5, 'to_color': 4, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 5, 'to_color': 3, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 5, 'to_color': 2, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 5, 'to_color': 1, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 6, 'to_color': 8, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 6, 'to_color': 7, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 6, 'to_color': 5, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 6, 'to_color': 4, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 6, 'to_color': 3, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 6, 'to_color': 2, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 6, 'to_color': 1, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 7, 'to_color': 8, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 7, 'to_color': 6, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 7, 'to_color': 5, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 7, 'to_color': 4, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 7, 'to_color': 3, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 7, 'to_color': 2, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 7, 'to_color': 1, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 8, 'to_color': 7, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 8, 'to_color': 6, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 8, 'to_color': 5, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 8, 'to_color': 4, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 8, 'to_color': 3, 'count_objects': 1, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 8, 'to_color': 2, 'count_objects': 3, 'training_set': 4}
+{'change_type': 'color_mapping', 'from_color': 8, 'to_color': 1, 'count_objects': 1, 'training_set': 4}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'tile_transformation', 'tile_transformations': [['rotation_180', 'flipped_v', 'rotation_180'], ['flipped_h', 'same', 'flipped_h'], ['rotation_180', 'flipped_v', 'rotation_180']]}
+
+==============================
+TRAINING SET 1
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'rotation_270', 'exact_solution': True, 'training_set': 1}
+{'change_type': 'flipped_h_rotation_90', 'exact_solution': True, 'training_set': 1}
+
+==============================
+TRAINING SET 2
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'flipped_h_rotation_90', 'exact_solution': True, 'training_set': 2}
+
+==============================
+TRAINING SET 3
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'flipped_h_rotation_90', 'exact_solution': True, 'training_set': 3}
+
+==============================
+TRAINING SET 4
+==============================
+
+CHANGE CANDIDATES:
+{'change_type': 'flipped_h_rotation_90', 'exact_solution': True, 'training_set': 4}
+
+==============================
+VALIDATED CHANGES
+==============================
+{'change_type': 'flipped_h_rotation_90', 'exact_solution': True}

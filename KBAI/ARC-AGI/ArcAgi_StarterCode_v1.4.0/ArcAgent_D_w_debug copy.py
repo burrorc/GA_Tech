@@ -779,8 +779,45 @@ class ArcAgent:
     def find_recolor_hollow_region_transformations( self, input_grid: np.ndarray,output_grid: np.ndarray,input_shapes: list[Shape]) -> list[dict]:
         transformations = []
 
+        if (input_grid.shape != output_grid.shape):
+            return transformations
+
         for shape in input_shapes:
             hollow_regions = self.get_hollow_regions(input_grid,shape,)
+            hollow_cells = set()
+
+            for region in hollow_regions:
+                for row, column in region:
+                    hollow_cells.add((row, column))
+
+
+            hollow_output_colors = set()
+
+            for row, column in hollow_cells:
+                hollow_output_colors.add(int(output_grid[row, column]))
+
+
+            exterior_output_colors = set()
+
+            for row in range(input_grid.shape[0]):
+                for column in range(input_grid.shape[1]):
+                    if (input_grid[row, column] != 0):
+                        continue
+
+                    if (row, column) in hollow_cells:
+                        continue
+
+                    exterior_output_colors.add(int(output_grid[row, column]))
+
+
+            if (len(hollow_output_colors) != 1):
+                continue
+
+            if (len(exterior_output_colors) != 1):
+                continue
+
+            hollow_color = next(iter(hollow_output_colors))
+            exterior_color = next( iter(exterior_output_colors))
 
             if(len(hollow_regions) == 0):
                 continue
@@ -788,13 +825,11 @@ class ArcAgent:
             generated_grid = input_grid.copy()
 
 
-            # make all backgroudn 3
-            generated_grid[generated_grid == 0] = 3
+            generated_grid[generated_grid == 0] = exterior_color
 
-            # make all enclosedd =2.
             for region in hollow_regions:
                 for row, column in region:
-                    generated_grid[row, column] = 2
+                    generated_grid[row,column] = hollow_color
 
             if not np.array_equal(generated_grid,output_grid):
                 continue
@@ -803,8 +838,8 @@ class ArcAgent:
                 "transformation_type": "grid",
                 "transformation": "recolor_hollow_region",
                 "source_color": shape.color,
-                "hollow_color": 2,
-                "exterior_color": 3,
+                "hollow_color": hollow_color,
+                "exterior_color": exterior_color
             })
 
 
@@ -1015,6 +1050,12 @@ class ArcAgent:
 
             return output_grid
 
+        if (source_type == "aligned_objects"):
+            return self.build_aligned_object_connections(input_grid, test_shapes,change["generated_color"])
+
+        if (source_type == "aligned_spaced"):
+            return self.build_aligned_spaced_connections(input_grid,test_shapes,change)
+        
         if (source_type == "embedded"):
             non_background_colors = []
 
@@ -1281,6 +1322,47 @@ class ArcAgent:
         output_grid = input_grid.copy()
         source_reference = change["source_reference"]
         distance = change["distance"]
+
+        if (change.get("expand_type") == "surround"):
+            matching_shapes = []
+
+
+            for shape in test_shapes:
+                if (source_reference.get("scope") == "all" and len(shape.cells) == source_reference["cell_count"]):
+                    matching_shapes.append(shape)
+
+            input_colors = []
+
+            for shape in matching_shapes:
+                if shape.color not in input_colors:
+                    input_colors.append(shape.color)
+
+            if (change.get("target_color_source") == "other_input_color"):
+
+                if (len(input_colors) != 2):
+                    return output_grid
+
+                for shape in matching_shapes:
+                    row, column = shape.cells[0]
+
+                    if (shape.color == input_colors[0]):
+                        target_color = input_colors[1]
+                    else:
+                        target_color = input_colors[0]
+
+                    for row_step in range(-distance, distance + 1):
+                        for column_step in range(-distance, distance + 1):
+                            if (row_step == 0 and column_step == 0):
+                                continue
+
+                            new_row = row + row_step
+                            new_column = column + column_step
+
+                            if (0 <= new_row < output_grid.shape[0] and 0 <= new_column < output_grid.shape[1]):
+                                output_grid[new_row, new_column] = target_color
+
+                return output_grid
+            
         target_color = change["target_color"]
 
         for shape in test_shapes:
@@ -1920,11 +2002,32 @@ class ArcAgent:
                 if(change.get("corner") != other.get("corner") or change.get("direction") != other.get("direction")):
                     return False
 
+            if (change.get("source_type") == "aligned_objects"):
+                if (change.get("generated_color") != other.get("generated_color")):
+                    return False
+                if change.get("spacing") != other.get("spacing"):
+                    return False
+
+                if change.get("start_offset") != other.get("start_offset"):
+                    return False
+
+                if change.get("line_type") != other.get("line_type"):
+                    return False
             return True
+        
         elif change["change_type"] == "expand_object":
-            if (change["source_reference"] == other["source_reference"] and change["target_color"] == other["target_color"] and change["distance"] == other["distance"]):
-                
-                return True
+            if (change["source_reference"] != other["source_reference"]):
+                return False
+            if (change["distance"] != other["distance"]):
+                return False
+            if( change.get("expand_type") != other.get("expand_type")):
+                return False
+            if (change.get("target_color") != other.get("target_color")):
+                return False
+            if (change.get("target_color_source") != other.get("target_color_source")):
+                return False
+
+            return True
         
         elif change["change_type"] == "move_to_object":
             move_type = change.get("move_type", "until")
@@ -2144,15 +2247,36 @@ class ArcAgent:
             if "direction" in change:
                 validated_change["direction"] = change["direction"]
 
+            if "generated_color" in change:
+                validated_change["generated_color"] = change["generated_color"]
+
+            if "spacing" in change:
+                validated_change["spacing"] = change["spacing"]
+
+            if "start_offset" in change:
+                validated_change["start_offset"] = change["start_offset"]
+
+            if "line_type" in change:
+                validated_change["line_type"] = change["line_type"]
+
             return validated_change
 
         
         elif (change["change_type"] == "expand_object"):
-            return {
+            validated_change = {
                 "change_type": "expand_object",
                 "source_reference": change["source_reference"],
-                "target_color": change["target_color"],
-                "distance": change["distance"] }
+                "distance": change["distance"]
+            }
+
+            if "expand_type" in change:
+                validated_change["expand_type"] = change["expand_type"]
+            if "target_color" in change:
+                validated_change["target_color"] = change["target_color"]
+            if "target_color_source" in change:
+                validated_change["target_color_source"] = change["target_color_source"]
+
+            return validated_change
 
         
         elif (change["change_type"] == "move_to_object"):
@@ -2441,7 +2565,7 @@ class ArcAgent:
                         "change_type": transformation["transformation"],
                         "exact_solution": True,
                         "training_set": training_set})
-                    return change_candidates
+                    # return change_candidates
 
         for transformation in grid_transformations:
             if (transformation["transformation"] == "copy_to_empty_half" ):
@@ -2557,16 +2681,38 @@ class ArcAgent:
                 if "stop_type" in transformation:
                     change_candidate["stop_type"] = transformation["stop_type"]
 
+                if "generated_color" in transformation:
+                    change_candidate["generated_color"] = transformation["generated_color"]
+
+                if "spacing" in transformation:
+                    change_candidate["spacing"] = transformation["spacing"]
+
+                if "start_offset" in transformation:
+                    change_candidate["start_offset"] = transformation["start_offset"]
+
+                if "line_type" in transformation:
+                    change_candidate["line_type"] = transformation["line_type"]
+
                 change_candidates.append(change_candidate)
 
             elif (transformation["transformation"] == "expand_object" ):
-                change_candidates.append({
+                change_candidate = {
                     "change_type": "expand_object",
                     "source_reference": transformation["source_reference"],
-                    "target_color": transformation["target_color"],
                     "distance": transformation["distance"],
-                    "training_set": training_set})
+                    "training_set": training_set}
                 
+                if "expand_type" in transformation:
+                    change_candidate["expand_type"] = transformation["expand_type"]
+
+                if "target_color" in transformation:
+                    change_candidate["target_color"] = transformation["target_color"]
+
+                if "target_color_source" in transformation:
+                    change_candidate["target_color_source"] = transformation["target_color_source"]
+
+                change_candidates.append(change_candidate)
+
                 continue
 
             elif (transformation["transformation"] == "move_to_object"):
@@ -2901,14 +3047,565 @@ class ArcAgent:
        
         transformations = []
 
-        transformations.extend(
-            self.find_embedded_seed_transformations(input_shapes, input_grid,output_grid,)
-        )
+        transformations.extend(self.find_embedded_seed_transformations(input_shapes, input_grid,output_grid))
 
-        transformations.extend(
-            self.find_object_corner_seed_transformations(input_shapes, input_grid,output_grid))
+        transformations.extend(self.find_object_corner_seed_transformations(input_shapes, input_grid,output_grid))
+
+        transformations.extend(self.find_aligned_object_seed_transformations(input_shapes,input_grid,output_grid))
+
+        transformations.extend(self.find_aligned_spaced_seed_transformations(input_shapes,input_grid,output_grid))
+        return transformations
+
+    def find_aligned_spaced_seed_transformations(self,input_shapes: list[Shape],input_grid: np.ndarray, output_grid: np.ndarray) -> list[dict]:
+        transformations = []
+       
+        if (len(input_shapes) > 0 and input_grid.shape == output_grid.shape):
+            all_singletons = True
+
+            for shape in input_shapes:
+                if (len(shape.cells) != 1):
+                    all_singletons = False
+                    break
+
+
+            if all_singletons:
+                input_colors = set()
+
+                for shape in input_shapes:
+                    input_colors.add(shape.color)
+
+                added_colors = set()
+                for row in range(input_grid.shape[0]):
+                    for column in range(input_grid.shape[1]):
+
+                        if (input_grid[row, column] == 0 and output_grid[row, column] != 0 and output_grid[row, column] not in input_colors):
+                            added_colors.add(int(output_grid[row, column]))
+
+                if (len(added_colors) == 1):
+                    generated_color = list(added_colors)[0]
+
+                    actual_connector_cells = set()
+
+                    for row in range(output_grid.shape[0]):
+                        for column in range(output_grid.shape[1]):
+
+                            if (output_grid[row, column] == generated_color):
+                                actual_connector_cells.add((row, column))
+
+
+                    max_distance = max(output_grid.shape[0],output_grid.shape[1])
+
+
+                    for start_offset in range(1, max_distance + 1):
+
+                        for line_type in ("point_to_point","both_points_to_midpoint","midpoint_to_both_points"):
+                            connector_cells = set()
+
+                            for first_index in range(len(input_shapes)):
+                                first = input_shapes[first_index]
+                                first_row, first_column = first.cells[0]
+
+                                for second_index in range(first_index + 1, len(input_shapes)):
+                                    second = input_shapes[second_index]
+                                    second_row, second_column = second.cells[0]
+
+                                    if (first_row == second_row):
+                                        left_column = min(first_column,second_column)
+                                        right_column = max( first_column,second_column)
+
+                                        left_point = left_column + start_offset
+                                        right_point = right_column - start_offset
+
+                                        if (left_point > right_point):
+                                            continue
+
+                                        if (line_type == "point_to_point"):
+                                            column = left_point
+
+                                            while (column <= right_point):
+                                                connector_cells.add((first_row, column))
+                                                column += 2
+                                        elif (line_type == "both_points_to_midpoint"):
+
+                                            midpoint = (left_column + right_column) / 2
+
+                                            column = left_point
+
+                                            while (column <= midpoint):
+                                                connector_cells.add( (first_row, column))
+                                                column += 2
+
+                                            column = right_point
+
+                                            while (column >= midpoint):
+                                                connector_cells.add((first_row, column))
+
+                                                column -= 2
+
+                                        elif (line_type == "midpoint_to_both_points"):
+
+                                            midpoint = (left_column + right_column) / 2
+                                            left_middle = int(np.floor(midpoint))
+                                            right_middle = int(np.ceil(midpoint))
+
+                                            column = left_middle
+
+                                            while (column >= left_point):
+                                                connector_cells.add((first_row, column))
+                                                column -= 2
+
+                                            column = right_middle
+
+                                            while (column <= right_point):
+                                                connector_cells.add( (first_row, column))
+                                                column += 2
+
+                                    elif (first_column == second_column):
+
+                                        top_row = min(first_row,second_row)
+                                        bottom_row = max(first_row,second_row)
+
+                                        top_point = top_row + start_offset
+                                        bottom_point = bottom_row - start_offset
+
+                                        if (top_point > bottom_point):
+                                            continue
+
+
+                                        if (line_type == "point_to_point"):
+                                            row = top_point
+
+                                            while (row <= bottom_point):
+                                                connector_cells.add((row, first_column))
+                                                row += 2
+
+
+                                        elif (line_type == "both_points_to_midpoint"):
+                                            midpoint = (top_row + bottom_row) / 2
+
+                                            row = top_point
+
+                                            while (row <= midpoint):
+                                                connector_cells.add((row, first_column))
+                                                row += 2
+
+                                            row = bottom_point
+
+                                            while (row >= midpoint):
+                                                connector_cells.add((row, first_column))
+
+                                                row -= 2
+
+
+                                        elif (line_type == "midpoint_to_both_points"):
+
+                                            midpoint = (top_row + bottom_row) / 2
+                                            top_middle = int(np.floor(midpoint))
+                                            bottom_middle = int(np.ceil(midpoint))
+
+                                            row = top_middle
+
+                                            while (row >= top_point):
+                                                connector_cells.add((row, first_column))
+                                                row -= 2
+
+                                            row = bottom_middle
+
+                                            while (row <= bottom_point):
+                                                connector_cells.add( (row, first_column))
+                                                row += 2
+
+
+                            if (connector_cells == actual_connector_cells):
+                                transformations.append({
+                                    "transformation_type": "object",
+                                    "transformation": "generate_from_seed",
+                                    "source_type": "aligned_spaced",
+                                    "source_reference": {
+                                        "cell_count": 1
+                                    },
+                                    "generated_color": generated_color,
+                                    "spacing": 2,
+                                    "start_offset": start_offset,
+                                    "line_type": line_type,
+                                    "stop_type": "matching_object"
+                                })
+        return transformations
+
+    def find_aligned_object_seed_transformations(self,input_shapes: list[Shape],input_grid: np.ndarray,output_grid: np.ndarray) -> list[dict]:
+        transformations = []
+
+        if (input_grid.shape != output_grid.shape):
+            return transformations
+
+        changed = input_grid != output_grid
+
+        if not np.any(changed):
+            return transformations
+
+        if np.any(input_grid[changed] != 0):
+            return transformations
+
+        generated_colors = np.unique(output_grid[changed])
+
+        if (len(generated_colors) != 1):
+            return transformations
+
+        generated_color = int(generated_colors[0])
+
+        predicted_grid = self.build_aligned_object_connections(input_grid,input_shapes,generated_color)
+
+        if np.array_equal(predicted_grid, output_grid):
+
+            transformations.append({
+                "transformation_type": "object",
+                "transformation": "generate_from_seed",
+                "source_type": "aligned_objects",
+                "source_reference": {
+                    "same_color": True,
+                    "same_pattern": True,
+                },
+                "generated_color": generated_color,
+                "stop_type": "matching_object",
+            })
 
         return transformations
+
+
+    def build_aligned_spaced_connections( self,input_grid: np.ndarray,input_shapes: list[Shape],change: dict) -> np.ndarray:
+        output_grid = input_grid.copy()
+
+        generated_color = change["generated_color"]
+        spacing = change["spacing"]
+        start_offset = change["start_offset"]
+        line_type = change["line_type"]
+
+        for first_index in range(len(input_shapes)):
+            first = input_shapes[first_index]
+
+            if (len(first.cells) != 1):
+                continue
+
+            first_row, first_column = first.cells[0]
+            for second_index in range(first_index + 1, len(input_shapes)):
+                second = input_shapes[second_index]
+
+                if (len(second.cells) != 1):
+                    continue
+
+                second_row, second_column = second.cells[0]
+
+                if (first_row == second_row):
+
+                    left_column = min(first_column, second_column)
+                    right_column = max(first_column, second_column)
+
+                    left_point = left_column + start_offset
+                    right_point = right_column - start_offset
+
+                    if (left_point > right_point):
+                        continue
+
+
+                    if (line_type == "point_to_point"):
+                        column = left_point
+                        while (column <= right_point):
+
+                            if (output_grid[first_row, column] == 0):
+                                output_grid[first_row, column] = generated_color
+
+                            column += spacing
+                    elif (line_type == "both_points_to_midpoint"):
+
+                        midpoint = (left_column + right_column) / 2
+
+                        column = left_point
+
+
+
+                        while (column <= midpoint):
+
+                            if (output_grid[first_row, column] == 0):
+                                output_grid[first_row, column] = generated_color
+
+                            column += spacing
+
+
+                        column = right_point
+
+                        while (column >= midpoint):
+                            if (output_grid[first_row, column] == 0):
+                                output_grid[first_row, column] = generated_color
+
+                            column -= spacing
+
+                    elif (line_type == "midpoint_to_both_points"):
+
+                        midpoint = (left_column + right_column) / 2
+
+                        left_middle = int(np.floor(midpoint))
+                        right_middle = int(np.ceil(midpoint))
+
+                        column = left_middle
+
+                        while (column >= left_point):
+                            if (output_grid[first_row, column] == 0):
+                                output_grid[first_row, column] = generated_color
+
+                            column -= spacing
+
+
+                        column = right_middle
+
+                        while (column <= right_point):
+                            if (output_grid[first_row, column] == 0):
+                                output_grid[first_row, column] = generated_color
+
+                            column += spacing
+
+                elif (first_column == second_column):
+
+                    top_row = min(first_row, second_row)
+                    bottom_row = max(first_row, second_row)
+
+                    top_point = top_row + start_offset
+                    bottom_point = bottom_row - start_offset
+
+                    if (top_point > bottom_point):
+                        continue
+                    if (line_type == "point_to_point"):
+                        row = top_point
+
+                        while (row <= bottom_point):
+                            if (output_grid[row, first_column] == 0):
+                                output_grid[row, first_column] = generated_color
+
+                            row += spacing
+                    elif (line_type == "both_points_to_midpoint"):
+
+                        midpoint = (top_row + bottom_row) / 2
+
+                        row = top_point
+
+                        while (row <= midpoint):
+                            if (output_grid[row, first_column] == 0):
+                                output_grid[row, first_column] = generated_color
+
+
+                            row += spacing
+
+
+                        row = bottom_point
+
+                        while (row >= midpoint):
+
+                            if (output_grid[row, first_column] == 0):
+                                output_grid[row, first_column] = generated_color
+                            row -= spacing
+                    elif (line_type == "midpoint_to_both_points"):
+
+                        midpoint = (top_row + bottom_row) / 2
+
+                        top_middle = int(np.floor(midpoint))
+                        bottom_middle = int(np.ceil(midpoint))
+
+                        row = top_middle
+                        while (row >= top_point):
+
+                            if (output_grid[row, first_column] == 0):
+                                output_grid[row, first_column] = generated_color
+
+                            row -= spacing
+
+
+                        row = bottom_middle
+
+                        while (row <= bottom_point):
+                            if output_grid[row, first_column] == 0:
+                                output_grid[row, first_column] = generated_color
+
+                            row += spacing
+
+
+        return output_grid
+
+
+
+    def build_aligned_object_connections(self,input_grid: np.ndarray, input_shapes: list[Shape], generated_color: int) -> np.ndarray:
+        output_grid = input_grid.copy()
+
+        for first_index in range(len(input_shapes)):
+            first = input_shapes[first_index]
+
+            for second_index in range(first_index + 1, len(input_shapes)):
+                second = input_shapes[second_index]
+
+                if (first.color != second.color or first.height != second.height or first.width != second.width):
+                    continue
+
+                if not np.array_equal(first.pattern, second.pattern):
+                    continue
+
+
+                matching_shape_between = False
+
+                for shape in input_shapes:
+                    if shape.object_id in (first.object_id, second.object_id):
+                        continue
+
+                    if (shape.color != first.color or shape.height != first.height or shape.width != first.width):
+                        continue
+
+                    if not np.array_equal(shape.pattern, first.pattern):
+                        continue
+
+
+                    if (first.right < second.left):
+                        first_right_rows = [ cell[0] for cell in first.cells if cell[1] == first.right]
+                        second_left_rows = [cell[0] for cell in second.cells if cell[1] == second.left]
+
+                        connection_rows = set(first_right_rows).intersection(second_left_rows)
+
+                        if (shape.left > first.right and shape.right < second.left):
+                            shape_left_rows = [cell[0] for cell in shape.cells if cell[1] == shape.left]
+                            shape_right_rows = [cell[0] for cell in shape.cells if cell[1] == shape.right]
+
+                            for row in connection_rows:
+                                if row in shape_left_rows and row in shape_right_rows:
+                                    matching_shape_between = True
+                                    break
+                    elif (second.right < first.left):
+                        second_right_rows = [cell[0] for cell in second.cells if cell[1] == second.right]
+                        first_left_rows = [cell[0] for cell in first.cells  if cell[1] == first.left]
+
+                        connection_rows = set(second_right_rows).intersection(first_left_rows)
+
+                        if (shape.left > second.right and shape.right < first.left):
+                            shape_left_rows = [cell[0] for cell in shape.cells if cell[1] == shape.left ]
+                            shape_right_rows = [ cell[0] for cell in shape.cells if cell[1] == shape.right]
+
+                            for row in connection_rows:
+                                if row in shape_left_rows and row in shape_right_rows:
+                                    matching_shape_between = True
+                                    break
+
+
+                    if matching_shape_between:
+                        break
+
+                    if (first.bottom < second.top):
+
+                        first_bottom_columns = [cell[1] for cell in first.cells if cell[0] == first.bottom]
+                        second_top_columns = [cell[1] for cell in second.cells if cell[0] == second.top]
+
+                        connection_columns = set(first_bottom_columns).intersection(second_top_columns)
+
+                        if (shape.top > first.bottom and shape.bottom < second.top):
+                            shape_top_columns = [cell[1] for cell in shape.cells if cell[0] == shape.top]
+                            shape_bottom_columns = [cell[1] for cell in shape.cells if cell[0] == shape.bottom]
+
+                            for column in connection_columns:
+                                if column in shape_top_columns and column in shape_bottom_columns:
+                                    matching_shape_between = True
+                                    break
+
+
+                    elif (second.bottom < first.top):
+
+                        second_bottom_columns = [cell[1] for cell in second.cells if cell[0] == second.bottom]
+                        first_top_columns = [cell[1] for cell in first.cells if cell[0] == first.top]
+
+                        connection_columns = set(second_bottom_columns).intersection(first_top_columns)
+
+                        if (shape.top > second.bottom and shape.bottom < first.top):
+                            shape_top_columns = [cell[1] for cell in shape.cells if cell[0] == shape.top]
+                            shape_bottom_columns = [cell[1] for cell in shape.cells if cell[0] == shape.bottom]
+
+                            for column in connection_columns:
+                                if column in shape_top_columns and column in shape_bottom_columns:
+                                    matching_shape_between = True
+                                    break
+
+
+                    if matching_shape_between:
+                        break
+
+
+                if matching_shape_between:
+                    continue
+
+
+                if (first.right < second.left):
+
+                    first_right_cells = [cell for cell in first.cells if cell[1] == first.right]
+                    second_left_cells = [cell for cell in second.cells if cell[1] == second.left]
+
+                    for first_point in first_right_cells:
+                        for second_point in second_left_cells:
+
+                            if (first_point[0] != second_point[0]):
+                                continue
+
+                            row = first_point[0]
+
+                            for column in range(first_point[1] + 1,second_point[1]):
+                                if (output_grid[row, column] == 0):
+                                    output_grid[row, column] = generated_color
+
+                elif (second.right < first.left):
+
+                    second_right_cells = [cell for cell in second.cells if cell[1] == second.right]
+                    first_left_cells = [cell for cell in first.cells if cell[1] == first.left]
+
+                    for second_point in second_right_cells:
+                        for first_point in first_left_cells:
+
+                            if (second_point[0] != first_point[0]):
+                                continue
+
+                            row = second_point[0]
+
+                            for column in range(second_point[1] + 1,first_point[1]):
+                                if (output_grid[row, column] == 0):
+                                    output_grid[row, column] = generated_color
+
+
+                if (first.bottom < second.top):
+
+                    first_bottom_cells = [cell for cell in first.cells if cell[0] == first.bottom]
+                    second_top_cells = [cell for cell in second.cells if cell[0] == second.top]
+
+                    for first_point in first_bottom_cells:
+                        for second_point in second_top_cells:
+
+                            if (first_point[1] != second_point[1]):
+                                continue
+
+                            column = first_point[1]
+
+                            for row in range(first_point[0] + 1,second_point[0]):
+                                if (output_grid[row, column] == 0):
+                                    output_grid[row, column] = generated_color
+
+                elif (second.bottom < first.top):
+
+                    second_bottom_cells = [cell for cell in second.cells if cell[0] == second.bottom]
+                    first_top_cells = [cell for cell in first.cells if cell[0] == first.top]
+
+                    for second_point in second_bottom_cells:
+                        for first_point in first_top_cells:
+
+                            if (second_point[1] != first_point[1]):
+                                continue
+
+                            column = second_point[1]
+
+                            for row in range(second_point[0] + 1, first_point[0]):
+                                if (output_grid[row, column] == 0):
+                                    output_grid[row, column] = generated_color
+
+        return output_grid
+
 
 
     def find_embedded_seed_transformations(self,input_shapes: list[Shape],input_grid: np.ndarray,output_grid: np.ndarray) -> list[dict]:
@@ -3054,7 +3751,72 @@ class ArcAgent:
         transformations = []
 
         if (len(input_shapes) > 0):
+            all_singletons = True
+
+            for shape in input_shapes:
+                if (len(shape.cells) != 1):
+                    all_singletons = False
+                    break
+
+            if all_singletons:
+                input_colors = []
+
+                for shape in input_shapes:
+                    if shape.color not in input_colors:
+                        input_colors.append(shape.color)
+
+                if (len(input_colors) == 2):
+                    surround_match = True
+                    for shape in input_shapes:
+
+                        row, column = shape.cells[0]
+
+                        if (output_grid[row, column] != shape.color):
+                            surround_match = False
+                            break
+
+                        if (shape.color == input_colors[0]):
+                            surround_color = input_colors[1]
+                        else:
+                            surround_color = input_colors[0]
+
+                        for row_step in (-1, 0, 1):
+                            for column_step in (-1, 0, 1):
+
+                                if (row_step == 0 and column_step == 0):
+                                    continue
+
+                                new_row = row + row_step
+                                new_column = column + column_step
+
+                                if (new_row < 0 or new_row >= output_grid.shape[0]
+                                    or new_column < 0 or new_column >= output_grid.shape[1]):
+                                    continue
+
+                                if (output_grid[new_row, new_column] != surround_color):
+                                    surround_match = False
+                                    break
+
+                            if not surround_match:
+                                break
+
+                        if not surround_match:
+                            break
+
+                    if surround_match:
+                        transformations.append({
+                            "transformation_type": "object",
+                            "transformation": "expand_object",
+                            "expand_type": "surround",
+                            "source_reference": {
+                                "scope": "all",
+                                "cell_count": 1
+                            },
+                            "target_color_source": "other_input_color",
+                            "distance": 1
+                        })
             first_shape = input_shapes[0]
+            
             same_source_pattern = True
 
             for shape in input_shapes:
